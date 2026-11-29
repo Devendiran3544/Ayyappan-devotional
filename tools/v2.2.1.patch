@@ -1,0 +1,599 @@
+diff -ruN sabari_original/.github/workflows/build-apk.yml sabari_src/.github/workflows/build-apk.yml
+--- sabari_original/.github/workflows/build-apk.yml	2026-11-29 06:53:34.899965487 +0000
++++ sabari_src/.github/workflows/build-apk.yml	2026-11-29 06:53:32.289865915 +0000
+@@ -1,4 +1,4 @@
+-name: Build & Test Sabarimala Yatra Guide V2 APK
++name: Build & Test Sabarimala Yatra Guide V2.2.1 APK
+ 
+ on:
+   push:
+@@ -33,11 +33,11 @@
+         run: gradle assembleDebug --stacktrace
+ 
+       - name: Rename APK Artifact
+-        run: cp app/build/outputs/apk/debug/app-debug.apk SabarimalaYatraGuide-v2.2.0.apk
++        run: cp app/build/outputs/apk/debug/app-debug.apk SabarimalaYatraGuide-v2.2.1.apk
+ 
+       - name: Upload Installable APK Artifact
+         uses: actions/upload-artifact@v4
+         with:
+-          name: SabarimalaYatraGuide-V2.2-APK
+-          path: SabarimalaYatraGuide-v2.2.0.apk
++          name: SabarimalaYatraGuide-V2.2.1-APK
++          path: SabarimalaYatraGuide-v2.2.1.apk
+           retention-days: 90
+diff -ruN sabari_original/BUILD_AND_TEST_REPORT.md sabari_src/BUILD_AND_TEST_REPORT.md
+--- sabari_original/BUILD_AND_TEST_REPORT.md	2026-11-29 06:53:34.897285502 +0000
++++ sabari_src/BUILD_AND_TEST_REPORT.md	2026-11-29 06:54:33.038635523 +0000
+@@ -30,3 +30,14 @@
+   ```bash
+   gradle testDebugUnitTest assembleDebug --stacktrace
+   ```
++
++
++## V2.2.1 integration checks (this development pass)
++
++- Parser/provider smoke checks via Kotlin compiler: passed (fresh sample -> LIVE_VERIFIED; stale sample -> OFFLINE with zero alerts).
++- JavaScript syntax check (Node): passed.
++- XML parse: passed for all 4 main XML files.
++- Bundled audio integrity: all 6 WAV files present.
++- AndroidBridge method audit: passed.
++- Full Gradle/JUnit suite and Android APK build: not run in this sandbox (Gradle and Android SDK unavailable; network DNS blocked). GitHub Actions is configured to run them.
++- Live portal fetch: not tested directly from this sandbox; app integration is fail-closed if source markup or freshness cannot be validated.
+diff -ruN sabari_original/DEVELOPMENT_PROGRESS.md sabari_src/DEVELOPMENT_PROGRESS.md
+--- sabari_original/DEVELOPMENT_PROGRESS.md	2026-11-29 06:53:34.897792515 +0000
++++ sabari_src/DEVELOPMENT_PROGRESS.md	2026-11-29 06:54:33.038584757 +0000
+@@ -15,3 +15,15 @@
+ ## Pending (Requires Android SDK / Gradle Environment)
+ - [ ] Run `gradle testDebugUnitTest assembleDebug` via GitHub Actions or local Android Studio to execute all 8 JUnit 4 suites and package `SabarimalaYatraGuide-v2.2.0.apk`.
+ - [ ] Install and smoke-test `SabarimalaYatraGuide-v2.2.0.apk` on a physical Android device.
++
++
++## V2.2.1 — live-data integration (development)
++
++- Added a read-only HTTPS provider and parser for the District Administration Sabari Portal.
++- Added source timestamp validation, 15-minute freshness cutoff, host/redirect validation, content-type and size checks, and failure-safe no-live-data behavior.
++- Added a 2-minute cache with an explicit force-refresh bridge method.
++- Alerts Center refresh button bypasses the cache; category changes reuse the cached response.
++- Added fixture-based parser/provider tests for fresh readings, missing timestamps, and stale data.
++- Preserved existing music, calendar, Panchangam, preferences, and notification framework.
++- Local smoke checks passed for parser/provider fresh and stale samples, JS syntax, XML, bridge method matching, and audio asset integrity.
++- Full Gradle/Android build and live portal validation remain pending.
+diff -ruN sabari_original/README.md sabari_src/README.md
+--- sabari_original/README.md	2026-11-29 06:53:34.898337175 +0000
++++ sabari_src/README.md	2026-11-29 06:54:33.038469563 +0000
+@@ -13,3 +13,9 @@
+   ```bash
+   gradle testDebugUnitTest assembleDebug --stacktrace
+   ```
++
++## V2.2.1 live-data integration
++
++The Alerts Center now has a read-only HTTPS provider for the Sabari Portal (Pathanamthitta District Administration). It extracts labelled darshan wait time, Sannidhanam temperature/weather summary, Pamba reservoir percentage and the portal's update timestamp. Live display is withheld unless all readings are present and the portal timestamp is within 15 minutes. Manual refresh bypasses the short cache. No crowd-risk or weather warning is inferred. See `V2.2.1_LIVE_DATA_NOTES.md`.
++
++The integration has parser/provider fixture tests; the real portal's raw HTML/network behavior still needs on-device validation because outbound network access was unavailable in the development sandbox.
+diff -ruN sabari_original/V2.2.1_LIVE_DATA_NOTES.md sabari_src/V2.2.1_LIVE_DATA_NOTES.md
+--- sabari_original/V2.2.1_LIVE_DATA_NOTES.md	1970-01-01 00:00:00.000000000 +0000
++++ sabari_src/V2.2.1_LIVE_DATA_NOTES.md	2026-11-29 06:53:32.290389915 +0000
+@@ -0,0 +1,11 @@
++# V2.2.1 — Sabari Portal integration
++
++- Read-only HTTPS request to the public Sabari Portal (Pathanamthitta District Administration).
++- Parses only labelled darshan waiting time, Sannidhanam temperature/summary, Pamba reservoir percentage and portal update timestamp.
++- Requires all three readings and a portal timestamp no older than 15 minutes before it marks the feed LIVE_VERIFIED.
++- No inferred crowd-risk or weather warning is generated.
++- Network failures, missing fields, unexpected redirects/content types and stale timestamps fail closed with no live readings.
++- Manual Refresh bypasses the 2-minute cache; category changes use the cache.
++- Source: https://sabariportaldcpta.in/index.php
++
++The live source HTML and network behavior were not directly validated from this sandbox because outbound DNS/network access is unavailable. The parser/provider tests use an explicit fixture and do not prove portal access on-device.
+diff -ruN sabari_original/app/build.gradle.kts sabari_src/app/build.gradle.kts
+--- sabari_original/app/build.gradle.kts	2026-11-29 06:53:34.900178718 +0000
++++ sabari_src/app/build.gradle.kts	2026-11-29 06:53:32.288898527 +0000
+@@ -11,8 +11,8 @@
+         applicationId = "com.sabarimala.yatraguide"
+         minSdk = 24
+         targetSdk = 34
+-        versionCode = 4
+-        versionName = "2.2.0"
++        versionCode = 5
++        versionName = "2.2.1"
+ 
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+     }
+diff -ruN sabari_original/app/src/main/assets/index.html sabari_src/app/src/main/assets/index.html
+--- sabari_original/app/src/main/assets/index.html	2026-11-29 06:53:34.901888672 +0000
++++ sabari_src/app/src/main/assets/index.html	2026-11-29 06:52:29.594410827 +0000
+@@ -646,7 +646,7 @@
+     <div class="card card-hero">
+       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+         <span class="badge badge-warn" id="feedAvailabilityBadge">LIVE FEED UNAVAILABLE</span>
+-        <button class="btn btn-outline btn-sm" onclick="loadUpdatesFeed()">🔄 <span data-ta="புதுப்பி" data-en="Refresh">புதுப்பி</span></button>
++        <button class="btn btn-outline btn-sm" onclick="loadUpdatesFeed(true)">🔄 <span data-ta="புதுப்பி" data-en="Refresh">புதுப்பி</span></button>
+       </div>
+       <h2 style="margin:8px 0 4px;color:var(--gold);font-size:1rem;" data-ta="சபரிமலை நேரடி அறிவிப்புகள் & எச்சரிக்கைகள்" data-en="Sabarimala Updates & Alerts Center">சபரிமலை நேரடி அறிவிப்புகள் & எச்சரிக்கைகள்</h2>
+       <p class="small" id="feedStatusMessage" style="margin:0;"></p>
+@@ -1418,9 +1418,14 @@
+ }
+ 
+ // ==================== UPDATES, ALERTS & NOTIFICATIONS ====================
+-function loadUpdatesFeed() {
++function loadUpdatesFeed(forceRefresh = false) {
+   if (hasNative) {
+-    try { updatesFeed = JSON.parse(window.AndroidBridge.getUpdatesFeedJson(activeAlertCategory)); } catch (e) {}
++    try {
++      const bridge = window.AndroidBridge;
++      updatesFeed = JSON.parse(forceRefresh && bridge.refreshUpdatesFeedJson
++        ? bridge.refreshUpdatesFeedJson(activeAlertCategory)
++        : bridge.getUpdatesFeedJson(activeAlertCategory));
++    } catch (e) {}
+   } else {
+     updatesFeed = {
+       availability: 'UNAVAILABLE_NO_TRUSTED_SOURCE',
+diff -ruN sabari_original/app/src/main/java/com/sabarimala/yatraguide/MainActivity.kt sabari_src/app/src/main/java/com/sabarimala/yatraguide/MainActivity.kt
+--- sabari_original/app/src/main/java/com/sabarimala/yatraguide/MainActivity.kt	2026-11-29 06:53:34.954714154 +0000
++++ sabari_src/app/src/main/java/com/sabarimala/yatraguide/MainActivity.kt	2026-11-29 06:52:29.589409809 +0000
+@@ -715,14 +715,16 @@
+         // --- Updates & Alerts Framework ---
+         @JavascriptInterface
+         fun getUpdatesFeedJson(categoryId: String): String {
+-            val category = if (categoryId.isBlank() || categoryId == "all") {
+-                null
+-            } else {
+-                AlertCategory.fromId(categoryId)
+-            }
++            val category = if (categoryId.isBlank() || categoryId == "all") null else AlertCategory.fromId(categoryId)
+             return updatesRepository.getUpdates(category).toJson().toString()
+         }
+ 
++        @JavascriptInterface
++        fun refreshUpdatesFeedJson(categoryId: String): String {
++            val category = if (categoryId.isBlank() || categoryId == "all") null else AlertCategory.fromId(categoryId)
++            return updatesRepository.getUpdates(category, forceRefresh = true).toJson().toString()
++        }
++
+         // --- Notification Channels & Preferences ---
+         @JavascriptInterface
+         fun getNotificationStatusJson(): String = notificationManager.getStatusJson().toString()
+diff -ruN sabari_original/app/src/main/java/com/sabarimala/yatraguide/data/SabariPortalParser.kt sabari_src/app/src/main/java/com/sabarimala/yatraguide/data/SabariPortalParser.kt
+--- sabari_original/app/src/main/java/com/sabarimala/yatraguide/data/SabariPortalParser.kt	1970-01-01 00:00:00.000000000 +0000
++++ sabari_src/app/src/main/java/com/sabarimala/yatraguide/data/SabariPortalParser.kt	2026-11-29 06:52:02.640065314 +0000
+@@ -0,0 +1,98 @@
++package com.sabarimala.yatraguide.data
++
++import java.util.Calendar
++import java.util.Locale
++import java.util.TimeZone
++
++/** Parsed, source-stamped values from the public Sabari Portal operations pulse. */
++data class SabariPortalSnapshot(
++    val darshanWaitMinutes: Int?,
++    val sannidhanamTemperatureC: Int?,
++    val sannidhanamWeather: String?,
++    val pambaReservoirPercent: Int?,
++    val sourceUpdatedEpochMs: Long?
++) {
++    val hasCoreReadings: Boolean
++        get() = darshanWaitMinutes != null && sannidhanamTemperatureC != null && pambaReservoirPercent != null
++}
++
++/** Small dependency-free parser; intentionally extracts only labelled, numeric portal fields. */
++object SabariPortalParser {
++    private val pulseTimestamp = Regex(
++        "(?i)Sabarimala\\s+Live\\s+Operations\\s+Pulse\\s+Updated\\s+(\\d{1,2}:\\d{2}\\s*(?:AM|PM))"
++    )
++    private val queueTimestamp = Regex(
++        "(?i)Sannidhanam\\s+Nadapandhal\\s+Movement.{0,80}?Updated\\s+(\\d{1,2}:\\d{2}\\s*(?:AM|PM))"
++    )
++    private val waitTime = Regex("(?i)Darshan\\s+Wait\\s+Time\\s+(\\d{1,3})\\s*(?:minutes?|mins?)")
++    private val waitFallback = Regex("(?i)(\\d{1,3})\\s*Minutes?\\s+waiting")
++    private val temperature = Regex("(?i)Sannidhanam\\s+Weather\\s+(\\d{1,2})\\s*°\\s*C")
++    private val reservoir = Regex("(?i)Pamba\\s+Reservoir\\s+(\\d{1,3})\\s*%")
++    private val weatherSummary = Regex("(?i)Sannidhanam\\s+Weather\\s+\\d{1,2}\\s*°\\s*C\\s*(.{0,80}?)\\s*Pamba\\s+Reservoir")
++
++    fun parse(html: String, nowEpochMs: Long): SabariPortalSnapshot {
++        val text = htmlToText(html)
++        val wait = waitTime.find(text)?.groupValues?.get(1)?.toIntOrNull()
++            ?: waitFallback.find(text)?.groupValues?.get(1)?.toIntOrNull()
++        val temp = temperature.find(text)?.groupValues?.get(1)?.toIntOrNull()
++        val reservoirPercent = reservoir.find(text)?.groupValues?.get(1)?.toIntOrNull()
++        val weather = weatherSummary.find(text)?.groupValues?.get(1)?.trim()?.takeIf { it.isNotBlank() }
++        val timestampText = pulseTimestamp.find(text)?.groupValues?.get(1)
++            ?: queueTimestamp.find(text)?.groupValues?.get(1)
++        return SabariPortalSnapshot(
++            darshanWaitMinutes = wait?.takeIf { it in 0..600 },
++            sannidhanamTemperatureC = temp?.takeIf { it in -10..60 },
++            sannidhanamWeather = weather,
++            pambaReservoirPercent = reservoirPercent?.takeIf { it in 0..100 },
++            sourceUpdatedEpochMs = timestampText?.let { parseIndiaTime(it, nowEpochMs) }
++        )
++    }
++
++    private fun htmlToText(html: String): String {
++        val withoutScripts = Regex("(?is)<(script|style|noscript)\\b[^>]*>.*?</\\1>").replace(html, " ")
++        val spaced = Regex("(?is)<(?:br\\s*/?|/p|/div|/section|/li|/h[1-6])\\s*>").replace(withoutScripts, " ")
++        val stripped = Regex("(?is)<[^>]+>").replace(spaced, " ")
++        return decodeEntities(stripped).replace(Regex("\\s+"), " ").trim()
++    }
++
++    private fun decodeEntities(value: String): String {
++        var s = value
++            .replace("&nbsp;", " ", true)
++            .replace("&#160;", " ")
++            .replace("&amp;", "&", true)
++            .replace("&lt;", "<", true)
++            .replace("&gt;", ">", true)
++            .replace("&quot;", "\"", true)
++            .replace("&#39;", "'", true)
++            .replace("&apos;", "'", true)
++        val numeric = Regex("&#(x[0-9a-fA-F]+|[0-9]+);?")
++        s = numeric.replace(s) { match ->
++            val raw = match.groupValues[1]
++            val code = if (raw.startsWith("x", true)) raw.substring(1).toIntOrNull(16) else raw.toIntOrNull()
++            if (code != null && code in 0..0x10FFFF) String(Character.toChars(code)) else match.value
++        }
++        return s
++    }
++
++    private fun parseIndiaTime(timeText: String, nowEpochMs: Long): Long? {
++        val format = java.text.SimpleDateFormat("h:mm a", Locale.US).apply {
++            isLenient = false
++            timeZone = TimeZone.getTimeZone("Asia/Kolkata")
++        }
++        val normalized = timeText.replace(Regex("\\s+"), " ").trim().uppercase(Locale.US)
++        val parsed = try { format.parse(normalized)?.time } catch (_: Exception) { null } ?: return null
++        val timeCalendar = Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata"), Locale.US).apply {
++            timeInMillis = parsed
++        }
++        val now = Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata"), Locale.US).apply {
++            timeInMillis = nowEpochMs
++        }
++        timeCalendar.set(Calendar.YEAR, now.get(Calendar.YEAR))
++        timeCalendar.set(Calendar.MONTH, now.get(Calendar.MONTH))
++        timeCalendar.set(Calendar.DAY_OF_MONTH, now.get(Calendar.DAY_OF_MONTH))
++        var result = timeCalendar.timeInMillis
++        // If a portal's clock-only stamp appears slightly ahead, assume it refers to yesterday.
++        if (result > nowEpochMs + 5 * 60 * 1000L) result -= 24 * 60 * 60 * 1000L
++        return result
++    }
++}
+diff -ruN sabari_original/app/src/main/java/com/sabarimala/yatraguide/data/SabariPortalUpdatesProvider.kt sabari_src/app/src/main/java/com/sabarimala/yatraguide/data/SabariPortalUpdatesProvider.kt
+--- sabari_original/app/src/main/java/com/sabarimala/yatraguide/data/SabariPortalUpdatesProvider.kt	1970-01-01 00:00:00.000000000 +0000
++++ sabari_src/app/src/main/java/com/sabarimala/yatraguide/data/SabariPortalUpdatesProvider.kt	2026-11-29 06:53:53.000483873 +0000
+@@ -0,0 +1,172 @@
++package com.sabarimala.yatraguide.data
++
++import com.sabarimala.yatraguide.model.AlertCategory
++import com.sabarimala.yatraguide.model.AlertSeverity
++import com.sabarimala.yatraguide.model.FeedAvailability
++import com.sabarimala.yatraguide.model.TrustedSourceReference
++import com.sabarimala.yatraguide.model.UpdatesFeedStatus
++import com.sabarimala.yatraguide.model.YatraAlert
++import java.net.HttpURLConnection
++import java.net.URL
++import java.util.Locale
++import java.util.TimeZone
++
++/** Read-only HTTPS integration for the publicly accessible District Administration Sabari Portal. */
++class SabariPortalUpdatesProvider(
++    private val clock: () -> Long = { System.currentTimeMillis() },
++    private val htmlFetcher: (() -> String)? = null
++) : TrustedUpdatesProvider {
++    private val portalUrl = "https://sabariportaldcpta.in/index.php"
++    private val sourceName = "Sabari Portal — District Administration, Pathanamthitta"
++    private val freshnessLimitMs = 15 * 60 * 1000L
++    private val cacheLimitMs = 2 * 60 * 1000L
++    private var cached: UpdatesFeedStatus? = null
++    private var cacheCheckedAt: Long = 0L
++
++    @Synchronized
++    override fun fetchUpdates(forceRefresh: Boolean): UpdatesFeedStatus {
++        val now = clock()
++        val cachedStatus = cached
++        if (!forceRefresh && cachedStatus != null && now - cacheCheckedAt in 0 until cacheLimitMs &&
++            cachedStatus.availability == FeedAvailability.LIVE_VERIFIED &&
++            now - cachedStatus.lastCheckedEpochMs <= freshnessLimitMs
++        ) return cachedStatus
++
++        return try {
++            val snapshot = SabariPortalParser.parse(htmlFetcher?.invoke() ?: fetchPortalHtml(), now)
++            val sourceUpdated = snapshot.sourceUpdatedEpochMs
++            if (!snapshot.hasCoreReadings || sourceUpdated == null || now - sourceUpdated !in 0..freshnessLimitMs) {
++                offlineStatus(now, if (sourceUpdated == null) "timestamp_missing" else "stale_or_incomplete")
++            } else {
++                val alerts = buildList {
++                    snapshot.darshanWaitMinutes?.let { minutes ->
++                        add(YatraAlert(
++                            id = "sabari-queue-${sourceUpdated}", category = AlertCategory.CROWD,
++                            severity = AlertSeverity.INFO,
++                            titleTa = "தரிசன காத்திருப்பு நேரம்", titleEn = "Darshan waiting time",
++                            messageTa = "தரிசன காத்திருப்பு: $minutes நிமிடங்கள். இது போர்டலில் பதிவான தகவல்; கூட்ட எச்சரிக்கை எனப் பொருள் கொள்ள வேண்டாம்.",
++                            messageEn = "Reported waiting time: $minutes minutes. This is a portal reading, not a crowd-risk rating.",
++                            sourceName = sourceName, sourceUrl = portalUrl, publishedEpochMs = sourceUpdated
++                        ))
++                    }
++                    snapshot.sannidhanamTemperatureC?.let { temp ->
++                        val summary = snapshot.sannidhanamWeather?.let { " ($it)" } ?: ""
++                        add(YatraAlert(
++                            id = "sabari-weather-${sourceUpdated}", category = AlertCategory.WEATHER,
++                            severity = AlertSeverity.INFO,
++                            titleTa = "சன்னிதானம் வானிலை", titleEn = "Sannidhanam weather",
++                            messageTa = "சன்னிதானம்: $temp°C$summary. தனியான எச்சரிக்கை உருவாக்கப்படவில்லை.",
++                            messageEn = "Sannidhanam: $temp°C$summary. No warning is inferred from this reading.",
++                            sourceName = sourceName, sourceUrl = portalUrl, publishedEpochMs = sourceUpdated
++                        ))
++                    }
++                    snapshot.pambaReservoirPercent?.let { percent ->
++                        add(YatraAlert(
++                            id = "sabari-reservoir-${sourceUpdated}", category = AlertCategory.ROUTE,
++                            severity = AlertSeverity.INFO,
++                            titleTa = "பம்பை நீர்த்தேக்கம்", titleEn = "Pamba reservoir",
++                            messageTa = "போர்டலில் பதிவான நீர்த்தேக்க நிலை: $percent%. இதை ஆற்றின் குளியல் பாதுகாப்பு நிலையாகக் கருத வேண்டாம்.",
++                            messageEn = "Portal-reported storage: $percent%. This is not a river-bathing safety assessment.",
++                            sourceName = sourceName, sourceUrl = portalUrl, publishedEpochMs = sourceUpdated
++                        ))
++                    }
++                }
++                val updatedText = formatIndiaTime(sourceUpdated)
++                UpdatesFeedStatus(
++                    availability = FeedAvailability.LIVE_VERIFIED,
++                    lastCheckedEpochMs = sourceUpdated,
++                    sourceName = sourceName,
++                    statusMessageTa = "சபரி போர்டிலிருந்து HTTPS மூலம் வாசிக்கப்பட்ட தகவல். போர்டல் பதிவு நேரம்: $updatedText (இந்திய நேரம்). ஒவ்வொரு வாசிப்பும் தனித்தனியாக சரிபார்க்கப்படவில்லை; அதிகாரப்பூர்வ மூலத்தில் உள்ள பதிவுகள் மட்டுமே காட்டப்படுகின்றன.",
++                    statusMessageEn = "Read over HTTPS from the Sabari Portal. Portal timestamp: $updatedText IST. Readings are displayed as reported, not independently verified; no warning levels are inferred.",
++                    alerts = alerts,
++                    officialReferences = references()
++                ).also { cached = it; cacheCheckedAt = now }
++            }
++        } catch (_: Exception) {
++            offlineStatus(now, "fetch_failed")
++        }
++    }
++
++    private fun offlineStatus(now: Long, reason: String): UpdatesFeedStatus {
++        val ta = when (reason) {
++            "timestamp_missing" -> "போர்டல் தரவு கிடைத்தது, ஆனால் புதுப்பிப்பு நேரத்தை உறுதிப்படுத்த முடியவில்லை. நேரடி நிலை காட்டப்படவில்லை."
++            "stale_or_incomplete" -> "போர்டல் தரவு முழுமையற்றது அல்லது 15 நிமிடங்களுக்கு மேல் பழையது. பழைய அளவீடுகள் நேரடி தகவலாகக் காட்டப்படவில்லை."
++            else -> "சபரி போர்டலை தற்போது அணுக முடியவில்லை. நேரடி அளவீடுகள் அல்லது எச்சரிக்கைகள் காட்டப்படவில்லை."
++        }
++        val en = when (reason) {
++            "timestamp_missing" -> "Portal content was received, but its update time could not be validated. Live status is withheld."
++            "stale_or_incomplete" -> "Portal readings are incomplete or older than 15 minutes. Old readings are not shown as live."
++            else -> "The Sabari Portal could not be reached. No live readings or alerts are displayed."
++        }
++        return UpdatesFeedStatus(
++            availability = FeedAvailability.OFFLINE, lastCheckedEpochMs = now, sourceName = null,
++            statusMessageTa = ta, statusMessageEn = en, alerts = emptyList(), officialReferences = references()
++        )
++    }
++
++    private fun fetchPortalHtml(): String {
++        val connection = (URL(portalUrl).openConnection() as HttpURLConnection).apply {
++            requestMethod = "GET"
++            connectTimeout = 7000
++            readTimeout = 7000
++            instanceFollowRedirects = true
++            setRequestProperty("User-Agent", "SabarimalaYatraGuide/2.2.1 (read-only pilgrim updates)")
++            setRequestProperty("Accept", "text/html")
++        }
++        try {
++            connection.connect()
++            val finalUrl = connection.url.toURI()
++            if (finalUrl.scheme != "https" || finalUrl.host.lowercase(Locale.US) !in setOf("sabariportaldcpta.in", "www.sabariportaldcpta.in")) {
++                throw IllegalStateException("Unexpected portal redirect")
++            }
++            if (connection.responseCode != HttpURLConnection.HTTP_OK) throw IllegalStateException("Portal HTTP ${connection.responseCode}")
++            val type = connection.contentType.orEmpty().lowercase(Locale.US)
++            if (!type.contains("text/html")) throw IllegalStateException("Unexpected portal content type")
++            val input = connection.inputStream
++            val bytes = input.use { stream ->
++                val output = java.io.ByteArrayOutputStream()
++                val buffer = ByteArray(8192)
++                var total = 0
++                while (true) {
++                    val count = stream.read(buffer)
++                    if (count < 0) break
++                    total += count
++                    if (total > 1_500_000) throw IllegalStateException("Portal page exceeds size limit")
++                    output.write(buffer, 0, count)
++                }
++                output.toByteArray()
++            }
++            val charset = connection.contentType?.let { Regex("(?i)charset=([^;]+)").find(it)?.groupValues?.get(1)?.trim() }
++                ?: "UTF-8"
++            return String(bytes, java.nio.charset.Charset.forName(charset))
++        } finally {
++            connection.disconnect()
++        }
++    }
++
++    private fun formatIndiaTime(epochMs: Long): String {
++        return java.text.SimpleDateFormat("dd MMM yyyy, h:mm a", Locale.ENGLISH).apply {
++            timeZone = TimeZone.getTimeZone("Asia/Kolkata")
++        }.format(epochMs)
++    }
++
++    private fun references() = listOf(
++        TrustedSourceReference(
++            nameTa = "சபரி போர்டல் — பத்தனம்திட்டா மாவட்ட நிர்வாகம்",
++            nameEn = "Sabari Portal — District Administration, Pathanamthitta",
++            roleTa = "பதிவான தரிசன நேரம், வானிலை, நீர்த்தேக்கம் மற்றும் அறிவிப்புகள்",
++            roleEn = "Reported operations readings, weather, reservoir status and official advisories",
++            url = portalUrl
++        ),
++        TrustedSourceReference(
++            nameTa = "சபரிமலை ஆன்லைன் தரிசனம் (TDB)", nameEn = "Sabarimala Online Virtual Queue (TDB)",
++            roleTa = "அதிகாரப்பூர்வ தரிசன முன்பதிவு", roleEn = "Official Virtual Queue booking",
++            url = "https://sabarimalaonline.org"
++        ),
++        TrustedSourceReference(
++            nameTa = "இந்திய வானிலை ஆய்வு மையம் (IMD)", nameEn = "India Meteorological Department (IMD)",
++            roleTa = "வானிலை எச்சரிக்கைகள்", roleEn = "Weather warnings and forecasts",
++            url = "https://mausam.imd.gov.in/thiruvananthapuram/"
++        )
++    )
++}
+diff -ruN sabari_original/app/src/main/java/com/sabarimala/yatraguide/data/SongLibraryRepository.kt sabari_src/app/src/main/java/com/sabarimala/yatraguide/data/SongLibraryRepository.kt
+--- sabari_original/app/src/main/java/com/sabarimala/yatraguide/data/SongLibraryRepository.kt	2026-11-29 06:53:34.955456271 +0000
++++ sabari_src/app/src/main/java/com/sabarimala/yatraguide/data/SongLibraryRepository.kt	2026-11-29 06:53:32.289171258 +0000
+@@ -151,9 +151,7 @@
+             subtitleEn = "Local Device Audio • Offline",
+             artist = "My Devotional Library",
+             raga = "",
+-            lyricsTa = "சுவாமியே சரணம் ஐயப்பா!
+-
+-$cleanTitle",
++            lyricsTa = "சுவாமியே சரணம் ஐயப்பா!\n\n$cleanTitle",
+             sourceType = SongSourceType.LOCAL_URI,
+             uriString = contentUri,
+             durationMs = durationMs,
+diff -ruN sabari_original/app/src/main/java/com/sabarimala/yatraguide/data/TrustedUpdatesRepository.kt sabari_src/app/src/main/java/com/sabarimala/yatraguide/data/TrustedUpdatesRepository.kt
+--- sabari_original/app/src/main/java/com/sabarimala/yatraguide/data/TrustedUpdatesRepository.kt	2026-11-29 06:53:34.955677374 +0000
++++ sabari_src/app/src/main/java/com/sabarimala/yatraguide/data/TrustedUpdatesRepository.kt	2026-11-29 06:53:32.289434425 +0000
+@@ -5,23 +5,17 @@
+ import com.sabarimala.yatraguide.model.TrustedSourceReference
+ import com.sabarimala.yatraguide.model.UpdatesFeedStatus
+ 
+-/**
+- * Contract for integrating verified live Sabarimala information feeds in future releases
+- * (e.g., official Travancore Devaswom Board, Kerala Police Sabari Portal, IMD Kerala API).
+- */
++/** Contract for trusted read-only updates; forceRefresh bypasses the short portal cache. */
+ interface TrustedUpdatesProvider {
+-    fun fetchUpdates(): UpdatesFeedStatus
++    fun fetchUpdates(forceRefresh: Boolean = false): UpdatesFeedStatus
+ }
+ 
+-/**
+- * Honest default provider used when no verified live backend endpoint is configured.
+- * Strictly avoids fabricating live crowd numbers, weather alerts, or emergency notices.
+- */
++/** Offline fallback used in tests or when no network-backed provider is selected. */
+ class DefaultOfflineUpdatesProvider(
+     private val clock: () -> Long = { System.currentTimeMillis() }
+ ) : TrustedUpdatesProvider {
+ 
+-    override fun fetchUpdates(): UpdatesFeedStatus {
++    override fun fetchUpdates(forceRefresh: Boolean): UpdatesFeedStatus {
+         return UpdatesFeedStatus(
+             availability = FeedAvailability.UNAVAILABLE_NO_TRUSTED_SOURCE,
+             lastCheckedEpochMs = clock(),
+@@ -64,10 +58,10 @@
+ }
+ 
+ class TrustedUpdatesRepository(
+-    private val provider: TrustedUpdatesProvider = DefaultOfflineUpdatesProvider()
++    private val provider: TrustedUpdatesProvider = SabariPortalUpdatesProvider()
+ ) {
+-    fun getUpdates(categoryFilter: AlertCategory? = null): UpdatesFeedStatus {
+-        val status = provider.fetchUpdates()
++    fun getUpdates(categoryFilter: AlertCategory? = null, forceRefresh: Boolean = false): UpdatesFeedStatus {
++        val status = provider.fetchUpdates(forceRefresh)
+         if (categoryFilter == null) return status
+         return status.copy(alerts = status.alerts.filter { it.category == categoryFilter })
+     }
+diff -ruN sabari_original/app/src/test/java/com/sabarimala/yatraguide/SabariPortalParserTest.kt sabari_src/app/src/test/java/com/sabarimala/yatraguide/SabariPortalParserTest.kt
+--- sabari_original/app/src/test/java/com/sabarimala/yatraguide/SabariPortalParserTest.kt	1970-01-01 00:00:00.000000000 +0000
++++ sabari_src/app/src/test/java/com/sabarimala/yatraguide/SabariPortalParserTest.kt	2026-11-29 06:52:39.492273434 +0000
+@@ -0,0 +1,72 @@
++package com.sabarimala.yatraguide
++
++import com.sabarimala.yatraguide.data.SabariPortalParser
++import com.sabarimala.yatraguide.data.SabariPortalUpdatesProvider
++import com.sabarimala.yatraguide.model.AlertCategory
++import com.sabarimala.yatraguide.model.FeedAvailability
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++import java.text.SimpleDateFormat
++import java.util.Locale
++import java.util.TimeZone
++
++class SabariPortalParserTest {
++    private val html = """
++        <html><body>
++        <h2>Sabarimala Live Operations Pulse Updated 11:29 AM</h2>
++        <div>Darshan Wait Time 5 Mins Normal</div>
++        <div>Sannidhanam Weather 28°C Sunny · Rain: 0 mm</div>
++        <div>Pamba Reservoir 29% Live Storage Status: Normal</div>
++        <section>Real-Time Sabarimala Operations</section>
++        <div>Pilgrim Queue &amp; Darshan Wait Sannidhanam Nadapandhal Movement · Updated 11:29 AM</div>
++        <div>5 Minutes waiting Queue Segment Flow Normal Monitoring Checkpoint Pampa</div>
++        </body></html>
++    """.trimIndent()
++
++    @Test
++    fun extractsOnlyLabelledReadingsAndPortalTimestamp() {
++        val now = ist("29 Nov 2026 11:30 AM")
++        val snapshot = SabariPortalParser.parse(html, now)
++        assertEquals(5, snapshot.darshanWaitMinutes)
++        assertEquals(28, snapshot.sannidhanamTemperatureC)
++        assertTrue(snapshot.sannidhanamWeather.orEmpty().contains("Sunny"))
++        assertEquals(29, snapshot.pambaReservoirPercent)
++        assertNotNull(snapshot.sourceUpdatedEpochMs)
++        assertEquals(ist("29 Nov 2026 11:29 AM"), snapshot.sourceUpdatedEpochMs)
++    }
++
++    @Test
++    fun missingTimestampDoesNotQualifyAsLive() {
++        val now = ist("29 Nov 2026 11:30 AM")
++        val noStamp = html.replace("Sabarimala Live Operations Pulse Updated 11:29 AM", "Sabarimala Live Operations Pulse")
++        val snapshot = SabariPortalParser.parse(noStamp, now)
++        assertTrue(snapshot.hasCoreReadings)
++        assertEquals(null, snapshot.sourceUpdatedEpochMs)
++    }
++
++    @Test
++    fun providerMarksFreshSampleLiveAndFiltersCategories() {
++        val now = ist("29 Nov 2026 11:30 AM")
++        val provider = SabariPortalUpdatesProvider(clock = { now }, htmlFetcher = { html })
++        val status = provider.fetchUpdates(forceRefresh = true)
++        assertEquals(FeedAvailability.LIVE_VERIFIED, status.availability)
++        assertEquals(3, status.alerts.size)
++        val filtered = status.alerts.filter { it.category == AlertCategory.WEATHER }
++        assertEquals(1, filtered.size)
++    }
++
++    @Test
++    fun stalePortalSnapshotIsNotDisplayedAsLive() {
++        val now = ist("29 Nov 2026 11:50 AM")
++        val provider = SabariPortalUpdatesProvider(clock = { now }, htmlFetcher = { html })
++        val status = provider.fetchUpdates(forceRefresh = true)
++        assertEquals(FeedAvailability.OFFLINE, status.availability)
++        assertTrue(status.alerts.isEmpty())
++    }
++
++    private fun ist(value: String): Long = SimpleDateFormat("dd MMM yyyy h:mm a", Locale.US).apply {
++        timeZone = TimeZone.getTimeZone("Asia/Kolkata")
++    }.parse(value)!!.time
++}
+diff -ruN sabari_original/app/src/test/java/com/sabarimala/yatraguide/TrustedUpdatesRepositoryTest.kt sabari_src/app/src/test/java/com/sabarimala/yatraguide/TrustedUpdatesRepositoryTest.kt
+--- sabari_original/app/src/test/java/com/sabarimala/yatraguide/TrustedUpdatesRepositoryTest.kt	2026-11-29 06:53:34.964339094 +0000
++++ sabari_src/app/src/test/java/com/sabarimala/yatraguide/TrustedUpdatesRepositoryTest.kt	2026-11-29 06:52:39.354108527 +0000
+@@ -2,6 +2,7 @@
+ 
+ import com.sabarimala.yatraguide.data.TrustedUpdatesProvider
+ import com.sabarimala.yatraguide.data.TrustedUpdatesRepository
++import com.sabarimala.yatraguide.data.DefaultOfflineUpdatesProvider
+ import com.sabarimala.yatraguide.model.AlertCategory
+ import com.sabarimala.yatraguide.model.AlertSeverity
+ import com.sabarimala.yatraguide.model.FeedAvailability
+@@ -15,7 +16,7 @@
+ 
+     @Test
+     fun defaultProviderNeverFabricatesLiveAlerts() {
+-        val repo = TrustedUpdatesRepository()
++        val repo = TrustedUpdatesRepository(DefaultOfflineUpdatesProvider())
+         val status = repo.getUpdates()
+ 
+         assertEquals(FeedAvailability.UNAVAILABLE_NO_TRUSTED_SOURCE, status.availability)
+@@ -26,7 +27,7 @@
+     @Test
+     fun customTrustedProviderSupportsCategoryFiltering() {
+         val customProvider = object : TrustedUpdatesProvider {
+-            override fun fetchUpdates(): UpdatesFeedStatus {
++            override fun fetchUpdates(forceRefresh: Boolean): UpdatesFeedStatus {
+                 return UpdatesFeedStatus(
+                     availability = FeedAvailability.LIVE_VERIFIED,
+                     lastCheckedEpochMs = 1700000000000L,

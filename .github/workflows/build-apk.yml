@@ -13,7 +13,7 @@ jobs:
       - name: Extract audited source
         run: unzip -o SabarimalaYatraGuide_V2_2_Audited_Complete.zip -d project
       - name: Apply V2.2.1 patch
-        run: gzip -dc tools/v2.2.1.patch.gz | patch -d project -p1
+        run: patch -d project -p1 < tools/v2.2.1.patch
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
