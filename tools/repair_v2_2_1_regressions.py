@@ -55,21 +55,27 @@ replace_once(
     "security validator test expectations",
 )
 
-# 3) Imported song metadata must not carry a generic chant that collides with
-# Tamil searches for the built-in songs.
+# 3) Local audio and auto-discovered bundled tracks must not use a generic chant
+# as placeholder metadata, because that makes Tamil phrase searches collide.
 song_path = "app/src/main/java/com/sabarimala/yatraguide/data/SongLibraryRepository.kt"
 song = read(song_path)
-if "lyricsTa = cleanTitle" not in song:
-    escaped = 'lyricsTa = "சுவாமியே சரணம் ஐயப்பா!\\n\\n$cleanTitle"'
-    if escaped in song:
-        song = song.replace(escaped, "lyricsTa = cleanTitle", 1)
-    else:
-        multiline = re.compile(r'lyricsTa = "சுவாமியே சரணம் ஐயப்பா!\n\n\$cleanTitle"')
-        song, count = multiline.subn("lyricsTa = cleanTitle", song, count=1)
-        if count != 1:
-            raise SystemExit(f"Could not locate local-song lyrics placeholder: {song_path}")
+local_old = 'subtitleEn = "Local Device Audio • Offline",\n            artist = "My Devotional Library",\n            raga = "",\n            lyricsTa = "சுவாமியே சரணம் ஐயப்பா!\\n\\n$cleanTitle",'
+local_new = local_old.replace('lyricsTa = "சுவாமியே சரணம் ஐயப்பா!\\n\\n$cleanTitle"', "lyricsTa = cleanTitle")
+if local_old in song:
+    song = song.replace(local_old, local_new, 1)
     write(song_path, song)
     FIXES.append("local-song search placeholder lyrics")
+elif local_new not in song:
+    raise SystemExit(f"Could not locate local-song lyrics placeholder: {song_path}")
+
+fallback_old = 'artist = "Sabarimala Devotional",\n                    raga = "",\n                    lyricsTa = "சுவாமியே சரணம் ஐயப்பா!",'
+fallback_new = fallback_old.replace('lyricsTa = "சுவாமியே சரணம் ஐயப்பா!"', "lyricsTa = cleanTitle")
+if fallback_old in song:
+    song = song.replace(fallback_old, fallback_new, 1)
+    write(song_path, song)
+    FIXES.append("auto-discovered-song search placeholder lyrics")
+elif fallback_new not in song:
+    raise SystemExit(f"Could not locate auto-discovered song lyrics placeholder: {song_path}")
 
 # 4) The missing-timestamp test must remove both timestamp forms recognized by
 # the parser (the operations-pulse heading and its fallback queue timestamp).
