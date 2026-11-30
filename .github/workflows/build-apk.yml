@@ -14,6 +14,8 @@ jobs:
         run: unzip -o SabarimalaYatraGuide_V2_2_Audited_Complete.zip -d project
       - name: Apply V2.2.1 patch
         run: patch -d project -p1 < tools/v2.2.1.patch
+      - name: Apply verified regression repairs
+        run: python3 tools/repair_v2_2_1_regressions.py project
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
