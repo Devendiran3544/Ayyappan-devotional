@@ -1,44 +1,43 @@
-name: Build & Test Sabarimala Yatra Guide V2.2.1
+name: Build & Test Sabarimala Yatra Guide V2.4 APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Extract audited source
-        run: unzip -o SabarimalaYatraGuide_V2_2_Audited_Complete.zip -d project
-      - name: Apply V2.2.1 patch
-        run: patch -d project -p1 < tools/v2.2.1.patch
-      - name: Apply verified regression repairs
-        run: python3 tools/repair_v2_2_1_regressions.py project
-      - uses: actions/setup-java@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
           java-version: '17'
-          distribution: temurin
-      - uses: gradle/actions/setup-gradle@v4
+          distribution: 'temurin'
+
+      - name: Accept Android SDK Licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
-      - name: Run unit tests
-        working-directory: project
-        run: gradle testDebugUnitTest --stacktrace
-      - name: Build APK
-        working-directory: project
+          gradle-version: '8.11.1'
+
+      - name: Run Unit Tests & Lint
+        run: gradle testDebugUnitTest lintDebug --stacktrace
+
+      - name: Build Installable Debug APK
         run: gradle assembleDebug --stacktrace
-      - name: Package source ZIP
-        working-directory: project
-        run: zip -qr ../SabarimalaYatraGuide-V2.2.1-source.zip .
-      - name: Rename APK
-        working-directory: project
-        run: cp app/build/outputs/apk/debug/app-debug.apk ../SabarimalaYatraGuide-v2.2.1.apk
-      - uses: actions/upload-artifact@v4
+
+      - name: Rename APK Artifact
+        run: cp app/build/outputs/apk/debug/app-debug.apk SabarimalaYatraGuide-v2.4.0.apk
+
+      - name: Upload Installable APK Artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: SabarimalaYatraGuide-V2.2.1
-          path: |
-            SabarimalaYatraGuide-v2.2.1.apk
-            SabarimalaYatraGuide-V2.2.1-source.zip
+          name: SabarimalaYatraGuide-V2.4-APK
+          path: SabarimalaYatraGuide-v2.4.0.apk
           retention-days: 90

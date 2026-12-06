@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">சபரிமலை யாத்திரை</string>
+    <string name="channel_temple_updates_name">Temple Updates</string>
+    <string name="channel_temple_updates_desc">Temple opening, closing, Mandala and Makaravilakku schedule updates</string>
+    <string name="channel_travel_updates_name">Travel Updates</string>
+    <string name="channel_travel_updates_desc">Pilgrimage routes, Nilakkal parking and KSRTC shuttle travel notices</string>
+    <string name="channel_weather_alerts_name">Weather Alerts</string>
+    <string name="channel_weather_alerts_desc">Heavy rain, fog and hill weather advisories for Sabarimala region</string>
+    <string name="channel_emergency_name">Emergency Notifications</string>
+    <string name="channel_emergency_desc">Critical safety and emergency pilgrimage notifications</string>
+    <string name="channel_announcements_name">Important Announcements</string>
+    <string name="channel_announcements_desc">Verified pilgrimage announcements and Virtual Queue notices</string>
+</resources>

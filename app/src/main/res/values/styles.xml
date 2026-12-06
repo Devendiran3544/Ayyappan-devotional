@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SabarimalaYatra" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#120B07</item>
+        <item name="android:navigationBarColor">#120B07</item>
+        <item name="android:windowBackground">#120B07</item>
+    </style>
+</resources>

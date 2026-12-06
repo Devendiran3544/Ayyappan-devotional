@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="ta" data-theme="temple_dark" data-font="normal">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+<title>சபரிமலை யாத்திரை வழிகாட்டி V2.3 | Sabarimala Yatra Guide</title>
+<style>
+  :root, [data-theme="temple_dark"] {
+    --bg: #120B07;
+    --bg2: #1B110B;
+    --card: #24170F;
+    --card2: #2F1E14;
+    --border: rgba(245, 184, 65, 0.24);
+    --gold: #F5B841;
+    --saffron: #F97316;
+    --cream: #FFF7ED;
+    --muted: #CBB6A4;
+    --green: #22C55E;
+    --red: #EF4444;
+    --amber: #F59E0B;
+    --hero-grad: linear-gradient(135deg, #3D1F0D 0%, #1C1009 100%);
+    --player-grad: linear-gradient(155deg, #391C0B 0%, #1B0F08 100%);
+    --topbar-bg: rgba(24, 14, 8, 0.96);
+    --nav-bg: #160D08;
+    --btn-dark-text: #1A0D06;
+  }
+  [data-theme="amoled"] {
+    --bg: #000000;
+    --bg2: #0D0B0A;
+    --card: #14100D;
+    --card2: #1F1813;
+    --border: rgba(245, 184, 65, 0.26);
+    --gold: #F8C456;
+    --saffron: #FB923C;
+    --cream: #FFFFFF;
+    --muted: #B8ABA0;
+    --hero-grad: linear-gradient(135deg, #241308 0%, #090604 100%);
+    --player-grad: linear-gradient(155deg, #221208 0%, #080604 100%);
+    --topbar-bg: rgba(0, 0, 0, 0.96);
+    --nav-bg: #070504;
+    --btn-dark-text: #000000;
+  }
+  [data-theme="saffron_light"] {
+    --bg: #FFF9F2;
+    --bg2: #F7EBDD;
+    --card: #FFFFFF;
+    --card2: #FCEFD9;
+    --border: rgba(180, 83, 9, 0.24);
+    --gold: #B45309;
+    --saffron: #EA580C;
+    --cream: #23140A;
+    --muted: #6B4F3B;
+    --green: #15803D;
+    --red: #DC2626;
+    --amber: #B45309;
+    --hero-grad: linear-gradient(135deg, #FFE8C8 0%, #FFF5E6 100%);
+    --player-grad: linear-gradient(155deg, #FFECD1 0%, #FFF7EC 100%);
+    --topbar-bg: rgba(255, 249, 242, 0.97);
+    --nav-bg: #FFF3E3;
+    --btn-dark-text: #FFFFFF;
+  }
+  [data-theme="high_contrast"] {
+    --bg: #000000;
+    --bg2: #111111;
+    --card: #161616;
+    --card2: #242424;
+    --border: #FFD700;
+    --gold: #FFD700;
+    --saffron: #FF9900;
+    --cream: #FFFFFF;
+    --muted: #E5E5E5;
+    --green: #4ADE80;
+    --red: #FF5555;
+    --amber: #FFD700;
+    --hero-grad: #161616;
+    --player-grad: #161616;
+    --topbar-bg: #000000;
+    --nav-bg: #000000;
+    --btn-dark-text: #000000;
+  }
+
+  [data-font="large"] { font-size: 17px; }
+  [data-font="normal"] { font-size: 15px; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  *:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  body {
+    margin: 0;
+    font-family: 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    padding-bottom: 138px;
+    line-height: 1.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--topbar-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .lamp-icon {
+    width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+    background: radial-gradient(circle at 50% 30%, #F97316, #7C2D12);
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 0 12px rgba(249,115,22,0.3);
+  }
+  .brand h1 { margin: 0; font-size: 0.98rem; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand p { margin: 0; font-size: 0.72rem; color: var(--muted); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .chip-btn {
+    background: rgba(245, 184, 65, 0.14); color: var(--gold);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 6px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    min-height: 34px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .chant-chip {
+    padding: 6px 9px;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .chant-chip.playing {
+    background: var(--gold);
+    color: var(--btn-dark-text);
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(245, 184, 65, 0.55);
+  }
+
+  main { padding: 12px 12px 24px; max-width: 740px; margin: 0 auto; }
+  .tab-panel { display: none; animation: fadeIn 0.18s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px);} to { opacity: 1; transform: translateY(0);} }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; margin-bottom: 12px;
+  }
+  .card-hero { background: var(--hero-grad); border-color: rgba(245, 184, 65, 0.45); }
+  .section-title {
+    margin: 0 0 10px; font-size: 0.98rem; color: var(--gold);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 700;
+    background: rgba(249, 115, 22, 0.18); color: var(--gold);
+    border: 1px solid rgba(249, 115, 22, 0.4);
+  }
+  .badge-green { background: rgba(34, 197, 94, 0.16); color: var(--green); border-color: rgba(34, 197, 94, 0.42); }
+  .badge-warn { background: rgba(245, 158, 11, 0.16); color: var(--amber); border-color: rgba(245, 158, 11, 0.45); }
+  .badge-red { background: rgba(239, 68, 68, 0.18); color: var(--red); border-color: rgba(239, 68, 68, 0.45); }
+  .small { font-size: 0.78rem; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px;
+  }
+  .stat-box .lbl { font-size: 0.72rem; color: var(--muted); }
+  .stat-box .val { font-size: 0.95rem; font-weight: 700; color: var(--gold); margin-top: 2px; }
+
+  .btn {
+    border: none; border-radius: 10px; padding: 10px 14px; min-height: 40px;
+    font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-primary { background: linear-gradient(135deg, #F97316, #D97706); color: var(--btn-dark-text); }
+  .btn-outline { background: rgba(245, 184, 65, 0.12); color: var(--gold); border: 1px solid var(--border); }
+  .btn-green { background: rgba(34, 197, 94, 0.16); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.42); }
+  .btn-red { background: rgba(239, 68, 68, 0.16); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.42); }
+  .btn-sm { padding: 6px 10px; min-height: 34px; font-size: 0.76rem; border-radius: 8px; }
+
+  select, input[type="text"], input[type="search"] {
+    width: 100%; background: var(--bg2); color: var(--cream);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; font-size: 0.9rem; outline: none; min-height: 42px;
+  }
+
+  /* Sub-pills */
+  .sub-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+  .sub-pills::-webkit-scrollbar { display: none; }
+  .sub-pill {
+    flex-shrink: 0; background: var(--bg2); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 7px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .sub-pill.active { background: var(--gold); color: var(--btn-dark-text); border-color: var(--gold); }
+
+  /* Audio Player */
+  .player-box {
+    background: var(--player-grad); border: 1px solid rgba(245,184,65,0.45);
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
+  .now-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .now-title { font-size: 1.05rem; font-weight: 800; color: var(--gold); margin: 4px 0 2px; }
+  .now-sub { font-size: 0.78rem; color: var(--muted); }
+  .seek-row { display: flex; align-items: center; gap: 8px; margin: 12px 0 6px; font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  input[type="range"] { flex: 1; accent-color: var(--saffron); height: 6px; cursor: pointer; }
+  .ctrl-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0; }
+  .ctrl-circle {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--card2); border: 1px solid var(--border);
+    color: var(--cream); font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ctrl-circle.on { border-color: var(--gold); color: var(--gold); background: rgba(245, 184, 65, 0.16); }
+  .ctrl-play {
+    width: 58px; height: 58px;
+    background: linear-gradient(135deg, #F97316, #F5B841);
+    color: #1A0D06; font-size: 22px; border: none;
+    box-shadow: 0 0 18px rgba(249,115,22,0.4);
+  }
+  .song-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 11px; border-radius: 11px;
+    background: var(--bg2); border: 1px solid transparent; margin-bottom: 8px;
+  }
+  .song-item.active { border-color: var(--gold); background: rgba(249, 115, 22, 0.13); }
+  .song-main { min-width: 0; flex: 1; cursor: pointer; }
+  .song-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .ico-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(245,184,65,0.1); border: 1px solid var(--border);
+    color: var(--cream); font-size: 14px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ico-btn.fav { color: #F43F5E; border-color: rgba(244,63,94,0.5); }
+
+  /* V2.4 Ayyappan Music Module */
+  .music-hero-banner {
+    background: linear-gradient(135deg, rgba(124,45,18,0.85), rgba(30,15,8,0.95));
+    border: 1px solid rgba(245,184,65,0.48);
+    border-radius: 14px; padding: 12px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .music-hero-art {
+    width: 56px; height: 56px; border-radius: 12px; flex-shrink: 0;
+    background: radial-gradient(circle at center, rgba(249,115,22,0.35), rgba(26,13,6,0.9));
+    border: 1px solid rgba(245,184,65,0.5);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .cat-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px; cursor: pointer; text-align: left;
+    transition: border-color 0.15s ease, transform 0.1s ease;
+  }
+  .cat-card.active { border-color: var(--gold); background: rgba(245,184,65,0.12); }
+  .song-thumb {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    object-fit: cover; background: var(--card2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .song-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge-yt { background: rgba(239,68,68,0.16); color: #FCA5A5; border-color: rgba(239,68,68,0.42); }
+  .badge-dl { background: rgba(56,189,248,0.16); color: #7DD3FC; border-color: rgba(56,189,248,0.42); }
+  .yt-player-wrap {
+    position: relative; width: 100%; padding-top: 56.25%;
+    background: #000; border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(245,184,65,0.4); margin-bottom: 10px;
+  }
+  .yt-player-wrap iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+  }
+  .dl-bar { height: 6px; width: 100%; background: var(--card2); border-radius: 999px; overflow: hidden; margin-top: 5px; }
+  .dl-bar-fill { height: 100%; background: linear-gradient(90deg, #F97316, #22C55E); transition: width 0.2s ease; }
+
+  .lyrics-box {
+    background: var(--bg2); border: 1px dashed var(--border);
+    border-radius: 10px; padding: 12px; font-size: 0.88rem;
+    line-height: 1.75; white-space: pre-line; max-height: 230px; overflow-y: auto;
+    color: var(--cream);
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  /* Checklist, Timeline, Helplines, Switches */
+  .chk-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px; background: var(--bg2);
+    border-radius: 9px; margin-bottom: 6px; cursor: pointer;
+  }
+  .chk-row input { width: 18px; height: 18px; accent-color: var(--saffron); flex-shrink: 0; }
+  .chk-row.done span { text-decoration: line-through; color: var(--muted); }
+
+  .timeline { border-left: 2px solid var(--saffron); padding-left: 14px; margin-left: 6px; }
+  .tl-item { position: relative; margin-bottom: 12px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -20px; top: 5px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold); border: 2px solid var(--bg);
+  }
+  .tl-title { font-weight: 700; font-size: 0.9rem; color: var(--cream); }
+  .tl-desc { font-size: 0.78rem; color: var(--muted); }
+
+  .help-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--bg2); padding: 10px 12px; border-radius: 10px; margin-bottom: 8px;
+    border: 1px solid var(--border);
+  }
+  .help-num { font-size: 0.96rem; font-weight: 800; color: var(--gold); }
+
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--bg2); padding: 10px 12px; border-radius: 10px; margin-bottom: 8px;
+    border: 1px solid var(--border);
+  }
+  .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background: #554236; transition: 0.2s; border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background: #FFF; transition: 0.2s; border-radius: 50%;
+  }
+  .switch input:checked + .slider { background: var(--saffron); }
+  .switch input:checked + .slider:before { transform: translateX(20px); }
+
+  /* Persistent Mini Player */
+  .mini-player {
+    position: fixed; bottom: 64px; left: 8px; right: 8px; z-index: 48;
+    max-width: 720px; margin: 0 auto;
+    background: var(--card2); border: 1px solid var(--gold);
+    border-radius: 12px; padding: 8px 10px;
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+  }
+  .mini-player.visible { display: flex; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: var(--nav-bg); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    padding: 6px 2px 8px;
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 0.68rem; font-weight: 700; cursor: pointer; padding: 4px 2px;
+  }
+  .nav-btn .ico { font-size: 18px; }
+  .nav-btn.active { color: var(--gold); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 80;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%; max-width: 680px; max-height: 78vh; overflow-y: auto;
+    background: var(--card); border-top: 2px solid var(--gold);
+    border-radius: 18px 18px 0 0; padding: 16px;
+  }
+
+
+  /* Tamil Calendar & Panchangam Grid (V2.1) */
+  .cal-header-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px;
+  }
+  .cal-weekdays {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 4px; text-align: center;
+  }
+  .cal-wd { font-size: 0.7rem; font-weight: 800; color: var(--gold); padding: 4px 0; }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+  }
+  .cal-cell {
+    background: var(--bg2); border: 1px solid transparent; border-radius: 9px;
+    padding: 5px 2px; min-height: 52px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    position: relative; transition: border-color 0.15s, background 0.15s;
+  }
+  .cal-cell.empty { background: transparent; cursor: default; pointer-events: none; }
+  .cal-cell.sabarimala-open { background: rgba(249, 115, 22, 0.10); }
+  .cal-cell.today { border-color: var(--saffron); box-shadow: 0 0 0 1px var(--saffron) inset; }
+  .cal-cell.selected { border-color: var(--gold); background: rgba(245, 184, 65, 0.22); }
+  .cal-gday { font-size: 0.88rem; font-weight: 800; color: var(--cream); line-height: 1.1; }
+  .cal-tday { font-size: 0.66rem; color: var(--gold); font-weight: 700; line-height: 1.1; }
+  .cal-dots { display: flex; gap: 3px; height: 6px; align-items: center; justify-content: center; }
+  .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .dot-season { background: var(--saffron); }
+  .dot-fast { background: var(--green); }
+  .dot-fest { background: var(--gold); }
+  .panch-row {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    padding: 8px 10px; background: var(--bg2); border-radius: 9px; margin-bottom: 6px;
+    border: 1px solid var(--border);
+  }
+  .panch-k { font-size: 0.76rem; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+  .panch-v { font-size: 0.84rem; color: var(--cream); text-align: right; font-weight: 700; }
+  .panch-sub { font-size: 0.72rem; color: var(--muted); font-weight: 400; display: block; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 0.72rem; color: var(--muted); align-items: center; }
+  .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+
+  .toast {
+    position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--btn-dark-text); font-weight: 700; font-size: 0.8rem;
+    padding: 8px 16px; border-radius: 999px; z-index: 95;
+    opacity: 0; pointer-events: none; transition: opacity 0.22s; text-align: center;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="lamp-icon" aria-hidden="true">🪔</div>
+    <div style="min-width:0;">
+      <h1 data-ta="சபரிமலை யாத்திரை வழிகாட்டி" data-en="Sabarimala Yatra Guide">சபரிமலை யாத்திரை வழிகாட்டி</h1>
+      <p data-ta="சுவாமியே சரணம் ஐயப்பா • v2.4" data-en="Swamiye Saranam Ayyappa • v2.4">சுவாமியே சரணம் ஐயப்பா • v2.4</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="chip-btn chant-chip" id="chantBtn" onclick="toggleChantAudio(event)" title="Saranam Ayyappa Chant" aria-label="Play or stop the Saranam Ayyappa chant" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    </button>
+    <button class="chip-btn" onclick="openDisplayModal()" aria-label="Appearance and accessibility settings">🎨</button>
+    <button class="chip-btn" id="langToggle" onclick="toggleLang()" aria-label="Switch language">EN</button>
+  </div>
+  <audio id="saranamChantAudio" src="songs/saranam.mp3" preload="none" loop></audio>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: DEVOTIONAL AUDIO PLAYER ==================== -->
+  <section id="tab-songs" class="tab-panel active" aria-label="Devotional Audio Player">
+    <div class="player-box">
+      <div class="now-header">
+        <div>
+          <span class="badge badge-green" id="engineBadge" data-ta="Media3 பின்னணி இசை • ஆஃப்லைன்" data-en="Media3 Background Audio • Offline">Media3 பின்னணி இசை • ஆஃப்லைன்</span>
+          <div class="now-title" id="nowTitle">சுவாமியே சரணம் ஐயப்பா (108 சரண கோஷம்)</div>
+          <div class="now-sub" id="nowSub">மத்யமாவதி ராகம் • லாக்-ஸ்கிரீன் & புளூடூத் கட்டுப்பாடு</div>
+        </div>
+        <button class="ico-btn" id="nowFavBtn" onclick="toggleCurrentFavorite()" aria-label="Toggle Favorite">🤍</button>
+      </div>
+
+      <div class="seek-row">
+        <span id="curTime">0:00</span>
+        <input type="range" id="seekBar" min="0" max="1000" value="0" aria-label="Seek audio position" oninput="onSeekInput(this.value)" onchange="onSeekCommit(this.value)" />
+        <span id="durTime">0:33</span>
+      </div>
+
+      <div class="ctrl-row">
+        <button class="ctrl-circle" id="shuffleBtn" onclick="toggleShuffle()" aria-label="Shuffle" title="Shuffle">🔀</button>
+        <button class="ctrl-circle" onclick="prevTrack()" aria-label="Previous track" title="Previous">⏮</button>
+        <button class="ctrl-circle ctrl-play" id="playPauseBtn" onclick="togglePlay()" aria-label="Play or Pause">▶</button>
+        <button class="ctrl-circle" onclick="nextTrack()" aria-label="Next track" title="Next">⏭</button>
+        <button class="ctrl-circle on" id="repeatBtn" onclick="cycleRepeat()" aria-label="Repeat mode" title="Repeat">🔁</button>
+      </div>
+
+      <div class="pill-row" style="justify-content:center;">
+        <button class="btn btn-outline btn-sm" onclick="openQueueModal()">📋 <span data-ta="வரிசை (Queue)" data-en="Queue">வரிசை (Queue)</span> <span id="queueCountBadge">(0)</span></button>
+        <button class="btn btn-outline btn-sm" id="voiceBtn" onclick="toggleTamilVoice()">🎙️ <span id="voiceLabel">தமிழ் குரல்: OFF</span></button>
+        <button class="btn btn-outline btn-sm" onclick="cycleSleepTimer()">⏱️ <span id="sleepLabel">Timer: Off</span></button>
+        <button class="btn btn-outline btn-sm" onclick="toggleWakeLock()">🔆 <span id="wakeLabel">Screen: Auto</span></button>
+      </div>
+    </div>
+
+    <!-- Library Search + Category & Source Filters (V2.4) -->
+    <div class="card">
+      <div class="music-hero-banner">
+        <div class="music-hero-art" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+            <path d="M24 6C26 11 29 14 29 18C29 21 26.8 23.5 24 23.5C21.2 23.5 19 21 19 18C19 14 22 11 24 6Z" fill="#F5B841"/>
+            <path d="M12 28H36L33 34H15L12 28Z" fill="#F97316"/>
+            <rect x="21" y="34" width="6" height="5" fill="#F5B841"/>
+            <rect x="14" y="39" width="20" height="3" rx="1.5" fill="#D97706"/>
+          </svg>
+        </div>
+        <div style="min-width:0;flex:1;">
+          <div style="font-weight:800;color:var(--gold);font-size:0.95rem;" data-ta="ஐயப்பன் தமிழ் பக்தி இசை (V2.4)" data-en="Ayyappan Tamil Devotional Music (V2.4)">ஐயப்பன் தமிழ் பக்தி இசை (V2.4)</div>
+          <div class="small" data-ta="புஷ்பவனம், யேசுதாஸ், ஸ்ரீஹரி, பழைய & புதிய திரைப்படம் + ஆஃப்லைன் MP3" data-en="Pushpavanam, Yesudas, Srihari, Old & New Movie Hits + Offline MP3">புஷ்பவனம், யேசுதாஸ், ஸ்ரீஹரி, பழைய & புதிய திரைப்படம் + ஆஃப்லைன் MP3</div>
+        </div>
+        <button class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="requestImportAudio()">➕ <span data-ta="MP3 சேர்க்க" data-en="Import">MP3 சேர்க்க</span></button>
+      </div>
+
+      <input type="search" id="songSearchInput" placeholder="பாடல், பாடகர், ஆல்பம், படம், ஆண்டு தேடுக (Search title, singer, album, movie, year)..." oninput="renderLibraryView()" style="margin-bottom:10px;" aria-label="Search devotional songs" />
+
+      <div class="sub-pills" role="tablist">
+        <button class="sub-pill active" id="lib-pill-all" onclick="setLibraryView('all')" data-ta="அனைத்தும்" data-en="All Songs">அனைத்தும்</button>
+        <button class="sub-pill" id="lib-pill-categories" onclick="setLibraryView('categories')" data-ta="பிரிவுகள் (6)" data-en="Categories (6)">பிரிவுகள் (6)</button>
+        <button class="sub-pill" id="lib-pill-favorites" onclick="setLibraryView('favorites')" data-ta="விருப்பம் ♥" data-en="Favorites ♥">விருப்பம் ♥</button>
+        <button class="sub-pill" id="lib-pill-playlists" onclick="setLibraryView('playlists')" data-ta="பிளேலிஸ்ட்" data-en="Playlists">பிளேலிஸ்ட்</button>
+        <button class="sub-pill" id="lib-pill-recent" onclick="setLibraryView('recent')" data-ta="சமீபத்தியவை" data-en="Recently Played">சமீபத்தியவை</button>
+        <button class="sub-pill" id="lib-pill-local" onclick="setLibraryView('local')" data-ta="ஆஃப்லைன் & பதிவிறக்கம்" data-en="Offline & Downloads">ஆஃப்லைன் & பதிவிறக்கம்</button>
+      </div>
+
+      <div id="categoryFilterBar" class="sub-pills" aria-label="Music category filters"></div>
+      <div id="sourceFilterBar" class="sub-pills" aria-label="Source filters"></div>
+
+      <div id="libraryBody"></div>
+    </div>
+
+    <!-- Lyrics + 108 Japa Counter -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+        <h2 class="section-title" style="margin:0;">📜 <span data-ta="தமிழ் பாடல் வரிகள் & சரண கோஷம்" data-en="Tamil Lyrics & Saranam Gosham">தமிழ் பாடல் வரிகள் & சரண கோஷம்</span></h2>
+        <button class="btn btn-green btn-sm" onclick="chantCurrentLyrics()">🗣️ <span data-ta="வாசி" data-en="Chant">வாசி</span></button>
+      </div>
+      <div class="lyrics-box" id="lyricsBox"></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:var(--bg2);padding:10px 12px;border-radius:10px;gap:8px;">
+        <div>
+          <div style="font-weight:700;color:var(--gold);" data-ta="108 சரண ஜப மாலை" data-en="108 Saranam Japa Counter">108 சரண ஜப மாலை</div>
+          <div class="small" data-ta="சுவாமியே சரணம் ஐயப்பா!" data-en="Swamiye Saranam Ayyappa!">சுவாமியே சரணம் ஐயப்பா!</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="resetJapa()" aria-label="Reset Japa counter">↺</button>
+          <button class="btn btn-primary" onclick="tapJapa()" id="japaBtn">📿 0 / 108</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB: TAMIL CALENDAR & PANCHANGAM ==================== -->
+  <section id="tab-calendar" class="tab-panel" aria-label="Tamil Calendar and Panchangam">
+    <div class="card card-hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <span class="badge badge-green" data-ta="ஆஃப்லைன் திருக்கணித பஞ்சாங்கம்" data-en="Offline Thirukanitha Panchangam">ஆஃப்லைன் திருக்கணித பஞ்சாங்கம்</span>
+        <span class="small" id="calTzBadge">IST (UTC+05:30)</span>
+      </div>
+      <label class="small" for="panchLocationSelect" data-ta="பஞ்சாங்க இடம் (உள்ளூர் சூரிய உதயம்):" data-en="Panchangam Location (Local Sunrise Rule):">பஞ்சாங்க இடம் (உள்ளூர் சூரிய உதயம்):</label>
+      <select id="panchLocationSelect" onchange="onChangePanchangamLocation(this.value)" style="margin-top:4px;"></select>
+    </div>
+
+    <!-- Monthly Calendar Card -->
+    <div class="card">
+      <div class="cal-header-row">
+        <button class="btn btn-outline btn-sm" onclick="shiftCalendarMonth(-1)" aria-label="Previous month">◀</button>
+        <div style="text-align:center;min-width:0;flex:1;">
+          <div style="font-weight:800;font-size:0.96rem;color:var(--gold);" id="calGregHeader">November 2026</div>
+          <div class="small" id="calTamilHeader">பராபவ வருடம் • ஐப்பசி – கார்த்திகை</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="shiftCalendarMonth(1)" aria-label="Next month">▶</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;">
+        <span class="small" id="calStatusText" data-ta="தேதியைத் தட்டி முழு பஞ்சாங்கம் காண்க" data-en="Tap any date for full Panchangam">தேதியைத் தட்டி முழு பஞ்சாங்கம் காண்க</span>
+        <button class="btn btn-primary btn-sm" onclick="jumpCalendarToday()">📅 <span data-ta="இன்று" data-en="Today">இன்று</span></button>
+      </div>
+
+      <div class="cal-weekdays" id="calWeekdaysRow"></div>
+      <div class="cal-grid" id="calGridContainer"></div>
+
+      <div class="legend-row">
+        <span class="legend-item"><span class="cal-dot dot-season"></span><span data-ta="சபரிமலை நடை திறப்பு" data-en="Sabarimala Open">சபரிமலை நடை திறப்பு</span></span>
+        <span class="legend-item"><span class="cal-dot dot-fest"></span><span data-ta="விழா / மாதப் பிறப்பு" data-en="Festival">விழா / மாதப் பிறப்பு</span></span>
+        <span class="legend-item"><span class="cal-dot dot-fast"></span><span data-ta="விரத நாள்" data-en="Fasting">விரத நாள்</span></span>
+      </div>
+    </div>
+
+    <!-- Selected Date Full Panchangam Panel -->
+    <div id="panchangamDetailContainer"></div>
+
+    <!-- Month Highlights (Sabarimala Events & Fasting Days) -->
+    <div class="card">
+      <h2 class="section-title">🪔 <span data-ta="இம்மாத சபரிமலை விழாக்கள் & விரத நாட்கள்" data-en="Month Sabarimala Festivals & Fasting Days">இம்மாத சபரிமலை விழாக்கள் & விரத நாட்கள்</span></h2>
+      <div id="calMonthHighlights"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: SABARIMALA PILGRIMAGE GUIDE ==================== -->
+  <section id="tab-guide" class="tab-panel" aria-label="Sabarimala Information">
+    <div class="card card-hero">
+      <span class="badge" data-ta="2026–27 மண்டல - மகரவிளக்கு காலம்" data-en="2026–27 Mandala–Makaravilakku Season">2026–27 மண்டல - மகரவிளக்கு காலம்</span>
+      <h2 style="margin:8px 0 4px;color:var(--gold);font-size:1.1rem;" data-ta="சபரிமலை ஸ்ரீ தர்மசாஸ்தா கோவில்" data-en="Sabarimala Sree Dharmasastha Temple">சபரிமலை ஸ்ரீ தர்மசாஸ்தா கோவில்</h2>
+      <p class="small" style="margin:0;" data-ta="பத்தனம்திட்டா மாவட்டம், கேரளா • கடல் மட்டத்திலிருந்து 468 மீ உயரம் • 41 நாட்கள் விரதம் & இருமுடி தரிசனம்." data-en="Pathanamthitta District, Kerala • Elevation 468m • 41-day Vratham & Irumudi Kettu Darshan.">பத்தனம்திட்டா மாவட்டம், கேரளா • கடல் மட்டத்திலிருந்து 468 மீ உயரம் • 41 நாட்கள் விரதம் & இருமுடி தரிசனம்.</p>
+    </div>
+
+    <div class="card" id="guideTodayPanchCard" style="cursor:pointer;" onclick="switchTab('calendar')">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div style="min-width:0;">
+          <div class="small" data-ta="இன்றைய தமிழ் தேதி & பஞ்சாங்கம்" data-en="Today's Tamil Date & Panchangam">இன்றைய தமிழ் தேதி & பஞ்சாங்கம்</div>
+          <div style="font-weight:800;color:var(--gold);font-size:0.95rem;" id="guideTodayTamilLine">பராபவ வருடம் • ...</div>
+          <div class="small" id="guideTodayAngamLine">...</div>
+        </div>
+        <span class="btn btn-outline btn-sm" style="flex-shrink:0;">📅 <span data-ta="பார்க்க" data-en="Open">பார்க்க</span></span>
+      </div>
+    </div>
+
+    <div class="card" id="guideLivePulseCard"></div>
+
+    <!-- Home Featured Ayyappan Music Section (V2.4) -->
+    <div class="card" id="guideFeaturedMusicCard"></div>
+
+    <div class="sub-pills">
+      <button class="sub-pill active" id="guide-pill-schedule" onclick="setGuideSection('schedule')" data-ta="நேரம் & சீசன்" data-en="Season & Timings">நேரம் & சீசன்</button>
+      <button class="sub-pill" id="guide-pill-routes" onclick="setGuideSection('routes')" data-ta="நடைபாதைகள்" data-en="Pilgrimage Routes">நடைபாதைகள்</button>
+      <button class="sub-pill" id="guide-pill-padi" onclick="setGuideSection('padi')" data-ta="18 படிகள் & Queue" data-en="18 Steps & Queue">18 படிகள் & Queue</button>
+      <button class="sub-pill" id="guide-pill-checklist" onclick="setGuideSection('checklist')" data-ta="இருமுடி பட்டியல்" data-en="Checklist">இருமுடி பட்டியல்</button>
+    </div>
+
+    <div id="guide-sec-schedule">
+      <div class="card">
+        <h2 class="section-title">📅 <span data-ta="மண்டல & மகரவிளக்கு தேதிகள் (2026–27)" data-en="Mandala & Makaravilakku Dates (2026–27)">மண்டல & மகரவிளக்கு தேதிகள் (2026–27)</span></h2>
+        <div class="grid2">
+          <div class="stat-box"><div class="lbl" data-ta="மண்டல பூஜை ஆரம்பம்" data-en="Mandala Season Opens">மண்டல பூஜை ஆரம்பம்</div><div class="val">Nov 16–17, 2026</div></div>
+          <div class="stat-box"><div class="lbl" data-ta="மண்டல பூஜை நிறைவு" data-en="Mandala Pooja Day">மண்டல பூஜை நிறைவு</div><div class="val">Dec 27, 2026</div></div>
+          <div class="stat-box"><div class="lbl" data-ta="மகரவிளக்கு திறப்பு" data-en="Makaravilakku Opens">மகரவிளக்கு திறப்பு</div><div class="val">Dec 30, 2026</div></div>
+          <div class="stat-box"><div class="lbl" data-ta="மகரஜோதி தரிசனம்" data-en="Makaravilakku Jyothi">மகரஜோதி தரிசனம்</div><div class="val">Jan 14, 2027</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 class="section-title" style="margin:0;">⏰ <span data-ta="முழு தினசரி பூஜை அட்டவணை (Sabari Portal)" data-en="Full Daily Pooja Schedule (Sabari Portal)">முழு தினசரி பூஜை அட்டவணை (Sabari Portal)</span></h2>
+          <button class="btn btn-outline btn-sm" onclick="openExternal('https://sabariportaldcpta.in/poojatiming.php')">🌐 Official</button>
+        </div>
+        <div id="livePoojaBanner" style="background:var(--bg2);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
+          <div class="small" id="livePoojaStatusLabel">IST Temple Ritual Status</div>
+          <div style="font-weight:800;color:var(--gold);font-size:0.92rem;" id="livePoojaActiveLine">...</div>
+          <div class="small" id="livePoojaNextLine">...</div>
+        </div>
+        <div class="timeline" id="fullPoojaTimeline">
+          <div class="tl-item"><div class="tl-title">03:00 AM — நடை திறப்பு & நிர்மால்ய தரிசனம்</div><div class="tl-desc">Temple Opens & Nirmalya Darshanam</div></div>
+          <div class="tl-item"><div class="tl-title">03:30 AM — கணபதி ஹோமம்</div><div class="tl-desc">Ganapathi Homam</div></div>
+          <div class="tl-item"><div class="tl-title">03:30 AM – 07:00 AM — நெய்யபிஷேகம் (பகுதி 1)</div><div class="tl-desc">Neyyabhishekam Session 1 (Irumudi Ghee Offering)</div></div>
+          <div class="tl-item"><div class="tl-title">07:30 AM — உஷ பூஜை</div><div class="tl-desc">Usha Pooja</div></div>
+          <div class="tl-item"><div class="tl-title">08:30 AM – 11:00 AM — நெய்யபிஷேகம் (பகுதி 2)</div><div class="tl-desc">Neyyabhishekam Session 2</div></div>
+          <div class="tl-item"><div class="tl-title">11:00 AM – 11:30 AM — அஷ்டாபிஷேகம்</div><div class="tl-desc">Ashtabhishekam</div></div>
+          <div class="tl-item"><div class="tl-title">11:10 AM — நெய் தோணி (Ney Thoni)</div><div class="tl-desc">Traditional Ney Thoni Ritual</div></div>
+          <div class="tl-item"><div class="tl-title">12:30 PM – 01:00 PM — உச்சிகால பூஜை & நடை அடைப்பு</div><div class="tl-desc">Ucha Pooja (12:30 PM); Sanctum closes for midday break at 1:00 PM</div></div>
+          <div class="tl-item"><div class="tl-title">03:00 PM — மாலை நடை திறப்பு</div><div class="tl-desc">Afternoon Sanctum Reopening</div></div>
+          <div class="tl-item"><div class="tl-title">06:30 PM — தீபாராதனை</div><div class="tl-desc">Evening Deeparadhana</div></div>
+          <div class="tl-item"><div class="tl-title">07:00 PM – 09:30 PM — புஷ்பாபிஷேகம்</div><div class="tl-desc">Pushpabhishekam</div></div>
+          <div class="tl-item"><div class="tl-title">09:30 PM — அத்தாழ பூஜை</div><div class="tl-desc">Athazha Pooja</div></div>
+          <div class="tl-item"><div class="tl-title">10:50 PM – 11:00 PM — ஹரிவராசனம் & நடை அடைப்பு</div><div class="tl-desc">Harivarasanam (10:50 PM) & Sanctum Closes at 11:00 PM</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="guide-sec-routes" style="display:none;">
+      <div class="card">
+        <h2 class="section-title">🥾 <span data-ta="1. பம்பை சின்னப் பாதை (மிகவும் பிரபலமானது)" data-en="1. Pamba Chinna Pathai (Most Popular)">1. பம்பை சின்னப் பாதை (மிகவும் பிரபலமானது)</span></h2>
+        <span class="badge badge-green">4.5 km • 2 – 3.5 hrs • Moderate–Steep</span>
+        <div class="timeline" style="margin-top:10px;">
+          <div class="tl-item"><div class="tl-title">பம்பை நதி & கணபதி கோவில் (0 km)</div><div class="tl-desc">Pamba Snanam, Ganapathi Darshan & trek start</div></div>
+          <div class="tl-item"><div class="tl-title">நீலிமலை ஏற்றம் (1.2 km)</div><div class="tl-desc">Steep climb — walk slowly; cardiology & oxygen booths available</div></div>
+          <div class="tl-item"><div class="tl-title">அப்பாச்சிமேடு & சபரிபீடம் (2.5 km)</div><div class="tl-desc">Appachimedu steep stretch & Sabari Peedam rest point</div></div>
+          <div class="tl-item"><div class="tl-title">மரக்கூட்டம் → சரம்குத்தி → சந்நிதானம் (4.5 km)</div><div class="tl-desc">Swami Ayyappan Road (easier gradient) or Traditional Path to Pathinettam Padi</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">🌲 <span data-ta="2. எருமேலி பெரிய பாதை (பாரம்பரிய காட்டுப்பாதை)" data-en="2. Erumeli Periya Pathai (Forest Trek)">2. எருமேலி பெரிய பாதை (பாரம்பரிய காட்டுப்பாதை)</span></h2>
+        <span class="badge">~45–61 km (via Azhutha) • 2–3 Days • Challenging</span>
+        <div class="timeline" style="margin-top:10px;">
+          <div class="tl-item"><div class="tl-title">எருமேலி பேட்டை துள்ளல் → பேரூர் தோடு</div><div class="tl-desc">Vavar Mosque & Dharmasastha Temple; Kanni Swamis perform Petta Thullal</div></div>
+          <div class="tl-item"><div class="tl-title">காளகெட்டி → அழுதா நதி & அழுதாமேடு</div><div class="tl-desc">Holy dip in Azhutha River; carry small pebble for Kallidamkunnu</div></div>
+          <div class="tl-item"><div class="tl-title">முக்குழி → கரிவளந்தோடு → கரிமலை</div><div class="tl-desc">Steep 7-tier Karimala climb & descent to Valiyanavattom</div></div>
+          <div class="tl-item"><div class="tl-title">பம்பை → சந்நிதானம்</div><div class="tl-desc">Joins Pamba Chinna Pathai for final 4.5 km ascent</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">⛰️ <span data-ta="3. புல்லுமேடு காட்டுப்பாதை (வண்டிப்பெரியார்)" data-en="3. Pullumedu Forest Route (Vandiperiyar)">3. புல்லுமேடு காட்டுப்பாதை (வண்டிப்பெரியார்)</span></h2>
+        <span class="badge">~12 km from Sathram • 4–5 hrs • Forest Permit Hours</span>
+        <p class="small" style="margin:8px 0 0;">குமுளி → வண்டிப்பெரியார் → சத்திரம் (Sathram) வழியாக நேரடியாக சந்நிதானத்திற்குச் செல்லும் காட்டு மலைப்பாதை. வனத்துறை அனுமதி நேரம் பொதுவாக காலை 7:00 AM – மதியம் 1:00 PM வரை (வானிலைக்கு ஏற்ப மாறலாம்).</p>
+      </div>
+      <div class="card">
+        <h2 class="section-title">🅿️ <span data-ta="4. நிலக்கல் பேஸ் கேம்ப் & பம்பை ஷட்டில்" data-en="4. Nilakkal Base Camp & Pamba Shuttle">4. நிலக்கல் பேஸ் கேம்ப் & பம்பை ஷட்டில்</span></h2>
+        <p class="small" style="margin:0;">தனியார் கார், வேன், பேருந்துகள் அனைத்தும் <b>நிலக்கல் (Nilakkal)</b> பார்க்கிங்கில் நிறுத்தப்பட வேண்டும். நிலக்கல்லிலிருந்து பம்பைக்கு (22 km / 45 mins) 24x7 <b>KSRTC Chain Service</b> பேருந்துகள் இயக்கப்படுகின்றன.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 class="section-title" style="margin:0;">🌿 <span data-ta="வனப்பாதை அனுமதி நேரங்கள் & விதிகள் (Sabari Portal)" data-en="Forest Route Entry Timings & Advisory">வனப்பாதை அனுமதி நேரங்கள் & விதிகள் (Sabari Portal)</span></h2>
+          <button class="btn btn-outline btn-sm" onclick="openExternal('https://sabariportaldcpta.in/forest_route_advisory.php')">🌐 Official</button>
+        </div>
+        <div class="panch-row"><span class="panch-k">Valadi → Sathram</span><span class="panch-v">05:30 AM – 10:00 AM</span></div>
+        <div class="panch-row"><span class="panch-k">Sathram (Pullumedu)</span><span class="panch-v">07:00 AM – 01:00 PM</span></div>
+        <div class="panch-row"><span class="panch-k">Azhuthakkadavu</span><span class="panch-v">07:00 AM – 02:30 PM</span></div>
+        <div class="panch-row"><span class="panch-k">Mukkuzhy</span><span class="panch-v">07:00 AM – 03:00 PM</span></div>
+        <div class="panch-row"><span class="panch-k">Urakkuzhi → Sathram Exit</span><span class="panch-v">08:00 AM – 11:00 AM</span></div>
+        <div class="small" style="margin-top:8px;background:var(--bg2);padding:10px;border-radius:9px;">
+          ⚠️ <b style="color:var(--gold);">முக்கிய வனத்துறை அறிவுறுத்தல்:</b><br>
+          • காட்டுப்பாதையில் <b>இரவு தங்க அனுமதி இல்லை</b> — அனுமதிக்கப்பட்ட நேரத்திற்குள் மட்டுமே நுழையவும்.<br>
+          • <b>பம்பை நதி தூய்மை:</b> ஆற்றில் பழைய துணிகள், சோப்பு, ஷாம்பு, பிளாஸ்டிக் போட வேண்டாம்.<br>
+          • வனவிலங்கு பாதுகாப்புக்காக அதிகாரப்பூர்வ பாதையில் குழுவாக மட்டுமே நடக்கவும்.
+        </div>
+      </div>
+    </div>
+
+    <div id="guide-sec-padi" style="display:none;">
+      <div class="card">
+        <h2 class="section-title">🎫 <span data-ta="Virtual Queue & Spot Booking விதிகள்" data-en="Virtual Queue & Spot Booking Rules">Virtual Queue & Spot Booking விதிகள்</span></h2>
+        <p class="small" style="margin:0 0 10px;">
+          • <b>Virtual Queue:</b> <span style="color:var(--gold);">sabarimalaonline.org</span> மூலம் இலவச தரிசன முன்பதிவு கட்டாயம்.<br>
+          • <b>Spot Booking:</b> நிலக்கல், எருமேலி மற்றும் வண்டிப்பெரியார் சத்திரம் மையங்களில் அசல் ஆதார் / பாஸ்போர்ட் / வாக்காளர் அடையாள அட்டையுடன் மட்டுமே கிடைக்கும் (பம்பையில் Spot Booking கிடையாது).<br>
+          • <b>41 நாட்கள் விரதம்:</b> துளசி/ருத்ராட்ச மாலை அணிந்து, இருமுடி கட்டிக்கொண்டு பதினெட்டுப் படிகள் ஏற வேண்டும்.
+        </p>
+        <button class="btn btn-outline btn-sm" onclick="openExternal('https://sabarimalaonline.org')">🌐 sabarimalaonline.org</button>
+      </div>
+      <div class="card">
+        <h2 class="section-title">🪜 <span data-ta="பதினெட்டுப் படிகள் & சந்நிதிகள்" data-en="Pathinettam Padi (18 Steps) & Shrines">பதினெட்டுப் படிகள் & சந்நிதிகள்</span></h2>
+        <p class="small" style="margin:0;">
+          • <b>படி 1–5:</b> பஞ்ச இந்திரியங்கள் (5 Senses — கண், காது, மூக்கு, வாய், மெய்)<br>
+          • <b>படி 6–13:</b> அஷ்ட ராகங்கள் (8 Passions — காமம், குரோதம், லோபம், மோகம், மதம், மாச்சரியம், அசூயை, டம்பம்)<br>
+          • <b>படி 14–16:</b> முக்குணங்கள் (3 Gunas — சத்துவம், ராஜசம், தாமசம்)<br>
+          • <b>படி 17–18:</b> வித்யா (அறிவு) & அவித்யா (அறியாமை)<br>
+          • <b>முக்கிய சந்நிதிகள்:</b> ஸ்ரீ தர்மசாஸ்தா, மாளிகைப்புரத்தம்மன், கன்னிமூல கணபதி, நாகராஜா, வாவர் சுவாமி, கடுத்த சுவாமி.
+        </p>
+      </div>
+    </div>
+
+    <div id="guide-sec-checklist" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h2 class="section-title" style="margin:0;">🎒 <span data-ta="இருமுடி & யாத்திரை சரிபார்ப்புப் பட்டியல்" data-en="Irumudi & Pilgrimage Checklist">இருமுடி & யாத்திரை சரிபார்ப்புப் பட்டியல்</span></h2>
+          <span class="badge badge-green" id="chkProgress">0/10</span>
+        </div>
+        <div id="checklistContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: TRAVEL, DISTANCE & BUSES ==================== -->
+  <section id="tab-travel" class="tab-panel" aria-label="Travel and Distance">
+    <div class="card">
+      <h2 class="section-title">🧭 <span data-ta="தூரம், பயண நேரம் & வழி கணக்கிடுதல்" data-en="From → To Distance, Time & Way">தூரம், பயண நேரம் & வழி கணக்கிடுதல்</span></h2>
+      <div style="margin-bottom:10px;">
+        <label class="small" for="fromCity" data-ta="புறப்படும் ஊர் (From City):" data-en="From City:">புறப்படும் ஊர் (From City):</label>
+        <select id="fromCity" onchange="calcRoute()"></select>
+      </div>
+      <div style="margin-bottom:6px;">
+        <label class="small" for="toDest" data-ta="சேரும் இடம் (To Destination):" data-en="To Destination:">சேரும் இடம் (To Destination):</label>
+        <select id="toDest" onchange="calcRoute()">
+          <option value="sannidhanam">சபரிமலை சந்நிதானம் (Road + Shuttle + Trek)</option>
+          <option value="pamba">பம்பை (Pamba Base — Road + KSRTC Shuttle)</option>
+          <option value="nilakkal">நிலக்கல் பார்க்கிங் (Nilakkal Parking — Direct Road)</option>
+        </select>
+      </div>
+    </div>
+    <div id="routeResultCard" class="card card-hero"></div>
+
+    <div class="card">
+      <h2 class="section-title">🚌 <span data-ta="பேருந்து & ரயில் வசதிகள்" data-en="Bus & Rail Travel Facilities">பேருந்து & ரயில் வசதிகள்</span></h2>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-title">KSRTC நிலக்கல் – பம்பை Chain Service (24x7)</div><div class="tl-desc">22 km • ஒவ்வொரு 5–10 நிமிடத்திற்கும் AC / Non-AC பேருந்துகள் • கட்டணம் சுமார் ₹50–₹80.</div></div>
+        <div class="tl-item"><div class="tl-title">TNSTC & SETC சிறப்புப் பேருந்துகள் (தமிழ்நாடு – பம்பை)</div><div class="tl-desc">சென்னை (கிளாம்பாக்கம் / கோயம்பேடு), கடலூர், திருச்சி, மதுரை, கோயம்புத்தூர், சேலம், புதுச்சேரி ஆகிய இடங்களிலிருந்து பம்பைக்கு நேரடி சிறப்புப் பேருந்துகள் (tnstc.in).</div></div>
+        <div class="tl-item"><div class="tl-title">KSRTC கேரளா ரயில் நிலைய இணைப்புப் பேருந்துகள்</div><div class="tl-desc">செங்கனூர் (90 km), கோட்டயம் (112 km), திருவல்லா (100 km), எர்ணாகுளம், திருவனந்தபுரம் ஆகிய ரயில் நிலையங்களிலிருந்து பம்பைக்கு தொடர் KSRTC பேருந்துகள்.</div></div>
+        <div class="tl-item"><div class="tl-title">Karnataka (KSRTC) & Telangana/AP (TGSRTC/APSRTC)</div><div class="tl-desc">பெங்களூரு, மைசூரு, ஹைதராபாத், விஜயவாடா, திருப்பதி நகரங்களிலிருந்து நிலக்கல்/பம்பைக்கு சீசன் சிறப்புப் பேருந்துகள்.</div></div>
+      </div>
+    </div>
+
+    <div class="card card-hero">
+      <h2 class="section-title">🗺️ <span data-ta="சபரி போர்டல் நேரடி பயண வசதிகள் (Official Tools)" data-en="Sabari Portal Official Travel & Map Tools">சபரி போர்டல் நேரடி பயண வசதிகள் (Official Tools)</span></h2>
+      <p class="small" style="margin:0 0 10px;" data-ta="பத்தனம்திட்டா மாவட்ட நிர்வாகத்தின் அதிகாரப்பூர்வ சபரி போர்டல் சேவைகளை நேரடியாகத் திறக்கவும்:" data-en="Open verified Pathanamthitta District Administration Sabari Portal services directly:">பத்தனம்திட்டா மாவட்ட நிர்வாகத்தின் அதிகாரப்பூர்வ சபரி போர்டல் சேவைகளை நேரடியாகத் திறக்கவும்:</p>
+      <div class="grid2">
+        <button class="btn btn-primary btn-sm" onclick="openExternal('https://sabariportaldcpta.in/ksrtc_transit_live.php')">🚌 <span data-ta="KSRTC நேரடி பஸ்" data-en="KSRTC Live Transit">KSRTC நேரடி பஸ்</span></button>
+        <button class="btn btn-outline btn-sm" onclick="openExternal('https://sabariportaldcpta.in/train_timetable.php')">🚆 <span data-ta="2026–27 ரயில் அட்டவணை" data-en="2026–27 Train Table">2026–27 ரயில் அட்டவணை</span></button>
+        <button class="btn btn-outline btn-sm" onclick="openExternal('https://sabariportaldcpta.in/infrastructure_map/')">🚻 <span data-ta="வசதிகள் வரைபடம்" data-en="Facilities Map">வசதிகள் வரைபடம்</span></button>
+        <button class="btn btn-outline btn-sm" onclick="openExternal('https://sabariportaldcpta.in/service_maps/servicesmap.php')">🛣️ <span data-ta="நெடுஞ்சாலை சேவைகள்" data-en="Highway Services">நெடுஞ்சாலை சேவைகள்</span></button>
+      </div>
+      <button class="btn btn-outline btn-sm" style="width:100%;margin-top:8px;" onclick="openExternal('https://sabariportaldcpta.in/lostfound/')">🔎 <span data-ta="தொலைந்த பொருட்கள் / Lost & Found டிராக்கர்" data-en="Official Lost & Found Token Tracker">தொலைந்த பொருட்கள் / Lost & Found டிராக்கர்</span></button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: UPDATES, ALERTS & NOTIFICATIONS ==================== -->
+  <section id="tab-updates" class="tab-panel" aria-label="Updates and Notifications">
+    <div class="card card-hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-warn" id="feedAvailabilityBadge">OFFLINE / TAP REFRESH</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-primary btn-sm" id="refreshFeedBtn" onclick="refreshLiveUpdatesFeed()">🔄 <span data-ta="நேரடி புதுப்பி" data-en="Live Refresh">நேரடி புதுப்பி</span></button>
+          <button class="btn btn-outline btn-sm" onclick="openExternal('https://sabariportaldcpta.in/index.php')">🌐 Portal</button>
+        </div>
+      </div>
+      <h2 style="margin:8px 0 4px;color:var(--gold);font-size:1rem;" data-ta="சபரி போர்டல் நேரடி அறிவிப்புகள் & நிலை" data-en="Sabari Portal Live Operations & Alerts">சபரி போர்டல் நேரடி அறிவிப்புகள் & நிலை</h2>
+      <p class="small" id="feedStatusMessage" style="margin:0;"></p>
+      <div class="small" id="feedTimestampLine" style="margin-top:4px;opacity:0.85;"></div>
+    </div>
+
+    <div id="sabariPulseContainer"></div>
+    <div class="sub-pills" id="alertCategoryPills"></div>
+    <div id="alertsListContainer"></div>
+
+    <div class="card">
+      <h2 class="section-title">🔗 <span data-ta="அதிகாரப்பூர்வ சரிபார்க்கப்பட்ட இணையதளங்கள்" data-en="Official Verified Reference Portals">அதிகாரப்பூர்வ சரிபார்க்கப்பட்ட இணையதளங்கள்</span></h2>
+      <div id="officialRefsContainer"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <h2 class="section-title" style="margin:0;">🔔 <span data-ta="அறிவிப்பு அமைப்புகள் (Notifications)" data-en="Notification Preferences">அறிவிப்பு அமைப்புகள் (Notifications)</span></h2>
+        <span class="badge" id="notifPermBadge">Checking...</span>
+      </div>
+      <p class="small" style="margin:0 0 10px;" data-ta="பேட்டரி சேமிப்பதற்காக தேவையற்ற பின்னணி சோதனைகள் இல்லை. நம்பகமான அறிவிப்புகள் இணைக்கப்படும்போது நீங்கள் தேர்வு செய்த பிரிவுகளுக்கு மட்டுமே அறிவிப்புகள் வரும்." data-en="Battery-friendly: no unnecessary background polling. Alerts will only fire for the categories you enable below.">பேட்டரி சேமிப்பதற்காக தேவையற்ற பின்னணி சோதனைகள் இல்லை. நம்பகமான அறிவிப்புகள் இணைக்கப்படும்போது நீங்கள் தேர்வு செய்த பிரிவுகளுக்கு மட்டுமே அறிவிப்புகள் வரும்.</p>
+      <div class="pill-row" style="margin-bottom:10px;">
+        <button class="btn btn-primary btn-sm" id="reqNotifPermBtn" onclick="requestNotifPermission()">🔔 <span data-ta="அனுமதி கொடு" data-en="Grant Permission">அனுமதி கொடு</span></button>
+        <button class="btn btn-outline btn-sm" onclick="openSystemNotifSettings()">⚙️ <span data-ta="Android Settings" data-en="System Settings">Android Settings</span></button>
+      </div>
+      <div id="notifCategoriesContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: HELPLINES & EMERGENCY ==================== -->
+  <section id="tab-help" class="tab-panel" aria-label="Helplines and Emergency">
+    <div class="card" style="border-color:rgba(239,68,68,0.5);">
+      <h2 class="section-title" style="color:var(--red);">🚨 <span data-ta="அவசரகால விரைவு அழைப்பு (Emergency SOS)" data-en="Quick Emergency SOS">அவசரகால விரைவு அழைப்பு (Emergency SOS)</span></h2>
+      <div class="grid2">
+        <button class="btn btn-red" onclick="callNumber('112')">📞 112 • SOS</button>
+        <button class="btn btn-primary" onclick="callNumber('1077')">🏛️ 1077 • Dist. Ctrl</button>
+        <button class="btn btn-outline" onclick="callNumber('0473514432')">📞 04735-14432</button>
+        <button class="btn btn-outline" onclick="callNumber('04735203232')">🚑 Pamba Health</button>
+        <button class="btn btn-outline" onclick="callNumber('04735202014')">👮 Sannidhanam PS</button>
+        <button class="btn btn-outline" onclick="callNumber('04735202030')">🚒 Pamba Fire</button>
+      </div>
+      <div class="pill-row" style="margin-top:10px;">
+        <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openExternal('https://sabariportaldcpta.in/sabari_contacts.php')">📒 <span data-ta="512 அரசு எண்கள் பட்டியல்" data-en="512 Official Directory">512 அரசு எண்கள் பட்டியல்</span></button>
+        <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openExternal('https://sabariportaldcpta.in/lostfound/')">🔎 <span data-ta="Lost & Found" data-en="Lost & Found">Lost & Found</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">📞 <span data-ta="அனைத்து சபரிமலை உதவி எண்கள்" data-en="All Sabarimala Helplines">அனைத்து சபரிமலை உதவி எண்கள்</span></h2>
+      <input type="search" id="helpSearch" placeholder="தேடுங்கள் (Police, Medical, KSRTC, Devaswom)..." oninput="renderHelplines()" style="margin-bottom:10px;" aria-label="Search helplines" />
+      <div id="helplineContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">🩺 <span data-ta="மலைப்பாதை அவசர பாதுகாப்பு குறிப்புகள்" data-en="Hill Trek Emergency & Safety Guide">மலைப்பாதை அவசர பாதுகாப்பு குறிப்புகள்</span></h2>
+      <p class="small" style="margin:0;">
+        • <b>நீலிமலை & அப்பாச்சிமேடு:</b> செங்குத்தான ஏற்றங்களில் மெதுவாக நடக்கவும்; மூச்சுத்திணறல் அல்லது நெஞ்சு வலி ஏற்பட்டால் உடனடியாக அருகிலுள்ள <b>Emergency Medical / Oxygen Booth</b> அணுகவும்.<br>
+        • <b>குழந்தைகள் & முதியவர்கள்:</b> பெயர் மற்றும் குடும்பத் தொடர்பு எண் எழுதிய அட்டையை சட்டைப் பையில் வைத்திருக்கவும்.<br>
+        • <b>காட்டுப்பாதை பாதுகாப்பு:</b> பெரிய பாதை மற்றும் புல்லுமேடு பாதைகளில் வனத்துறை அனுமதி நேரங்களில் மட்டுமே குழுவாகச் செல்லவும்.
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- Persistent Mini Player -->
+<div class="mini-player" id="miniPlayer" role="region" aria-label="Mini audio player">
+  <div style="min-width:0;flex:1;cursor:pointer;" onclick="jumpToPlayerTab()">
+    <div style="font-size:0.84rem;font-weight:800;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="miniTitle">சுவாமியே சரணம் ஐயப்பா</div>
+    <div class="small" id="miniTime">0:00 / 0:33</div>
+  </div>
+  <div style="display:flex;gap:6px;flex-shrink:0;">
+    <button class="ico-btn" onclick="togglePlay()" id="miniPlayBtn" aria-label="Play or pause">▶</button>
+    <button class="ico-btn" onclick="nextTrack()" aria-label="Next song">⏭</button>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="nav-btn active" id="nav-songs" onclick="switchTab('songs')"><span class="ico">🎵</span><span data-ta="பாடல்கள்" data-en="Audio">பாடல்கள்</span></button>
+  <button class="nav-btn" id="nav-calendar" onclick="switchTab('calendar')"><span class="ico">📅</span><span data-ta="காலண்டர்" data-en="Calendar">காலண்டர்</span></button>
+  <button class="nav-btn" id="nav-guide" onclick="switchTab('guide')"><span class="ico">🛕</span><span data-ta="தகவல்" data-en="Guide">தகவல்</span></button>
+  <button class="nav-btn" id="nav-travel" onclick="switchTab('travel')"><span class="ico">🧭</span><span data-ta="பயணம்" data-en="Travel">பயணம்</span></button>
+  <button class="nav-btn" id="nav-updates" onclick="switchTab('updates')"><span class="ico">🔔</span><span data-ta="அறிவிப்பு" data-en="Alerts">அறிவிப்பு</span></button>
+  <button class="nav-btn" id="nav-help" onclick="switchTab('help')"><span class="ico">🚨</span><span data-ta="உதவி" data-en="SOS">உதவி</span></button>
+</nav>
+
+<!-- Queue Modal -->
+<div class="modal-backdrop" id="queueModal" onclick="if(event.target===this) closeModals()">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 class="section-title" style="margin:0;">📋 <span data-ta="தற்போதைய பாடல் வரிசை (Playback Queue)" data-en="Current Playback Queue">தற்போதைய பாடல் வரிசை (Playback Queue)</span></h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModals()">✕</button>
+    </div>
+    <div id="queueListContainer"></div>
+  </div>
+</div>
+
+<!-- Add-to-Playlist Modal -->
+<div class="modal-backdrop" id="playlistPickerModal" onclick="if(event.target===this) closeModals()">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 class="section-title" style="margin:0;">➕ <span data-ta="பிளேலிஸ்டில் சேர்க்க" data-en="Add Song to Playlist">பிளேலிஸ்டில் சேர்க்க</span></h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModals()">✕</button>
+    </div>
+    <div id="playlistPickerBody"></div>
+  </div>
+</div>
+
+<!-- Appearance & Accessibility Modal -->
+<div class="modal-backdrop" id="displayModal" onclick="if(event.target===this) closeModals()">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 class="section-title" style="margin:0;">🎨 <span data-ta="தோற்றம் & அணுகல் அமைப்புகள்" data-en="Theme & Accessibility">தோற்றம் & அணுகல் அமைப்புகள்</span></h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModals()">✕</button>
+    </div>
+    <div class="small" style="margin-bottom:6px;" data-ta="தீம் தேர்வு (Theme):" data-en="Color Theme:">தீம் தேர்வு (Theme):</div>
+    <div class="grid2" style="margin-bottom:12px;">
+      <button class="btn btn-outline btn-sm" onclick="setTheme('temple_dark')">🪔 Temple Dark</button>
+      <button class="btn btn-outline btn-sm" onclick="setTheme('amoled')">🌑 Night AMOLED</button>
+      <button class="btn btn-outline btn-sm" onclick="setTheme('saffron_light')">☀️ Saffron Light</button>
+      <button class="btn btn-outline btn-sm" onclick="setTheme('high_contrast')">👁️ High Contrast</button>
+    </div>
+    <div class="small" style="margin-bottom:6px;" data-ta="எழுத்து அளவு (Text Size):" data-en="Text Size:">எழுத்து அளவு (Text Size):</div>
+    <div class="grid2">
+      <button class="btn btn-outline btn-sm" onclick="setFont('normal')">A Normal</button>
+      <button class="btn btn-outline btn-sm" onclick="setFont('large')">A+ Large</button>
+    </div>
+  </div>
+</div>
+
+<!-- Compliant YouTube Embedded Player Modal (V2.4) -->
+<div class="modal-backdrop" id="youtubePlayerModal" onclick="if(event.target===this) closeYouTubeModal()">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <div>
+        <span class="badge badge-yt" data-ta="YouTube நேரடி ஸ்ட்ரீமிங் • இணையம் தேவை" data-en="YouTube Stream Online • Network Required">YouTube நேரடி ஸ்ட்ரீமிங் • இணையம் தேவை</span>
+        <h3 class="section-title" id="ytModalTitle" style="margin:4px 0 0;">Ayyappan Song</h3>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="closeYouTubeModal()" aria-label="Close YouTube player">✕</button>
+    </div>
+    <div class="small" id="ytModalMeta" style="margin-bottom:10px;"></div>
+    <div id="ytEmbedHost"></div>
+    <div class="small" style="margin-top:8px;opacity:0.88;" data-ta="குறிப்பு: பதிப்புரிமை விதிகளின்படி YouTube பாடல்களை பதிவிறக்கவோ MP3 ஆக மாற்றவோ முடியாது; இணைய இணைப்புடன் மட்டுமே கேட்க இயலும்." data-en="Note: By source & copyright rules, YouTube songs stream online only via official embed and cannot be downloaded, extracted, or played in background.">குறிப்பு: பதிப்புரிமை விதிகளின்படி YouTube பாடல்களை பதிவிறக்கவோ MP3 ஆக மாற்றவோ முடியாது; இணைய இணைப்புடன் மட்டுமே கேட்க இயலும்.</div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;" id="ytModalActions"></div>
+  </div>
+</div>
+
+<!-- Song Detail Sheet Modal (V2.4) -->
+<div class="modal-backdrop" id="songDetailModal" onclick="if(event.target===this) closeModals()">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 class="section-title" style="margin:0;" id="songDetailHeading">🎵 Song Details</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModals()" aria-label="Close details">✕</button>
+    </div>
+    <div id="songDetailBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const hasNative = typeof window.AndroidBridge !== 'undefined';
+
+// ==================== APP STATE ====================
+let lang = 'ta';
+let themeMode = 'temple_dark';
+let fontScale = 'normal';
+let activeTab = 'songs';
+let activeLibraryView = 'all';
+let activeCategoryKey = 'all';
+let activeSourceFilter = 'all';
+let selectedPlaylistId = null;
+let pickerSongId = null;
+let activeAlertCategory = 'all';
+let japaCount = 0;
+let checkedState = {};
+let tamilVoiceOn = false;
+let wakeOn = false;
+let isSeeking = false;
+let activeYouTubeSongId = null;
+
+let libraryState = { songs: [], categories: [], favorites: [], recentlyPlayed: [], playlists: [], downloadedIds: [] };
+let downloadsSnapshot = { downloads: {}, storage: { fileCount: 0, totalBytes: 0, totalMbFormatted: '0.00 MB' }, downloadedSongs: [] };
+let playerState = {
+  connected: false,
+  currentSongId: '',
+  currentQueueIndex: -1,
+  isPlaying: false,
+  positionMs: 0,
+  durationMs: 0,
+  shuffleEnabled: false,
+  repeatMode: 2,
+  repeatLabel: 'ALL',
+  sleepRemainingMin: 0,
+  queue: []
+};
+let notifState = { permissionGranted: false, requiresRuntimePermission: false, categories: [] };
+let updatesFeed = null;
+
+// Web fallback audio for desktop browser preview
+const fallbackAudio = new Audio();
+const fallbackSongs = [
+  { id: '01_swamiye_saranam_108.wav', titleTa: 'சுவாமியே சரணம் ஐயப்பா (108 சரண கோஷம்)', titleEn: 'Swamiye Saranam Ayyappa (108 Saranam)', subtitleTa: 'மத்யமாவதி ராகம் • ஆஃப்லைன்', subtitleEn: 'Madhyamavati Raga • Offline', artist: 'Sabarimala Devotional', raga: 'Madhyamavati', uriString: 'songs/01_swamiye_saranam_108.wav', durationMs: 33500, isBundled: true, lyricsTa: 'ஓம் சுவாமியே சரணம் ஐயப்பா!' }
+];
+
+// ==================== INITIALIZATION ====================
+function initApp() {
+  if (hasNative) {
+    try {
+      const prefs = JSON.parse(window.AndroidBridge.getUserPrefsJson());
+      lang = prefs.language || 'ta';
+      themeMode = prefs.themeMode || 'temple_dark';
+      fontScale = prefs.fontScale || 'normal';
+      japaCount = prefs.japaCount || 0;
+      checkedState = JSON.parse(prefs.checklistJson || '{}');
+    } catch (e) {}
+    try { libraryState = JSON.parse(window.AndroidBridge.getLibraryJson()); } catch (e) {}
+    try { playerState = JSON.parse(window.AndroidBridge.getPlayerStateJson()); } catch (e) {}
+    try { notifState = JSON.parse(window.AndroidBridge.getNotificationStatusJson()); } catch (e) {}
+    try { downloadsSnapshot = JSON.parse(window.AndroidBridge.getDownloadsSnapshotJson()); } catch (e) {}
+  } else {
+    lang = localStorage.getItem('sabarimala_lang') || 'ta';
+    themeMode = localStorage.getItem('sabarimala_theme') || 'temple_dark';
+    fontScale = localStorage.getItem('sabarimala_font') || 'normal';
+    japaCount = parseInt(localStorage.getItem('sabarimala_japa') || '0', 10);
+    checkedState = JSON.parse(localStorage.getItem('sabarimala_chk') || '{}');
+    libraryState.songs = fallbackSongs;
+    playerState.currentSongId = fallbackSongs[0].id;
+    document.getElementById('engineBadge').textContent = 'Web Preview Mode';
+  }
+  document.documentElement.setAttribute('data-theme', themeMode);
+  document.documentElement.setAttribute('data-font', fontScale);
+  populateCitiesDropdown();
+  applyLang();
+  loadUpdatesFeed();
+  if (hasNative) refreshLiveUpdatesFeed(true);
+  renderNotificationsPanel();
+  updatePlayerUI();
+  updateJapaUI();
+  initCalendarModule();
+  renderLivePoojaStatus();
+  renderGuideFeaturedMusic();
+}
+
+// Native callbacks pushed from MainActivity
+window.onNativePlayerState = function(state) {
+  playerState = state;
+  updatePlayerUI();
+};
+window.onNativeLibraryUpdate = function(lib) {
+  libraryState = lib;
+  renderLibraryView();
+  updatePlayerUI();
+  renderGuideFeaturedMusic();
+};
+window.onNativeNotificationStatus = function(st) {
+  notifState = st;
+  renderNotificationsPanel();
+};
+window.onNativeDownloadProgress = function(progress) {
+  if (!progress || !progress.songId) return;
+  if (!downloadsSnapshot.downloads) downloadsSnapshot.downloads = {};
+  downloadsSnapshot.downloads[progress.songId] = progress;
+  renderLibraryView();
+  if (progress.state === 'COMPLETED') {
+    showToast(progress.duplicateDetected
+      ? (lang === 'ta' ? '✅ ஏற்கனவே ஆஃப்லைனில் உள்ளது' : '✅ Already downloaded offline')
+      : (lang === 'ta' ? '✅ ஆஃப்லைன் பதிவிறக்கம் முடிந்தது!' : '✅ Offline download complete!'));
+  } else if (progress.state === 'FAILED') {
+    showToast('⚠️ ' + (progress.errorMessage || 'Download failed'));
+  } else if (progress.state === 'CANCELLED') {
+    showToast(lang === 'ta' ? 'பதிவிறக்கம் ரத்து செய்யப்பட்டது' : 'Download cancelled');
+  }
+};
+window.onNativeDownloadsSnapshot = function(snap) {
+  if (snap) downloadsSnapshot = snap;
+  renderLibraryView();
+};
+window.onNativeOpenYouTubeSong = function(songId) {
+  const s = (libraryState.songs || []).find(x => x.id === songId);
+  if (s) openYouTubeModal(s);
+};
+window.onNativePauseYouTubeEmbed = function() {
+  const host = document.getElementById('ytEmbedHost');
+  if (host) {
+    const iframe = host.querySelector('iframe');
+    if (iframe && iframe.contentWindow) {
+      try {
+        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      } catch (e) {}
+    }
+  }
+  closeYouTubeModal();
+};
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ==================== THEME, FONT, LANG & NAV ====================
+function setTheme(mode) {
+  themeMode = mode;
+  document.documentElement.setAttribute('data-theme', mode);
+  if (hasNative) window.AndroidBridge.setThemeMode(mode);
+  else localStorage.setItem('sabarimala_theme', mode);
+  closeModals();
+  showToast('🎨 Theme updated');
+}
+
+function setFont(scale) {
+  fontScale = scale;
+  document.documentElement.setAttribute('data-font', scale);
+  if (hasNative) window.AndroidBridge.setFontScale(scale);
+  else localStorage.setItem('sabarimala_font', scale);
+  closeModals();
+  showToast(scale === 'large' ? 'A+ Large text enabled' : 'Normal text enabled');
+}
+
+function toggleLang() {
+  lang = lang === 'ta' ? 'en' : 'ta';
+  if (hasNative) window.AndroidBridge.setLanguage(lang);
+  else localStorage.setItem('sabarimala_lang', lang);
+  applyLang();
+}
+
+function applyLang() {
+  document.querySelectorAll('[data-ta]').forEach(el => {
+    el.textContent = lang === 'ta' ? el.getAttribute('data-ta') : el.getAttribute('data-en');
+  });
+  document.getElementById('langToggle').textContent = lang === 'ta' ? 'EN' : 'தமிழ்';
+  renderLibraryView();
+  updatePlayerUI();
+  renderChecklist();
+  calcRoute();
+  renderHelplines();
+  renderUpdatesFeed();
+  renderNotificationsPanel();
+  renderPanchangamLocationSelect();
+  renderCalendarGrid();
+  renderDailyPanchangam();
+  updateGuideTodayPanchCard();
+  renderLivePoojaStatus();
+  renderGuideFeaturedMusic();
+}
+
+function switchTab(tabId) {
+  activeTab = tabId;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('nav-' + tabId).classList.add('active');
+  updateMiniPlayerVisibility();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToPlayerTab() { switchTab('songs'); }
+function openDisplayModal() { document.getElementById('displayModal').classList.add('open'); }
+function closeModals() {
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+  const host = document.getElementById('ytEmbedHost');
+  if (host) host.innerHTML = '';
+  activeYouTubeSongId = null;
+}
+
+function closeYouTubeModal() {
+  const modal = document.getElementById('youtubePlayerModal');
+  if (modal) modal.classList.remove('open');
+  const host = document.getElementById('ytEmbedHost');
+  if (host) host.innerHTML = '';
+  activeYouTubeSongId = null;
+}
+
+function setGuideSection(sec) {
+  ['schedule', 'routes', 'padi', 'checklist'].forEach(s => {
+    document.getElementById('guide-sec-' + s).style.display = (s === sec) ? 'block' : 'none';
+    document.getElementById('guide-pill-' + s).classList.toggle('active', s === sec);
+  });
+}
+
+// ==================== AUDIO PLAYER CONTROLS ====================
+function fmtMs(ms) {
+  const sec = Math.max(0, Math.floor((ms || 0) / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return m + ':' + (s < 10 ? '0' + s : s);
+}
+
+function getCurrentSongObj() {
+  const id = playerState.currentSongId;
+  return libraryState.songs.find(s => s.id === id) || libraryState.songs[0] || null;
+}
+
+function updateMiniPlayerVisibility() {
+  const mp = document.getElementById('miniPlayer');
+  const shouldShow = activeTab !== 'songs' && !!getCurrentSongObj();
+  mp.classList.toggle('visible', shouldShow);
+}
+
+function updatePlayerUI() {
+  const cur = getCurrentSongObj();
+  if (cur) {
+    const title = lang === 'ta' ? cur.titleTa : cur.titleEn;
+    const sub = lang === 'ta' ? cur.subtitleTa : cur.subtitleEn;
+    document.getElementById('nowTitle').textContent = title;
+    document.getElementById('nowSub').textContent = sub || cur.artist;
+    document.getElementById('lyricsBox').textContent = cur.lyricsTa || 'சுவாமியே சரணம் ஐயப்பா!';
+    const isFav = (libraryState.favorites || []).includes(cur.id);
+    const favBtn = document.getElementById('nowFavBtn');
+    favBtn.textContent = isFav ? '❤️' : '🤍';
+    favBtn.classList.toggle('fav', isFav);
+    document.getElementById('miniTitle').textContent = title;
+  }
+
+  const dur = playerState.durationMs || (cur ? cur.durationMs : 0) || 0;
+  const pos = playerState.positionMs || 0;
+  document.getElementById('curTime').textContent = fmtMs(pos);
+  document.getElementById('durTime').textContent = fmtMs(dur);
+  document.getElementById('miniTime').textContent = `${fmtMs(pos)} / ${fmtMs(dur)}`;
+
+  if (!isSeeking && dur > 0) {
+    document.getElementById('seekBar').value = Math.min(1000, Math.floor((pos / dur) * 1000));
+  }
+
+  const playChar = playerState.isPlaying ? '⏸' : '▶';
+  document.getElementById('playPauseBtn').textContent = playChar;
+  document.getElementById('miniPlayBtn').textContent = playChar;
+
+  const shufBtn = document.getElementById('shuffleBtn');
+  shufBtn.classList.toggle('on', !!playerState.shuffleEnabled);
+
+  const repBtn = document.getElementById('repeatBtn');
+  repBtn.classList.toggle('on', playerState.repeatMode !== 0);
+  repBtn.textContent = playerState.repeatMode === 1 ? '🔂' : '🔁';
+
+  document.getElementById('queueCountBadge').textContent = `(${(playerState.queue || []).length})`;
+  document.getElementById('sleepLabel').textContent = playerState.sleepRemainingMin > 0
+    ? `Timer: ${playerState.sleepRemainingMin}m` : 'Timer: Off';
+
+  updateMiniPlayerVisibility();
+  updateChantButtonUI();
+  if (document.getElementById('queueModal').classList.contains('open')) {
+    renderQueueModal();
+  }
+}
+
+const SARANAM_CHANT_ID = 'saranam.mp3';
+
+function updateChantButtonUI() {
+  const btn = document.getElementById('chantBtn');
+  if (!btn) return;
+  let isChantPlaying = false;
+  if (hasNative) {
+    isChantPlaying = playerState.currentSongId === SARANAM_CHANT_ID && !!playerState.isPlaying;
+  } else {
+    const bgAudio = document.getElementById('saranamChantAudio');
+    isChantPlaying = !!bgAudio && !bgAudio.paused;
+  }
+  btn.classList.toggle('playing', isChantPlaying);
+  btn.setAttribute('aria-pressed', String(isChantPlaying));
+}
+
+function toggleChantAudio(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (hasNative) {
+    if (playerState.currentSongId === SARANAM_CHANT_ID) {
+      window.AndroidBridge.togglePlayPause();
+      const willPlay = !playerState.isPlaying;
+      showToast(willPlay
+        ? (lang === 'ta' ? '🎵 சுவாமியே சரணம் ஐயப்பா சரண கோஷம் ஒலிக்கிறது' : '🎵 Swami Saranam chanting playing')
+        : (lang === 'ta' ? '⏸️ சரண கோஷம் நிறுத்தப்பட்டது' : '⏸️ Chanting paused'));
+    } else {
+      window.AndroidBridge.playSongById(SARANAM_CHANT_ID);
+      showToast(lang === 'ta' ? '🎵 சுவாமியே சரணம் ஐயப்பா சரண கோஷம் ஒலிக்கிறது' : '🎵 Swami Saranam chanting playing');
+    }
+    return;
+  }
+  const bgAudio = document.getElementById('saranamChantAudio');
+  if (!bgAudio) return;
+  if (bgAudio.paused) {
+    bgAudio.play().then(() => {
+      updateChantButtonUI();
+      showToast(lang === 'ta' ? '🎵 சுவாமியே சரணம் ஐயப்பா சரண கோஷம் ஒலிக்கிறது' : '🎵 Swami Saranam chanting playing');
+    }).catch(() => {
+      showToast(lang === 'ta' ? 'இசையை இயக்க மீண்டும் தட்டவும்' : 'Tap again to permit audio playback');
+    });
+  } else {
+    bgAudio.pause();
+    updateChantButtonUI();
+    showToast(lang === 'ta' ? '⏸️ சரண கோஷம் நிறுத்தப்பட்டது' : '⏸️ Chanting paused');
+  }
+}
+
+function togglePlay() {
+  if (hasNative) window.AndroidBridge.togglePlayPause();
+  else showToast('Install Android APK for Media3 ExoPlayer playback');
+}
+function nextTrack() { if (hasNative) window.AndroidBridge.nextTrack(); }
+function prevTrack() { if (hasNative) window.AndroidBridge.prevTrack(); }
+function toggleShuffle() {
+  if (hasNative) window.AndroidBridge.toggleShuffle();
+  showToast(playerState.shuffleEnabled ? 'Shuffle OFF' : '🔀 Shuffle ON');
+}
+function cycleRepeat() {
+  if (hasNative) window.AndroidBridge.cycleRepeatMode();
+}
+function onSeekInput(val) {
+  isSeeking = true;
+  const cur = getCurrentSongObj();
+  const dur = playerState.durationMs || (cur ? cur.durationMs : 0) || 0;
+  if (dur > 0) document.getElementById('curTime').textContent = fmtMs((val / 1000) * dur);
+}
+function onSeekCommit(val) {
+  isSeeking = false;
+  const cur = getCurrentSongObj();
+  const dur = playerState.durationMs || (cur ? cur.durationMs : 0) || 0;
+  if (hasNative && dur > 0) {
+    window.AndroidBridge.seekTo(Math.floor((val / 1000) * dur));
+  }
+}
+function playSong(songId) {
+  const s = (libraryState.songs || []).find(x => x.id === songId);
+  if (s && s.isYouTube) {
+    openYouTubeModal(s);
+    return;
+  }
+  if (hasNative) window.AndroidBridge.playSongById(songId);
+  else { playerState.currentSongId = songId; updatePlayerUI(); }
+}
+
+function isOnlineForStream() {
+  if (hasNative && typeof window.AndroidBridge.isNetworkAvailable === 'function') {
+    try { return !!window.AndroidBridge.isNetworkAvailable(); } catch (e) {}
+  }
+  return typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
+}
+
+function openYouTubeModal(song) {
+  if (!song || !song.youtubeVideoId) {
+    showToast(lang === 'ta' ? 'இந்தப் பாடலின் YouTube இணைப்பு கிடைக்கவில்லை' : 'YouTube stream link unavailable');
+    return;
+  }
+  if (hasNative && typeof window.AndroidBridge.pauseMediaPlayer === 'function') {
+    window.AndroidBridge.pauseMediaPlayer();
+  }
+  if (hasNative && typeof window.AndroidBridge.recordSongPlayed === 'function') {
+    window.AndroidBridge.recordSongPlayed(song.id);
+  }
+  activeYouTubeSongId = song.id;
+  const titleEl = document.getElementById('ytModalTitle');
+  const metaEl = document.getElementById('ytModalMeta');
+  const hostEl = document.getElementById('ytEmbedHost');
+  const actionsEl = document.getElementById('ytModalActions');
+  if (titleEl) titleEl.textContent = lang === 'ta' ? song.titleTa : song.titleEn;
+
+  const metaParts = [
+    song.singer || song.artist,
+    song.movie ? song.movie : song.album,
+    song.year > 0 ? String(song.year) : '',
+    lang === 'ta' ? song.categoryTitleTa : song.categoryTitleEn
+  ].filter(Boolean);
+  if (metaEl) metaEl.textContent = metaParts.join(' • ');
+
+  const watchUrl = song.youtubeWatchUrl || ('https://www.youtube.com/watch?v=' + song.youtubeVideoId);
+  const embedUrl = song.youtubeEmbedUrl || ('https://www.youtube-nocookie.com/embed/' + song.youtubeVideoId + '?rel=0&modestbranding=1&playsinline=1&enablejsapi=1');
+
+  if (!isOnlineForStream()) {
+    hostEl.innerHTML = `
+      <div class="stat-box" style="border-color:var(--amber);margin-bottom:8px;">
+        <div style="font-weight:800;color:var(--gold);margin-bottom:4px;">📡 ${lang === 'ta' ? 'இணைய இணைப்பு இல்லை (Offline)' : 'Network Required for YouTube Stream'}</div>
+        <div class="small">${lang === 'ta' ? 'YouTube பாடல்களை ஸ்ட்ரீம் செய்ய இணைய இணைப்பு அவசியம். ஆஃப்லைன் பாடல்களை கேட்க "ஆஃப்லைன் & பதிவிறக்கம்" பிரிவைப் பயன்படுத்தவும்.' : 'You are currently offline. Connect to Wi-Fi or mobile data to stream YouTube videos, or play offline MP3/chant files.'}</div>
+      </div>
+    `;
+  } else {
+    hostEl.innerHTML = `
+      <div class="yt-player-wrap">
+        <iframe
+          src="${escapeHtml(embedUrl)}"
+          title="${escapeHtml(song.titleEn || song.titleTa)}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+          onerror="showYouTubeFallbackNote()"></iframe>
+      </div>
+      <div id="ytFallbackNote" class="small" style="margin-bottom:4px;">
+        ${lang === 'ta' ? 'வீடியோ உள்ளே இயங்கவில்லை என்றால் (uploader embed தடுக்கப்பட்டிருந்தால்) கீழே உள்ள "YouTube-இல் திறக்க" பட்டனை அழுத்தவும்.' : 'If the uploader restricts embedded playback, tap "Watch on YouTube" below.'}
+      </div>
+    `;
+  }
+
+  actionsEl.innerHTML = `
+    <button class="btn btn-primary btn-sm" onclick="openExternal('${escapeJs(watchUrl)}')">▶ ${lang === 'ta' ? 'YouTube-இல் திறக்க' : 'Watch on YouTube'}</button>
+    <button class="btn btn-outline btn-sm" onclick="closeYouTubeModal()">${lang === 'ta' ? 'மூடு' : 'Close'}</button>
+  `;
+  document.getElementById('youtubePlayerModal').classList.add('open');
+}
+
+function showYouTubeFallbackNote() {
+  const el = document.getElementById('ytFallbackNote');
+  if (el) {
+    el.style.color = 'var(--amber)';
+    el.textContent = lang === 'ta'
+      ? 'இந்த வீடியோ embed முறையில் இயங்கவில்லை. "YouTube-இல் திறக்க" பட்டனைப் பயன்படுத்தவும்.'
+      : 'Embedded playback unavailable for this video. Use "Watch on YouTube" below.';
+  }
+}
+
+function openSongDetailModal(songId) {
+  const s = (libraryState.songs || []).find(x => x.id === songId);
+  if (!s) return;
+  const heading = document.getElementById('songDetailHeading');
+  const body = document.getElementById('songDetailBody');
+  const title = lang === 'ta' ? s.titleTa : s.titleEn;
+  heading.textContent = title;
+
+  const dl = (downloadsSnapshot.downloads || {})[s.id];
+  const canDl = !s.isYouTube && s.isDownloadAllowed && s.sourceType === 'LICENSED_STREAM';
+  const sourceLabel = s.isYouTube
+    ? (lang === 'ta' ? 'YouTube நேரடி ஸ்ட்ரீமிங் (பதிவிறக்கம் அனுமதியில்லை)' : 'YouTube Embedded Stream (Stream Online Only)')
+    : (s.sourceType === 'DOWNLOADED_FILE'
+      ? (lang === 'ta' ? 'பதிவிறக்கப்பட்ட ஆஃப்லைன் MP3' : 'Downloaded Offline MP3')
+      : (s.sourceType === 'LICENSED_STREAM'
+        ? (lang === 'ta' ? 'உரிமம் பெற்ற MP3 ஸ்ட்ரீம் & பதிவிறக்கம்' : 'Licensed HTTPS MP3 Stream / Downloadable')
+        : (s.sourceType === 'LOCAL_URI'
+          ? (lang === 'ta' ? 'போன் உள்ளூர் கோப்பு (ஆஃப்லைன்)' : 'Local Imported File (Offline)')
+          : (lang === 'ta' ? 'செயலி ஆஃப்லைன் ஒலி (Media3)' : 'Bundled Offline Chant (Media3)'))));
+
+  const durStr = s.durationMs > 0 ? fmtMs(s.durationMs) : (lang === 'ta' ? 'நேரடி ஸ்ட்ரீம் / மாறுபடும்' : 'Stream / Variable');
+  const thumb = s.thumbnailUrl
+    ? `<img src="${escapeHtml(s.thumbnailUrl)}" alt="" style="width:72px;height:72px;border-radius:12px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" />`
+    : `<div class="music-hero-art" style="width:72px;height:72px;">🪔</div>`;
+
+  let primaryActions = s.isYouTube
+    ? `<button class="btn btn-primary btn-sm" onclick="closeModals();openYouTubeModal(libraryState.songs.find(x=>x.id==='${escapeJs(s.id)}'))">▶ ${lang === 'ta' ? 'YouTube-இல் இயக்கு' : 'Stream Online'}</button>`
+    : `<button class="btn btn-primary btn-sm" onclick="closeModals();playSong('${escapeJs(s.id)}')">▶ ${lang === 'ta' ? 'இயக்கு' : 'Play Offline'}</button>`;
+
+  if (canDl) {
+    if (dl && dl.state === 'DOWNLOADING') {
+      primaryActions += `<button class="btn btn-red btn-sm" onclick="cancelDownloadSong('${escapeJs(s.id)}')">✕ ${lang === 'ta' ? 'ரத்து செய்' : 'Cancel'} (${dl.percent || 0}%)</button>`;
+    } else if (dl && dl.state === 'FAILED') {
+      primaryActions += `<button class="btn btn-outline btn-sm" onclick="retryDownloadSong('${escapeJs(s.id)}')">↻ ${lang === 'ta' ? 'மீண்டும் முயற்சி' : 'Retry Download'}</button>`;
+    } else {
+      primaryActions += `<button class="btn btn-green btn-sm" onclick="startDownloadSong('${escapeJs(s.id)}')">⬇ ${lang === 'ta' ? 'ஆஃப்லைனுக்கு பதிவிறக்கு' : 'Download for Offline'}</button>`;
+    }
+  } else if (s.sourceType === 'DOWNLOADED_FILE') {
+    primaryActions += `<button class="btn btn-red btn-sm" onclick="deleteDownloadedTrack('${escapeJs(s.id)}');closeModals();">🗑️ ${lang === 'ta' ? 'பதிவிறக்கத்தை நீக்கு' : 'Delete Download'}</button>`;
+  }
+
+  body.innerHTML = `
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+      ${thumb}
+      <div style="min-width:0;flex:1;">
+        <div style="font-weight:800;color:var(--gold);font-size:0.98rem;">${escapeHtml(s.titleTa)}</div>
+        <div class="small">${escapeHtml(s.titleEn)}</div>
+        <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;">
+          <span class="badge">${escapeHtml(lang === 'ta' ? s.categoryTitleTa : s.categoryTitleEn)}</span>
+          <span class="badge ${s.isYouTube ? 'badge-yt' : 'badge-green'}">${escapeHtml(sourceLabel)}</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-bottom:10px;">
+      <div class="stat-box"><div class="lbl">${lang === 'ta' ? 'பாடகர்' : 'Singer'}</div><div class="val" style="font-size:0.84rem;">${escapeHtml(s.singer || s.artist || '-')}</div></div>
+      <div class="stat-box"><div class="lbl">${lang === 'ta' ? 'நேரம்' : 'Duration'}</div><div class="val" style="font-size:0.84rem;">${escapeHtml(durStr)}</div></div>
+      <div class="stat-box"><div class="lbl">${lang === 'ta' ? 'ஆல்பம் / படம்' : 'Album / Movie'}</div><div class="val" style="font-size:0.82rem;">${escapeHtml(s.movie || s.album || '-')}</div></div>
+      <div class="stat-box"><div class="lbl">${lang === 'ta' ? 'ஆண்டு / ராகம்' : 'Year / Raga'}</div><div class="val" style="font-size:0.82rem;">${escapeHtml((s.year > 0 ? s.year + ' • ' : '') + (s.raga || 'Devotional'))}</div></div>
+    </div>
+    ${s.licenseNote ? `<div class="small" style="margin-bottom:10px;">🔒 ${escapeHtml(s.licenseNote)}</div>` : ''}
+    ${s.lyricsTa ? `<div class="lyrics-box" style="margin-bottom:10px;">${escapeHtml(s.lyricsTa)}</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      ${primaryActions}
+      <button class="btn btn-outline btn-sm" onclick="toggleFavorite('${escapeJs(s.id)}');openSongDetailModal('${escapeJs(s.id)}')">❤️ ${lang === 'ta' ? 'விருப்பம்' : 'Favorite'}</button>
+      <button class="btn btn-outline btn-sm" onclick="openPlaylistPicker('${escapeJs(s.id)}')">➕ ${lang === 'ta' ? 'பிளேலிஸ்ட்' : 'Playlist'}</button>
+    </div>
+  `;
+  document.getElementById('songDetailModal').classList.add('open');
+}
+
+function startDownloadSong(songId) {
+  if (!hasNative) { showToast('Available inside Android APK'); return; }
+  const resJson = window.AndroidBridge.startLicensedDownload(songId);
+  try {
+    const prog = JSON.parse(resJson);
+    if (!downloadsSnapshot.downloads) downloadsSnapshot.downloads = {};
+    downloadsSnapshot.downloads[songId] = prog;
+    renderLibraryView();
+    if (prog.state === 'FAILED') showToast('⚠️ ' + (prog.errorMessage || 'Download blocked'));
+    else showToast(lang === 'ta' ? '⬇ பதிவிறக்கம் தொடங்கியது...' : '⬇ Download started...');
+  } catch (e) {}
+}
+function cancelDownloadSong(songId) {
+  if (hasNative) window.AndroidBridge.cancelLicensedDownload(songId);
+}
+function retryDownloadSong(songId) {
+  if (hasNative) {
+    window.AndroidBridge.retryLicensedDownload(songId);
+    showToast(lang === 'ta' ? '↻ மீண்டும் பதிவிறக்கம் தொடங்கியது' : '↻ Retrying download...');
+  }
+}
+function deleteDownloadedTrack(songId) {
+  if (hasNative && window.AndroidBridge.deleteDownloadedSong(songId)) {
+    showToast(lang === 'ta' ? '🗑️ ஆஃப்லைன் பாடல் நீக்கப்பட்டது' : '🗑️ Downloaded file deleted');
+  }
+}
+function toggleCurrentFavorite() {
+  const cur = getCurrentSongObj();
+  if (cur) toggleFavorite(cur.id);
+}
+function toggleFavorite(songId) {
+  if (hasNative) {
+    const added = window.AndroidBridge.toggleFavorite(songId);
+    showToast(added ? '❤️ விருப்பப் பட்டியலில் சேர்க்கப்பட்டது' : 'விருப்பப் பட்டியலிலிருந்து நீக்கப்பட்டது');
+  }
+}
+function addToQueue(songId) {
+  if (hasNative && window.AndroidBridge.addToQueue(songId)) {
+    showToast('📋 பாடல் வரிசையில் சேர்க்கப்பட்டது');
+  }
+}
+function requestImportAudio() {
+  if (hasNative) window.AndroidBridge.requestImportLocalSongs();
+  else showToast('Available inside Android APK');
+}
+
+let sleepCycle = 0;
+function cycleSleepTimer() {
+  const opts = [0, 15, 30, 60];
+  sleepCycle = (sleepCycle + 1) % opts.length;
+  const mins = opts[sleepCycle];
+  if (hasNative) window.AndroidBridge.setSleepTimerMinutes(mins);
+  showToast(mins > 0 ? `⏱️ ${mins} நிமிடத்தில் இசை தானாக நிற்கும்` : '⏱️ Sleep Timer OFF');
+}
+
+function toggleWakeLock() {
+  wakeOn = !wakeOn;
+  if (hasNative) window.AndroidBridge.setKeepScreenOn(wakeOn);
+  document.getElementById('wakeLabel').textContent = wakeOn ? 'Screen: ON' : 'Screen: Auto';
+  showToast(wakeOn ? '🔆 Screen Always ON' : 'Screen Auto Sleep');
+}
+
+function toggleTamilVoice() {
+  tamilVoiceOn = !tamilVoiceOn;
+  document.getElementById('voiceLabel').textContent = tamilVoiceOn ? 'தமிழ் குரல்: ON' : 'தமிழ் குரல்: OFF';
+  if (tamilVoiceOn) chantCurrentLyrics();
+  else if (hasNative) window.AndroidBridge.stopTamil();
+}
+
+function chantCurrentLyrics() {
+  const cur = getCurrentSongObj();
+  if (!cur) return;
+  if (hasNative) {
+    const ok = window.AndroidBridge.speakTamil(cur.lyricsTa || cur.titleTa, 0.84);
+    showToast(ok ? '🗣️ தமிழ் சரண கோஷம் தொடங்கியது' : 'Phone TTS Settings-இல் Tamil voice install செய்யவும்');
+  }
+}
+
+// ==================== QUEUE MODAL ====================
+function openQueueModal() {
+  renderQueueModal();
+  document.getElementById('queueModal').classList.add('open');
+}
+function renderQueueModal() {
+  const q = playerState.queue || [];
+  const el = document.getElementById('queueListContainer');
+  if (!q.length) {
+    el.innerHTML = `<div class="small">${lang === 'ta' ? 'வரிசையில் பாடல்கள் இல்லை.' : 'Queue is empty.'}</div>`;
+    return;
+  }
+  el.innerHTML = q.map(item => `
+    <div class="song-item ${item.index === playerState.currentQueueIndex ? 'active' : ''}">
+      <div class="song-main" onclick="hasNative && window.AndroidBridge.playQueueIndex(${item.index})">
+        <div style="font-weight:700;font-size:0.86rem;color:${item.index === playerState.currentQueueIndex ? 'var(--gold)' : 'var(--cream)'};">
+          ${item.index === playerState.currentQueueIndex ? '🔊 ' : (item.index + 1) + '. '}${escapeHtml(item.title)}
+        </div>
+        <div class="small">${escapeHtml(item.artist || '')}</div>
+      </div>
+      ${q.length > 1 ? `<button class="ico-btn" onclick="hasNative && window.AndroidBridge.removeFromQueue(${item.index})" aria-label="Remove from queue">✕</button>` : ''}
+    </div>
+  `).join('');
+}
+
+// ==================== LIBRARY, FAVORITES, PLAYLISTS, RECENT ====================
+function setLibraryView(view) {
+  activeLibraryView = view;
+  selectedPlaylistId = null;
+  ['all', 'categories', 'favorites', 'playlists', 'recent', 'local'].forEach(v => {
+    const el = document.getElementById('lib-pill-' + v);
+    if (el) el.classList.toggle('active', v === view);
+  });
+  renderLibraryView();
+}
+
+function setCategoryFilter(catKey) {
+  activeCategoryKey = catKey || 'all';
+  if (activeLibraryView === 'categories') activeLibraryView = 'all';
+  ['all', 'categories', 'favorites', 'playlists', 'recent', 'local'].forEach(v => {
+    const el = document.getElementById('lib-pill-' + v);
+    if (el) el.classList.toggle('active', v === activeLibraryView);
+  });
+  renderLibraryView();
+}
+
+function setSourceFilter(srcKey) {
+  activeSourceFilter = srcKey || 'all';
+  renderLibraryView();
+}
+
+function openCategoryFromHome(catKey) {
+  activeCategoryKey = catKey || 'all';
+  activeSourceFilter = 'all';
+  activeLibraryView = 'all';
+  switchTab('songs');
+  setLibraryView('all');
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderSongRows(songList, options = {}) {
+  if (!songList.length) {
+    return `<div class="small" style="padding:10px 4px;">${escapeHtml(options.emptyText || (lang === 'ta' ? 'பாடல்கள் எதுவும் இல்லை.' : 'No songs found.'))}</div>`;
+  }
+  const favSet = new Set(libraryState.favorites || []);
+  const dlMap = (downloadsSnapshot && downloadsSnapshot.downloads) ? downloadsSnapshot.downloads : {};
+  return songList.map(s => {
+    const isCur = s.id === playerState.currentSongId && !s.isYouTube;
+    const isFav = favSet.has(s.id);
+    const title = lang === 'ta' ? s.titleTa : s.titleEn;
+    const singerLabel = s.singer || s.artist || '';
+    const extraMeta = [s.movie || s.album || '', s.year > 0 ? String(s.year) : ''].filter(Boolean).join(' • ');
+    const dlState = dlMap[s.id];
+    const canDownload = !s.isYouTube && s.isDownloadAllowed && s.sourceType === 'LICENSED_STREAM';
+
+    const playAction = s.isYouTube
+      ? `playSong('${escapeJs(s.id)}')`
+      : (options.playlistId
+        ? `hasNative && window.AndroidBridge.playPlaylist('${escapeJs(options.playlistId)}', '${escapeJs(s.id)}')`
+        : (options.playFavs
+          ? `hasNative && window.AndroidBridge.playFavorites('${escapeJs(s.id)}')`
+          : `playSong('${escapeJs(s.id)}')`));
+
+    const badgeHtml = s.isYouTube
+      ? `<span class="badge badge-yt" style="font-size:0.64rem;padding:2px 6px;">YouTube • Stream Online</span>`
+      : (s.sourceType === 'DOWNLOADED_FILE'
+        ? `<span class="badge badge-green" style="font-size:0.64rem;padding:2px 6px;">Offline MP3</span>`
+        : (canDownload
+          ? `<span class="badge badge-dl" style="font-size:0.64rem;padding:2px 6px;">Licensed MP3 • Downloadable</span>`
+          : `<span class="badge badge-green" style="font-size:0.64rem;padding:2px 6px;">Offline Ready</span>`));
+
+    const thumbHtml = s.thumbnailUrl
+      ? `<div class="song-thumb" onclick="openSongDetailModal('${escapeJs(s.id)}')"><img src="${escapeHtml(s.thumbnailUrl)}" alt="" loading="lazy" /></div>`
+      : `<div class="song-thumb" onclick="openSongDetailModal('${escapeJs(s.id)}')">🪔</div>`;
+
+    let dlUi = '';
+    if (canDownload) {
+      if (dlState && dlState.state === 'DOWNLOADING') {
+        const pct = dlState.percent || 0;
+        dlUi = `<div class="dl-bar"><div class="dl-bar-fill" style="width:${pct}%"></div></div><div class="small">${pct}% downloading...</div>`;
+      } else if (dlState && dlState.state === 'FAILED') {
+        dlUi = `<div class="small" style="color:var(--red);">⚠️ ${escapeHtml(dlState.errorMessage || 'Failed')}</div>`;
+      }
+    }
+
+    let dlBtn = '';
+    if (canDownload) {
+      if (dlState && dlState.state === 'DOWNLOADING') {
+        dlBtn = `<button class="ico-btn" onclick="cancelDownloadSong('${escapeJs(s.id)}')" aria-label="Cancel download" title="Cancel download">✕</button>`;
+      } else if (dlState && dlState.state === 'FAILED') {
+        dlBtn = `<button class="ico-btn" onclick="retryDownloadSong('${escapeJs(s.id)}')" aria-label="Retry download" title="Retry download">↻</button>`;
+      } else {
+        dlBtn = `<button class="ico-btn" onclick="startDownloadSong('${escapeJs(s.id)}')" aria-label="Download licensed audio" title="Download for offline">⬇</button>`;
+      }
+    } else if (s.sourceType === 'DOWNLOADED_FILE' && !options.playlistId) {
+      dlBtn = `<button class="ico-btn" onclick="deleteDownloadedTrack('${escapeJs(s.id)}')" aria-label="Delete downloaded file" title="Delete downloaded file">🗑️</button>`;
+    }
+
+    return `
+      <div class="song-item ${isCur ? 'active' : ''}">
+        ${thumbHtml}
+        <div class="song-main" onclick="${playAction}">
+          <div style="font-weight:700;font-size:0.86rem;color:${isCur ? 'var(--gold)' : 'var(--cream)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            ${isCur && playerState.isPlaying ? '🔊 ' : (s.isYouTube ? '📺 ' : '▶ ')}${escapeHtml(title)}
+          </div>
+          <div class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            ${escapeHtml(singerLabel)}${extraMeta ? ' • ' + escapeHtml(extraMeta) : ''}
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;align-items:center;">
+            ${badgeHtml}
+            ${s.durationMs > 0 ? `<span class="small">${fmtMs(s.durationMs)}</span>` : ''}
+          </div>
+          ${dlUi}
+        </div>
+        <div class="song-actions">
+          ${dlBtn}
+          <button class="ico-btn" onclick="openSongDetailModal('${escapeJs(s.id)}')" aria-label="Song details" title="Song details">ℹ</button>
+          <button class="ico-btn ${isFav ? 'fav' : ''}" onclick="toggleFavorite('${escapeJs(s.id)}')" aria-label="Favorite">${isFav ? '❤️' : '🤍'}</button>
+          <button class="ico-btn" onclick="openPlaylistPicker('${escapeJs(s.id)}')" aria-label="Add to playlist" title="Add to playlist">➕</button>
+          ${!s.isYouTube ? `<button class="ico-btn" onclick="addToQueue('${escapeJs(s.id)}')" aria-label="Add to queue" title="Add to queue">📋</button>` : ''}
+          ${options.playlistId ? `<button class="ico-btn" onclick="removeFromPlaylist('${escapeJs(options.playlistId)}','${escapeJs(s.id)}')" aria-label="Remove from playlist">🗑️</button>` : ''}
+          ${(s.sourceType === 'LOCAL_URI' && !options.playlistId) ? `<button class="ico-btn" onclick="deleteLocalSong('${escapeJs(s.id)}')" aria-label="Remove local song">🗑️</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function escapeJs(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+function renderCategoryAndSourceBars() {
+  const catBar = document.getElementById('categoryFilterBar');
+  const srcBar = document.getElementById('sourceFilterBar');
+  const showFilters = activeLibraryView === 'all';
+  if (catBar) catBar.style.display = showFilters ? 'flex' : 'none';
+  if (srcBar) srcBar.style.display = showFilters ? 'flex' : 'none';
+  if (!showFilters) return;
+
+  const cats = libraryState.categories || [];
+  if (catBar) {
+    const allPill = `<button class="sub-pill ${activeCategoryKey === 'all' ? 'active' : ''}" onclick="setCategoryFilter('all')">${lang === 'ta' ? 'அனைத்து பிரிவுகள்' : 'All Categories'}</button>`;
+    const catPills = cats.map(c => `
+      <button class="sub-pill ${activeCategoryKey === c.key ? 'active' : ''}" onclick="setCategoryFilter('${escapeJs(c.key)}')">
+        ${escapeHtml(lang === 'ta' ? c.titleTa : c.titleEn)} (${c.count || 0})
+      </button>
+    `).join('');
+    catBar.innerHTML = allPill + catPills;
+  }
+
+  if (srcBar) {
+    const sources = [
+      { k: 'all', ta: 'அனைத்து மூலங்கள்', en: 'All Sources' },
+      { k: 'youtube', ta: '📺 YouTube ஸ்ட்ரீம்', en: '📺 Stream Online' },
+      { k: 'offline', ta: '💾 ஆஃப்லைன் பாடல்கள்', en: '💾 Offline Ready' },
+      { k: 'downloadable', ta: '⬇ பதிவிறக்கக்கூடியவை', en: '⬇ Downloadable MP3' }
+    ];
+    srcBar.innerHTML = sources.map(s => `
+      <button class="sub-pill ${activeSourceFilter === s.k ? 'active' : ''}" onclick="setSourceFilter('${s.k}')">
+        ${lang === 'ta' ? s.ta : s.en}
+      </button>
+    `).join('');
+  }
+}
+
+function renderLibraryView() {
+  const container = document.getElementById('libraryBody');
+  if (!container) return;
+  renderCategoryAndSourceBars();
+
+  const query = (document.getElementById('songSearchInput').value || '').trim().toLowerCase();
+  let allSongs = libraryState.songs || [];
+
+  if (query) {
+    const matches = allSongs.filter(s =>
+      (s.titleTa || '').toLowerCase().includes(query) ||
+      (s.titleEn || '').toLowerCase().includes(query) ||
+      (s.singer || '').toLowerCase().includes(query) ||
+      (s.artist || '').toLowerCase().includes(query) ||
+      (s.album || '').toLowerCase().includes(query) ||
+      (s.movie || '').toLowerCase().includes(query) ||
+      (s.year > 0 && String(s.year).includes(query)) ||
+      (s.raga || '').toLowerCase().includes(query) ||
+      (s.lyricsTa || '').toLowerCase().includes(query)
+    );
+    container.innerHTML = renderSongRows(matches, { emptyText: lang === 'ta' ? 'தேடலுக்குப் பொருந்தும் பாடல் இல்லை.' : 'No songs match your search.' });
+    return;
+  }
+
+  if (activeLibraryView === 'categories') {
+    const cats = libraryState.categories || [];
+    container.innerHTML = `
+      <div class="cat-grid">
+        ${cats.map(c => `
+          <button class="cat-card ${activeCategoryKey === c.key ? 'active' : ''}" onclick="setCategoryFilter('${escapeJs(c.key)}')">
+            <div style="font-weight:800;font-size:0.86rem;color:var(--gold);margin-bottom:3px;">🎵 ${escapeHtml(lang === 'ta' ? c.titleTa : c.titleEn)}</div>
+            <div class="small">${c.count || 0} ${lang === 'ta' ? 'பாடல்கள்' : 'songs'}</div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  if (activeLibraryView === 'all') {
+    let list = allSongs;
+    if (activeCategoryKey && activeCategoryKey !== 'all') {
+      list = list.filter(s => s.category === activeCategoryKey);
+    }
+    if (activeSourceFilter === 'youtube') list = list.filter(s => !!s.isYouTube);
+    else if (activeSourceFilter === 'offline') list = list.filter(s => !!s.isOfflinePlayable);
+    else if (activeSourceFilter === 'downloadable') list = list.filter(s => !s.isYouTube && !!s.isDownloadAllowed && s.sourceType === 'LICENSED_STREAM');
+    container.innerHTML = renderSongRows(list);
+  } else if (activeLibraryView === 'favorites') {
+    const favSet = new Set(libraryState.favorites || []);
+    const favs = allSongs.filter(s => favSet.has(s.id));
+    const offlineFavs = favs.filter(s => !s.isYouTube);
+    const playAllBtn = offlineFavs.length ? `<button class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="hasNative && window.AndroidBridge.playFavorites('')">▶ ${lang === 'ta' ? 'ஆஃப்லைன் விருப்பப் பாடல்களை இயக்கு' : 'Play Offline Favorites'}</button>` : '';
+    container.innerHTML = playAllBtn + renderSongRows(favs, { playFavs: true, emptyText: lang === 'ta' ? 'விருப்பப் பாடல்கள் இன்னும் சேர்க்கப்படவில்லை (❤️ அழுத்தவும்).' : 'No favorites yet. Tap ❤️ on any song.' });
+  } else if (activeLibraryView === 'recent') {
+    const byId = Object.fromEntries(allSongs.map(s => [s.id, s]));
+    const rec = (libraryState.recentlyPlayed || []).map(id => byId[id]).filter(Boolean);
+    container.innerHTML = renderSongRows(rec, { emptyText: lang === 'ta' ? 'சமீபத்தில் கேட்ட பாடல்கள் இங்கே தெரியும்.' : 'Songs you play will appear here.' });
+  } else if (activeLibraryView === 'local') {
+    const st = (downloadsSnapshot && downloadsSnapshot.storage) ? downloadsSnapshot.storage : { fileCount: 0, totalMbFormatted: '0.00 MB' };
+    const storageCard = `
+      <div class="stat-box" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <div class="lbl">${lang === 'ta' ? 'பதிவிறக்கம் & உள்ளூர் சேமிப்பு' : 'Offline Downloads Storage'}</div>
+          <div class="val" style="font-size:0.88rem;">${st.fileCount || 0} ${lang === 'ta' ? 'கோப்புகள்' : 'files'} • ${escapeHtml(st.totalMbFormatted || '0.00 MB')}</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="requestImportAudio()">➕ ${lang === 'ta' ? 'போன் MP3 சேர்க்க' : 'Import MP3'}</button>
+      </div>
+    `;
+    const locals = allSongs.filter(s => s.sourceType === 'LOCAL_URI' || s.sourceType === 'DOWNLOADED_FILE' || s.isDownloadAllowed || s.sourceType === 'ASSET');
+    container.innerHTML = storageCard + renderSongRows(locals, { emptyText: lang === 'ta' ? 'போனில் உள்ள MP3 பாடல்களைச் சேர்க்க "+ போன் MP3 சேர்க்க" பட்டனை அழுத்தவும்.' : 'Tap "+ Import MP3" above to add devotional MP3 files or download licensed audio.' });
+  } else if (activeLibraryView === 'playlists') {
+    renderPlaylistsTab(container);
+  }
+}
+
+function renderGuideFeaturedMusic() {
+  const card = document.getElementById('guideFeaturedMusicCard');
+  if (!card) return;
+  const songs = libraryState.songs || [];
+  const cats = libraryState.categories || [];
+  const featured = [
+    songs.find(s => s.category === 'pushpavanam_kuppusamy'),
+    songs.find(s => s.category === 'kj_yesudas'),
+    songs.find(s => s.category === 'srihari'),
+    songs.find(s => s.category === 'new_movie'),
+    songs.find(s => s.sourceType === 'LICENSED_STREAM' || s.sourceType === 'DOWNLOADED_FILE')
+  ].filter(Boolean).slice(0, 4);
+
+  const catPills = cats.map(c => `
+    <button class="sub-pill" onclick="openCategoryFromHome('${escapeJs(c.key)}')">
+      ${escapeHtml(lang === 'ta' ? c.titleTa : c.titleEn)} (${c.count || 0})
+    </button>
+  `).join('');
+
+  const featuredHtml = featured.map(s => `
+    <div class="song-item" style="margin-bottom:6px;">
+      <div class="song-thumb" onclick="openSongDetailModal('${escapeJs(s.id)}')">${s.thumbnailUrl ? `<img src="${escapeHtml(s.thumbnailUrl)}" alt="" loading="lazy" />` : '🪔'}</div>
+      <div class="song-main" onclick="playSong('${escapeJs(s.id)}')">
+        <div style="font-weight:700;font-size:0.84rem;color:var(--gold);">${s.isYouTube ? '📺 ' : '▶ '}${escapeHtml(lang === 'ta' ? s.titleTa : s.titleEn)}</div>
+        <div class="small">${escapeHtml(s.singer || s.artist)} • ${s.isYouTube ? 'YouTube Stream' : 'Offline / MP3'}</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="playSong('${escapeJs(s.id)}')">${s.isYouTube ? 'Stream' : 'Play'}</button>
+    </div>
+  `).join('');
+
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+      <h2 class="section-title" style="margin:0;">🎵 ${lang === 'ta' ? 'ஐயப்பன் பக்தி பாடல்கள் (6 பிரிவுகள்)' : 'Featured Ayyappan Devotional Music'}</h2>
+      <button class="btn btn-primary btn-sm" onclick="switchTab('songs')">${lang === 'ta' ? 'அனைத்தும் பார்க்க →' : 'Open Music Hub →'}</button>
+    </div>
+    <div class="sub-pills" style="margin-bottom:8px;">${catPills}</div>
+    ${featuredHtml || `<div class="small">${lang === 'ta' ? 'பாடல்கள் ஏற்றப்படுகின்றன...' : 'Loading songs...'}</div>`}
+  `;
+}
+
+function renderPlaylistsTab(container) {
+  const playlists = libraryState.playlists || [];
+  if (selectedPlaylistId) {
+    const pl = playlists.find(p => p.id === selectedPlaylistId);
+    if (!pl) { selectedPlaylistId = null; renderPlaylistsTab(container); return; }
+    const byId = Object.fromEntries((libraryState.songs || []).map(s => [s.id, s]));
+    const songs = (pl.songIds || []).map(id => byId[id]).filter(Boolean);
+    container.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="selectedPlaylistId=null;renderLibraryView();">← ${lang === 'ta' ? 'திரும்பு' : 'Back'}</button>
+        <div style="font-weight:800;color:var(--gold);">${escapeHtml(pl.name)} (${songs.length})</div>
+        ${songs.length ? `<button class="btn btn-primary btn-sm" onclick="hasNative && window.AndroidBridge.playPlaylist('${escapeJs(pl.id)}','')">▶ Play</button>` : ''}
+      </div>
+      ${renderSongRows(songs, { playlistId: pl.id, emptyText: lang === 'ta' ? 'இந்த பிளேலிஸ்டில் பாடல்கள் இல்லை. பாடல் பட்டியலில் ➕ அழுத்தி சேர்க்கவும்.' : 'Playlist is empty. Tap ➕ on any song to add it here.' })}
+    `;
+    return;
+  }
+
+  let html = `
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <input type="text" id="newPlaylistName" placeholder="${lang === 'ta' ? 'புதிய பிளேலிஸ்ட் பெயர் (எ.கா: காலை பூஜை)...' : 'New playlist name (e.g. Morning Yatra)...'}" />
+      <button class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="createPlaylist()">+ ${lang === 'ta' ? 'உருவாக்கு' : 'Create'}</button>
+    </div>
+  `;
+  if (!playlists.length) {
+    html += `<div class="small">${lang === 'ta' ? 'இன்னும் பிளேலிஸ்ட் உருவாக்கப்படவில்லை.' : 'No playlists created yet.'}</div>`;
+  } else {
+    html += playlists.map(pl => `
+      <div class="song-item">
+        <div class="song-main" onclick="selectedPlaylistId='${escapeJs(pl.id)}';renderLibraryView();">
+          <div style="font-weight:700;color:var(--gold);">📂 ${escapeHtml(pl.name)}</div>
+          <div class="small">${(pl.songIds || []).length} ${lang === 'ta' ? 'பாடல்கள்' : 'songs'}</div>
+        </div>
+        <div class="song-actions">
+          <button class="ico-btn" onclick="hasNative && window.AndroidBridge.playPlaylist('${escapeJs(pl.id)}','')" aria-label="Play playlist">▶</button>
+          <button class="ico-btn" onclick="deletePlaylist('${escapeJs(pl.id)}')" aria-label="Delete playlist">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  container.innerHTML = html;
+}
+
+function createPlaylist() {
+  const input = document.getElementById('newPlaylistName');
+  const name = (input.value || '').trim();
+  if (!name) { showToast(lang === 'ta' ? 'பிளேலிஸ்ட் பெயரை உள்ளிடவும்' : 'Enter a playlist name'); return; }
+  if (hasNative && window.AndroidBridge.createPlaylist(name)) {
+    input.value = '';
+    showToast('📂 Playlist created');
+  }
+}
+function deletePlaylist(id) {
+  if (hasNative && window.AndroidBridge.deletePlaylist(id)) {
+    if (selectedPlaylistId === id) selectedPlaylistId = null;
+    showToast('Playlist deleted');
+  }
+}
+function removeFromPlaylist(plId, songId) {
+  if (hasNative && window.AndroidBridge.removeSongFromPlaylist(plId, songId)) {
+    showToast('Removed from playlist');
+  }
+}
+function deleteLocalSong(songId) {
+  if (hasNative && window.AndroidBridge.removeLocalSong(songId)) {
+    showToast('Removed local audio');
+  }
+}
+function openPlaylistPicker(songId) {
+  pickerSongId = songId;
+  const playlists = libraryState.playlists || [];
+  const body = document.getElementById('playlistPickerBody');
+  if (!playlists.length) {
+    body.innerHTML = `
+      <div class="small" style="margin-bottom:10px;">${lang === 'ta' ? 'முதலில் புதிய பிளேலிஸ்ட் உருவாக்கவும்:' : 'Create a playlist first:'}</div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="quickPlName" placeholder="${lang === 'ta' ? 'பிளேலிஸ்ட் பெயர்...' : 'Playlist name...'}" />
+        <button class="btn btn-primary btn-sm" onclick="quickCreateAndAdd()">Save</button>
+      </div>
+    `;
+  } else {
+    body.innerHTML = playlists.map(pl => `
+      <div class="song-item" onclick="addPickedSongToPlaylist('${escapeJs(pl.id)}')" style="cursor:pointer;">
+        <div style="font-weight:700;color:var(--gold);">📂 ${escapeHtml(pl.name)}</div>
+        <span class="badge">${(pl.songIds || []).length}</span>
+      </div>
+    `).join('');
+  }
+  document.getElementById('playlistPickerModal').classList.add('open');
+}
+function quickCreateAndAdd() {
+  const name = (document.getElementById('quickPlName').value || '').trim();
+  if (!name || !hasNative) return;
+  if (window.AndroidBridge.createPlaylist(name)) {
+    libraryState = JSON.parse(window.AndroidBridge.getLibraryJson());
+    const newest = (libraryState.playlists || [])[0];
+    if (newest && pickerSongId) window.AndroidBridge.addSongToPlaylist(newest.id, pickerSongId);
+    closeModals();
+    showToast('📂 Added to ' + name);
+  }
+}
+function addPickedSongToPlaylist(plId) {
+  if (hasNative && pickerSongId && window.AndroidBridge.addSongToPlaylist(plId, pickerSongId)) {
+    closeModals();
+    showToast('✅ பிளேலிஸ்டில் சேர்க்கப்பட்டது');
+  }
+}
+
+// ==================== 108 JAPA COUNTER & CHECKLIST ====================
+function updateJapaUI() { document.getElementById('japaBtn').textContent = `📿 ${japaCount} / 108`; }
+function tapJapa() {
+  japaCount = (japaCount + 1) % 109;
+  if (japaCount === 108) showToast('🙏 108 சரணம் நிறைவு! சுவாமியே சரணம் ஐயப்பா!');
+  if (hasNative) window.AndroidBridge.setJapaCount(japaCount);
+  else localStorage.setItem('sabarimala_japa', japaCount);
+  updateJapaUI();
+}
+function resetJapa() {
+  japaCount = 0;
+  if (hasNative) window.AndroidBridge.setJapaCount(0);
+  else localStorage.setItem('sabarimala_japa', 0);
+  updateJapaUI();
+}
+
+const checklistItems = [
+  { id: 'c1', ta: 'நெய் தேங்காய் (முன்முடி - Irumudi Ghee Coconut)', en: 'Ghee-filled Coconut (Neythenga)' },
+  { id: 'c2', ta: 'பச்சரிசி, வெல்லம், கல்கண்டு, அவல், பொரி', en: 'Raw Rice, Jaggery, Aval, Pori' },
+  { id: 'c3', ta: 'கற்பூரம், ஊதுபத்தி, விபூதி, சந்தனம், குங்குமம்', en: 'Camphor, Incense, Vibhuti, Sandal, Kumkum' },
+  { id: 'c4', ta: 'மஞ்சள் பொடி (மாளிகைப்புரத்தம்மன்) & மிளகு', en: 'Turmeric Powder & Black Pepper' },
+  { id: 'c5', ta: 'Virtual Queue டிக்கெட் பிரிண்ட் + அசல் ஆதார் அட்டை', en: 'Virtual Queue Ticket Printout + Original Aadhaar ID' },
+  { id: 'c6', ta: 'கருப்பு / நீல வேட்டி, துண்டு, குளிர் ஜாக்கெட்', en: 'Black/Blue Dhoti, Towel & Warm Sweater' },
+  { id: 'c7', ta: 'மழைக்கோட் (Raincoat) & டார்ச் லைட் / Powerbank', en: 'Raincoat & Torch / Powerbank' },
+  { id: 'c8', ta: 'வலி நிவாரணி தைலம், ORS, தனிப்பட்ட மருந்துகள்', en: 'Pain Relief Balm, ORS & Personal Medicines' },
+  { id: 'c9', ta: 'மறுபயன்பாட்டு குடிநீர் பாட்டில் (பிளாஸ்டிக் தவிர்க்கவும்)', en: 'Reusable Water Bottle (Avoid Single-use Plastic)' },
+  { id: 'c10', ta: 'சில்லறைப் பணம் (KSRTC பேருந்து & காணிக்கை)', en: 'Cash & Small Change (KSRTC & Hundi)' }
+];
+function renderChecklist() {
+  const done = checklistItems.filter(x => checkedState[x.id]).length;
+  document.getElementById('chkProgress').textContent = `${done}/${checklistItems.length}`;
+  document.getElementById('checklistContainer').innerHTML = checklistItems.map(x => `
+    <label class="chk-row ${checkedState[x.id] ? 'done' : ''}">
+      <input type="checkbox" ${checkedState[x.id] ? 'checked' : ''} onchange="toggleChk('${x.id}')" />
+      <span style="font-size:0.84rem;">${lang === 'ta' ? x.ta : x.en}</span>
+    </label>
+  `).join('');
+}
+function toggleChk(id) {
+  checkedState[id] = !checkedState[id];
+  const serialized = JSON.stringify(checkedState);
+  if (hasNative) window.AndroidBridge.setChecklistJson(serialized);
+  else localStorage.setItem('sabarimala_chk', serialized);
+  renderChecklist();
+}
+
+// ==================== DISTANCE & ROUTES CALCULATOR ====================
+const citiesData = [
+  { name: 'Chennai (சென்னை)', km: 655, carHr: 12.5, busHr: 14.5, way: 'Chennai → Villupuram → Trichy → Dindigul → Theni → Kumily → Vandiperiyar → Erumeli → Nilakkal', alt: 'Chennai → Salem → Coimbatore → Palakkad → Thrissur → Kottayam → Erumeli → Nilakkal' },
+  { name: 'Cuddalore / Lakkur / Tittagudi (கடலூர் / திட்டக்குடி)', km: 515, carHr: 10.0, busHr: 11.8, way: 'Cuddalore/Tittagudi → Trichy → Dindigul → Theni → Cumbum → Kumily → Mundakkayam → Erumeli → Nilakkal', alt: 'Tittagudi → Perambalur → Madurai → Rajapalayam → Tenkasi → Punalur → Pathanamthitta → Nilakkal' },
+  { name: 'Villupuram (விழுப்புரம்)', km: 510, carHr: 9.8, busHr: 11.5, way: 'Villupuram → Ulundurpet → Trichy → Dindigul → Theni → Kumily → Erumeli → Nilakkal', alt: 'Via Salem → Palakkad → Kottayam → Nilakkal' },
+  { name: 'Puducherry (புதுச்சேரி)', km: 545, carHr: 10.5, busHr: 12.5, way: 'Puducherry → Cuddalore → Vriddhachalam → Trichy → Dindigul → Theni → Kumily → Erumeli → Nilakkal', alt: 'Via Villupuram → Madurai → Tenkasi → Punalur → Nilakkal' },
+  { name: 'Trichy (திருச்சி)', km: 355, carHr: 7.5, busHr: 9.0, way: 'Trichy → Dindigul → Batlagundu → Theni → Cumbum → Kumily → Mundakkayam → Erumeli → Nilakkal', alt: 'Trichy → Madurai → Srivilliputhur → Tenkasi → Punalur → Pathanamthitta → Nilakkal' },
+  { name: 'Thanjavur / Kumbakonam (தஞ்சாவூர்)', km: 410, carHr: 8.5, busHr: 10.0, way: 'Thanjavur → Trichy → Dindigul → Theni → Kumily → Vandiperiyar → Erumeli → Nilakkal', alt: 'Via Madurai → Tenkasi → Aryankavu → Punalur → Nilakkal' },
+  { name: 'Madurai (மதுரை)', km: 235, carHr: 5.5, busHr: 6.8, way: 'Madurai → Usilampatti → Theni → Cumbum → Kumily → Mundakkayam → Erumeli → Nilakkal', alt: 'Madurai → Rajapalayam → Tenkasi → Aryankavu → Punalur → Pathanamthitta → Nilakkal' },
+  { name: 'Coimbatore (கோயம்புத்தூர்)', km: 285, carHr: 6.5, busHr: 8.0, way: 'Coimbatore → Palakkad → Thrissur → Angamaly → Muvattupuzha → Pala → Ponkunnam → Erumeli → Nilakkal', alt: 'Coimbatore → Pollachi → Udumalpet → Munnar → Kattappana → Kuttikkanam → Erumeli → Nilakkal' },
+  { name: 'Salem (சேலம்)', km: 435, carHr: 9.0, busHr: 10.8, way: 'Salem → Namakkal → Karur → Dindigul → Theni → Kumily → Erumeli → Nilakkal', alt: 'Salem → Erode → Coimbatore → Thrissur → Kottayam → Nilakkal' },
+  { name: 'Erode (ஈரோடு)', km: 380, carHr: 8.0, busHr: 9.5, way: 'Erode → Coimbatore → Palakkad → Thrissur → Muvattupuzha → Pala → Erumeli → Nilakkal', alt: 'Erode → Dharapuram → Dindigul → Theni → Kumily → Nilakkal' },
+  { name: 'Vellore (வேலூர்)', km: 620, carHr: 12.0, busHr: 14.0, way: 'Vellore → Krishnagiri → Salem → Dindigul → Theni → Kumily → Erumeli → Nilakkal', alt: 'Vellore → Tiruvannamalai → Villupuram → Trichy → Theni → Kumily → Nilakkal' },
+  { name: 'Tirunelveli (திருநெல்வேலி)', km: 215, carHr: 5.2, busHr: 6.5, way: 'Tirunelveli → Tenkasi → Shencottai → Aryankavu → Punalur → Pathanamthitta → Vadasserikkara → Nilakkal', alt: 'Tirunelveli → Rajapalayam → Theni → Kumily → Erumeli → Nilakkal' },
+  { name: 'Kanyakumari (கன்னியாகுமரி)', km: 245, carHr: 6.0, busHr: 7.5, way: 'Kanyakumari → Nagercoil → Thiruvananthapuram → Kottarakkara → Adoor → Pathanamthitta → Nilakkal', alt: 'Via Tirunelveli → Tenkasi → Punalur → Pathanamthitta → Nilakkal' },
+  { name: 'Bengaluru (பெங்களூரு)', km: 595, carHr: 11.5, busHr: 13.5, way: 'Bengaluru → Hosur → Salem → Dindigul → Theni → Kumily → Erumeli → Nilakkal', alt: 'Bengaluru → Salem → Coimbatore → Thrissur → Muvattupuzha → Erumeli → Nilakkal' },
+  { name: 'Mysuru (மைசூரு)', km: 505, carHr: 10.5, busHr: 12.5, way: 'Mysuru → Gundlupet → Wayanad → Kozhikode → Thrissur → Kottayam → Erumeli → Nilakkal', alt: 'Mysuru → Chamarajanagar → Sathyamangalam → Coimbatore → Thrissur → Nilakkal' },
+  { name: 'Hyderabad (ஹைதராபாத்)', km: 1165, carHr: 21.0, busHr: 24.5, way: 'Hyderabad → Kurnool → Anantapur → Bengaluru → Salem → Dindigul → Theni → Kumily → Nilakkal', alt: 'Train to Chengannur/Kottayam + KSRTC direct bus to Pamba' },
+  { name: 'Vijayawada (விஜயவாடா)', km: 1060, carHr: 19.5, busHr: 22.5, way: 'Vijayawada → Nellore → Tirupati → Vellore → Salem → Dindigul → Theni → Kumily → Nilakkal', alt: 'Train to Chengannur/Kottayam + KSRTC bus to Pamba' },
+  { name: 'Tirupati (திருப்பதி)', km: 720, carHr: 13.5, busHr: 15.5, way: 'Tirupati → Chittoor → Vellore → Salem → Dindigul → Theni → Kumily → Erumeli → Nilakkal', alt: 'Via Tiruvannamalai → Trichy → Theni → Kumily → Nilakkal' },
+  { name: 'Kochi / Ernakulam (கொச்சி)', km: 145, carHr: 4.0, busHr: 5.0, way: 'Kochi → Vaikom / Piravom → Ettumanoor → Kottayam → Ponkunnam → Erumeli → Nilakkal', alt: 'Kochi → Muvattupuzha → Pala → Erumeli → Nilakkal' },
+  { name: 'Thiruvananthapuram (திருவனந்தபுரம்)', km: 155, carHr: 4.2, busHr: 5.2, way: 'Trivandrum → Kilimanoor → Kottarakkara → Adoor → Pathanamthitta → Vadasserikkara → Nilakkal', alt: 'Via MC Road → Pandalam → Pathanamthitta → Nilakkal' },
+  { name: 'Kottayam Railway Station (கோட்டயம்)', km: 92, carHr: 2.6, busHr: 3.3, way: 'Kottayam → Pampady → Ponkunnam → Erumeli → Mukkada → Plappally → Nilakkal', alt: 'Kottayam → Changanassery → Thiruvalla → Pathanamthitta → Nilakkal' },
+  { name: 'Chengannur Railway Station (செங்கனூர்)', km: 72, carHr: 2.1, busHr: 2.7, way: 'Chengannur → Kozhencherry → Ranni → Vadasserikkara → Plappally → Nilakkal', alt: 'Direct KSRTC Pamba buses every 15 mins from Railway Station' },
+  { name: 'Erumeli (எருமேலி)', km: 35, carHr: 1.1, busHr: 1.4, way: 'Erumeli → Mukkada → Kanamala → Elavunkal → Nilakkal', alt: 'Traditional Periya Pathai forest trek (~45–61 km)' },
+  { name: 'Pathanamthitta (பத்தனம்திட்டா)', km: 52, carHr: 1.5, busHr: 2.0, way: 'Pathanamthitta → Mannarakulanji → Vadasserikkara → Perunad → Plappally → Nilakkal', alt: 'Frequent KSRTC buses to Pamba' }
+];
+function populateCitiesDropdown() {
+  const fromSel = document.getElementById('fromCity');
+  fromSel.innerHTML = '';
+  citiesData.forEach((c, idx) => {
+    const o = document.createElement('option');
+    o.value = idx; o.textContent = c.name;
+    fromSel.appendChild(o);
+  });
+}
+function fmtHrs(h) { const hrs = Math.floor(h), mins = Math.round((h - hrs) * 60); return `${hrs}h ${mins}m`; }
+function openMapNav(fromName, destQuery) {
+  const cleanFrom = fromName.split('(')[0].trim();
+  const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(cleanFrom)}&destination=${encodeURIComponent(destQuery)}&travelmode=driving`;
+  if (hasNative) window.AndroidBridge.openMaps(url); else window.open(url, '_blank');
+}
+function openExternal(url) {
+  if (hasNative) window.AndroidBridge.openExternalUrl(url); else window.open(url, '_blank');
+}
+function calcRoute() {
+  const c = citiesData[parseInt(document.getElementById('fromCity').value || '0', 10)];
+  const dest = document.getElementById('toDest').value;
+  let extraKm = 0, extraTime = 0, destMap = 'Nilakkal Parking Sabarimala Kerala', breakdown = '';
+  if (dest === 'nilakkal') breakdown = lang === 'ta' ? `🚗 நேரடி சாலைப் பயணம்: ${c.km} km (நிலக்கல் பார்க்கிங் வரை)` : `🚗 Direct Road to Nilakkal Parking: ${c.km} km`;
+  else if (dest === 'pamba') { extraKm = 22; extraTime = 0.75; destMap = 'Pamba Sabarimala Kerala'; breakdown = lang === 'ta' ? `🚗 நிலக்கல் வரை: ${c.km} km + 🚌 KSRTC ஷட்டில்: 22 km (~45m)` : `🚗 Road to Nilakkal: ${c.km} km + 🚌 KSRTC Shuttle: 22 km (~45m)`; }
+  else { extraKm = 26.5; extraTime = 3.5; destMap = 'Sabarimala Sannidhanam Kerala'; breakdown = lang === 'ta' ? `🚗 நிலக்கல்: ${c.km} km + 🚌 ஷட்டில்: 22 km (45m) + 🥾 நடை: 4.5 km (2.5–3 hrs)` : `🚗 Nilakkal: ${c.km} km + 🚌 Shuttle: 22 km (45m) + 🥾 Trek: 4.5 km (2.5–3 hrs)`; }
+  document.getElementById('routeResultCard').innerHTML = `
+    <div style="font-size:0.98rem;font-weight:800;color:var(--gold);margin-bottom:8px;">${escapeHtml(c.name)} → ${dest.toUpperCase()}</div>
+    <div class="grid2" style="margin-bottom:10px;">
+      <div class="stat-box"><div class="lbl">${lang==='ta'?'மொத்த தூரம்':'Total Distance'}</div><div class="val">${(c.km + extraKm).toFixed(1)} km</div></div>
+      <div class="stat-box"><div class="lbl">${lang==='ta'?'கார் / வேன் நேரம்':'Car / Van Time'}</div><div class="val">~${fmtHrs(c.carHr + extraTime)}</div></div>
+      <div class="stat-box"><div class="lbl">${lang==='ta'?'பேருந்து நேரம்':'Bus Total Time'}</div><div class="val">~${fmtHrs(c.busHr + extraTime)}</div></div>
+      <div class="stat-box"><div class="lbl">${lang==='ta'?'அருகிலுள்ள ரயில்':'Nearest Rail Hub'}</div><div class="val">Chengannur / Kottayam</div></div>
+    </div>
+    <div style="background:var(--bg2);padding:10px;border-radius:10px;font-size:0.82rem;margin-bottom:8px;">${breakdown}</div>
+    <div style="font-size:0.82rem;margin-bottom:6px;"><b style="color:var(--gold);">🛣️ ${lang==='ta'?'முக்கிய வழி:':'Best Highway:'}</b><br>${escapeHtml(c.way)}</div>
+    <div class="small" style="margin-bottom:12px;"><b>🔀 ${lang==='ta'?'மாற்று வழி:':'Alternate Route:'}</b> ${escapeHtml(c.alt)}</div>
+    <button class="btn btn-primary" style="width:100%;" onclick="openMapNav('${escapeJs(c.name)}', '${destMap}')">🗺️ ${lang==='ta'?'Google Maps-இல் வழி திறக்கவும்':'Open Navigation in Google Maps'}</button>
+  `;
+}
+
+// ==================== LIVE IST POOJA STATUS TRACKER (Sabari Portal Schedule) ====================
+const SABARI_POOJAS = [
+  { start: 180, end: 210, ta: 'நடை திறப்பு & நிர்மால்ய தரிசனம்', en: 'Temple Opens & Nirmalya Darshanam', time: '03:00 AM' },
+  { start: 210, end: 240, ta: 'கணபதி ஹோமம் & நெய்யபிஷேகம் (பகுதி 1)', en: 'Ganapathi Homam & Neyyabhishekam (Session 1)', time: '03:30 AM' },
+  { start: 240, end: 420, ta: 'நெய்யபிஷேகம் (பகுதி 1)', en: 'Neyyabhishekam (Session 1)', time: '03:30 AM – 07:00 AM' },
+  { start: 450, end: 510, ta: 'உஷ பூஜை', en: 'Usha Pooja', time: '07:30 AM' },
+  { start: 510, end: 660, ta: 'நெய்யபிஷேகம் (பகுதி 2)', en: 'Neyyabhishekam (Session 2)', time: '08:30 AM – 11:00 AM' },
+  { start: 660, end: 690, ta: 'அஷ்டாபிஷேகம் & நெய் தோணி (11:10 AM)', en: 'Ashtabhishekam & Ney Thoni (11:10 AM)', time: '11:00 AM – 11:30 AM' },
+  { start: 750, end: 780, ta: 'உச்சிகால பூஜை (1:00 PM நடை அடைப்பு)', en: 'Ucha Pooja (Closes 1:00 PM)', time: '12:30 PM – 01:00 PM' },
+  { start: 900, end: 1110, ta: 'மாலை நடை திறப்பு & தரிசனம்', en: 'Afternoon Darshan Open', time: '03:00 PM' },
+  { start: 1110, end: 1140, ta: 'மாலை தீபாராதனை', en: 'Evening Deeparadhana', time: '06:30 PM' },
+  { start: 1140, end: 1290, ta: 'புஷ்பாபிஷேகம்', en: 'Pushpabhishekam', time: '07:00 PM – 09:30 PM' },
+  { start: 1290, end: 1370, ta: 'அத்தாழ பூஜை', en: 'Athazha Pooja', time: '09:30 PM' },
+  { start: 1370, end: 1380, ta: 'ஹரிவராசனம் & இரவு நடை அடைப்பு', en: 'Harivarasanam & Temple Closing', time: '10:50 PM – 11:00 PM' }
+];
+
+function renderLivePoojaStatus() {
+  const actEl = document.getElementById('livePoojaActiveLine');
+  const nxtEl = document.getElementById('livePoojaNextLine');
+  const lblEl = document.getElementById('livePoojaStatusLabel');
+  if (!actEl || !nxtEl) return;
+  const nowUtcMs = Date.now();
+  const istDate = new Date(nowUtcMs + 330 * 60000);
+  const istMin = istDate.getUTCHours() * 60 + istDate.getUTCMinutes();
+  const hh = istDate.getUTCHours();
+  const mm = istDate.getUTCMinutes();
+  const ap = hh < 12 ? 'AM' : 'PM';
+  const h12 = (hh % 12) === 0 ? 12 : (hh % 12);
+  const istStr = `${h12 < 10 ? '0' + h12 : h12}:${mm < 10 ? '0' + mm : mm} ${ap} IST`;
+  if (lblEl) lblEl.textContent = lang === 'ta' ? `தற்போதைய சபரிமலை பூஜை நிலை (${istStr})` : `Current Sabarimala Pooja Schedule (${istStr})`;
+
+  const isMiddayBreak = istMin >= 780 && istMin < 900;
+  const isNightBreak = istMin >= 1380 || istMin < 180;
+  const active = SABARI_POOJAS.find(p => istMin >= p.start && istMin < p.end);
+  const next = SABARI_POOJAS.find(p => p.start > istMin) || SABARI_POOJAS[0];
+
+  if (isMiddayBreak) {
+    actEl.textContent = lang === 'ta' ? '🛕 மதிய நடை அடைப்பு (01:00 PM – 03:00 PM)' : '🛕 Midday Sanctum Break (1:00 PM – 3:00 PM)';
+  } else if (isNightBreak) {
+    actEl.textContent = lang === 'ta' ? '🌙 இரவு நடை அடைப்பு (11:00 PM – 03:00 AM)' : '🌙 Night Sanctum Closed (11:00 PM – 3:00 AM)';
+  } else if (active) {
+    actEl.textContent = `🪔 ${lang === 'ta' ? active.ta : active.en} (${active.time})`;
+  } else {
+    actEl.textContent = lang === 'ta' ? '🛕 தரிசனம் நடைபெறுகிறது' : '🛕 Temple Open for Darshan';
+  }
+  nxtEl.textContent = lang === 'ta'
+    ? `அடுத்த பூஜை: ${next.ta} (${next.time})`
+    : `Next Ritual: ${next.en} (${next.time})`;
+}
+setInterval(renderLivePoojaStatus, 60000);
+
+// ==================== UPDATES, ALERTS & SABARI PORTAL LIVE PULSE ====================
+let isRefreshingFeed = false;
+let isSilentRefresh = false;
+
+window.onNativeUpdatesFeed = function(feed) {
+  isRefreshingFeed = false;
+  const wasSilent = isSilentRefresh;
+  isSilentRefresh = false;
+  updatesFeed = feed;
+  const btn = document.getElementById('refreshFeedBtn');
+  if (btn) btn.disabled = false;
+  renderUpdatesFeed();
+  if (!wasSilent) {
+    if (feed && feed.isLiveDataAvailable) {
+      showToast(lang === 'ta' ? '✅ சபரி போர்டல் நேரடி தரவு புதுப்பிக்கப்பட்டது' : '✅ Synced live from Sabari Portal');
+    } else if (feed && feed.isCachedDataAvailable) {
+      showToast(lang === 'ta' ? 'ℹ️ ஆஃப்லைன் — கடைசி சேமிப்புத் தரவு காட்டப்படுகிறது' : 'ℹ️ Offline — showing last cached snapshot');
+    } else {
+      showToast(lang === 'ta' ? '⚠️ நேரடி தரவு தற்போது கிடைக்கவில்லை' : '⚠️ Live portal data currently unreachable');
+    }
+  }
+};
+
+function loadUpdatesFeed() {
+  if (hasNative) {
+    try { updatesFeed = JSON.parse(window.AndroidBridge.getUpdatesFeedJson(activeAlertCategory)); } catch (e) {}
+  } else {
+    updatesFeed = {
+      availability: 'OFFLINE',
+      isLiveDataAvailable: false,
+      isCachedDataAvailable: false,
+      lastCheckedEpochMs: Date.now(),
+      statusMessageTa: 'சபரி போர்டல் நேரடி தகவலைப் பெற Android ஆப்-இல் "நேரடி புதுப்பி" அழுத்தவும்.',
+      statusMessageEn: 'Tap Live Refresh inside the Android app to sync from sabariportaldcpta.in.',
+      alerts: [],
+      sabariLiveSnapshot: null,
+      categories: [
+        { id: 'crowd', titleTa: 'கூட்ட நிலை', titleEn: 'Crowd Alerts' },
+        { id: 'weather', titleTa: 'வானிலை எச்சரிக்கை', titleEn: 'Weather Alerts' },
+        { id: 'route', titleTa: 'பாதை நிலை', titleEn: 'Route Alerts' },
+        { id: 'travel', titleTa: 'பயண எச்சரிக்கை', titleEn: 'Travel Alerts' },
+        { id: 'temple_announcement', titleTa: 'கோவில் அறிவிப்புகள்', titleEn: 'Temple Announcements' },
+        { id: 'emergency', titleTa: 'அவசர எச்சரிக்கை', titleEn: 'Emergency Alerts' }
+      ],
+      officialReferences: [
+        { nameTa: 'சபரி போர்டல் — பத்தனம்திட்டா மாவட்ட நிர்வாகம்', nameEn: 'Sabari Portal — Pathanamthitta District Admin', roleTa: 'நேரடி வரிசை, வானிலை & பாதை நிலை', roleEn: 'Official live queue, weather & route status', url: 'https://sabariportaldcpta.in/index.php' },
+        { nameTa: 'சபரிமலை ஆன்லைன் (TDB)', nameEn: 'Sabarimala Online (TDB)', roleTa: 'Virtual Queue & கோவில் அறிவிப்புகள்', roleEn: 'Official Virtual Queue & announcements', url: 'https://sabarimalaonline.org' }
+      ]
+    };
+  }
+  renderUpdatesFeed();
+}
+
+function refreshLiveUpdatesFeed(silent) {
+  if (!hasNative) { if (!silent) showToast('Live sync runs inside the Android APK'); return; }
+  if (isRefreshingFeed) return;
+  isRefreshingFeed = true;
+  isSilentRefresh = !!silent;
+  const btn = document.getElementById('refreshFeedBtn');
+  if (btn) btn.disabled = true;
+  if (!silent) {
+    showToast(lang === 'ta' ? '🔄 சபரி போர்டலுடன் இணைக்கிறது...' : '🔄 Syncing with Sabari Portal...');
+  }
+  window.AndroidBridge.refreshUpdatesFeedAsync(activeAlertCategory);
+}
+
+function setAlertCategory(catId) {
+  activeAlertCategory = catId;
+  loadUpdatesFeed();
+}
+
+function formatEpochLocal(ms) {
+  if (!ms || ms <= 0) return '';
+  try {
+    return new Date(ms).toLocaleString(lang === 'ta' ? 'ta-IN' : 'en-IN', {
+      day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+    });
+  } catch (e) { return ''; }
+}
+
+function renderGuideLivePulse() {
+  const box = document.getElementById('guideLivePulseCard');
+  if (!box || !updatesFeed) return;
+  const snap = updatesFeed.sabariLiveSnapshot;
+  const isLive = updatesFeed.isLiveDataAvailable;
+  const isCached = updatesFeed.isCachedDataAvailable;
+  const badgeCls = isLive ? 'badge-green' : (isCached ? '' : 'badge-warn');
+  const badgeText = isLive
+    ? (lang === 'ta' ? 'நேரடி • SABARI PORTAL' : 'LIVE • SABARI PORTAL')
+    : (isCached ? (lang === 'ta' ? 'சேமிப்புத் தரவு' : 'CACHED • OFFLINE') : (lang === 'ta' ? 'நேரடி இணைப்பு இல்லை' : 'OFFLINE'));
+
+  if (!snap) {
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <span class="badge ${badgeCls}">${badgeText}</span>
+          <div style="font-weight:700;color:var(--gold);margin-top:6px;font-size:0.92rem;">📡 ${lang === 'ta' ? 'சபரி போர்டல் நேரடி தரிசன & வானிலை நிலை' : 'Sabari Portal Live Status'}</div>
+          <div class="small">${lang === 'ta' ? 'தற்போதைய வரிசை, வானிலை & பஸ் தகவலுக்கு புதுப்பிக்கவும்.' : 'Tap Sync to fetch live darshan wait, weather & route status.'}</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="refreshLiveUpdatesFeed(false)">🔄 ${lang === 'ta' ? 'புதுப்பி' : 'Sync'}</button>
+      </div>
+    `;
+    return;
+  }
+
+  const syncLabel = snap.portalUpdatedLabel || formatEpochLocal(updatesFeed.lastCheckedEpochMs);
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <span class="badge ${badgeCls}">${badgeText}</span>
+      <span class="small">${syncLabel ? escapeHtml(syncLabel) : ''}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <h2 class="section-title" style="margin:0;">📡 ${lang === 'ta' ? 'சபரி போர்டல் நேரடி நிலை' : 'Sabari Portal Live Status'}</h2>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="refreshLiveUpdatesFeed(false)" aria-label="Refresh Sabari Portal">🔄</button>
+        <button class="btn btn-primary btn-sm" onclick="switchTab('updates')">${lang === 'ta' ? 'முழு விவரம்' : 'Details'}</button>
+      </div>
+    </div>
+    <div class="grid2">
+      ${snap.darshanWaitTime ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'தரிசன காத்திருப்பு' : 'Darshan Wait'}</div><div class="val">${escapeHtml(snap.darshanWaitTime)}</div></div>` : ''}
+      ${snap.crowdStatus ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'கூட்ட நிலை' : 'Crowd Status'}</div><div class="val">${escapeHtml(snap.crowdStatus)}</div></div>` : ''}
+      ${snap.weatherSummary ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'சந்நிதானம் வானிலை' : 'Weather'}</div><div class="val" style="font-size:0.82rem;">${escapeHtml(snap.weatherSummary)}</div></div>` : ''}
+      ${snap.pambaReservoirLevel ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'பம்பை அணை' : 'Pamba Reservoir'}</div><div class="val" style="font-size:0.84rem;">${escapeHtml(snap.pambaReservoirLevel)}</div></div>` : ''}
+    </div>
+    ${snap.rainWarning ? `<div style="margin-top:8px;padding:7px 10px;border-radius:9px;background:rgba(245,158,11,0.16);border:1px solid var(--amber);font-size:0.78rem;color:var(--gold);font-weight:700;">🌧️ ${escapeHtml(snap.rainWarning)}</div>` : ''}
+  `;
+}
+
+function renderUpdatesFeed() {
+  if (!updatesFeed) return;
+  renderGuideLivePulse();
+  const badge = document.getElementById('feedAvailabilityBadge');
+  if (updatesFeed.isLiveDataAvailable) {
+    badge.className = 'badge badge-green';
+    badge.textContent = lang === 'ta' ? 'நேரடி சரிபார்க்கப்பட்ட தரவு' : 'LIVE • SABARI PORTAL';
+  } else if (updatesFeed.isCachedDataAvailable) {
+    badge.className = 'badge';
+    badge.textContent = lang === 'ta' ? 'சேமிக்கப்பட்ட தரவு (OFFLINE CACHE)' : 'CACHED • OFFLINE';
+  } else {
+    badge.className = 'badge badge-warn';
+    badge.textContent = lang === 'ta' ? 'நேரடி தரவு தற்போது இல்லை' : 'LIVE DATA UNAVAILABLE';
+  }
+  document.getElementById('feedStatusMessage').textContent = lang === 'ta' ? updatesFeed.statusMessageTa : updatesFeed.statusMessageEn;
+
+  const tsEl = document.getElementById('feedTimestampLine');
+  if (tsEl) {
+    const tStr = formatEpochLocal(updatesFeed.lastCheckedEpochMs);
+    const portalStamp = updatesFeed.sabariLiveSnapshot && updatesFeed.sabariLiveSnapshot.portalUpdatedLabel
+      ? ` • Portal: ${updatesFeed.sabariLiveSnapshot.portalUpdatedLabel}`
+      : '';
+    tsEl.textContent = tStr
+      ? (lang === 'ta' ? `கடைசியாகச் சரிபார்த்த நேரம்: ${tStr}${portalStamp}` : `Last checked: ${tStr}${portalStamp}`)
+      : '';
+  }
+
+  // Render Sabari Portal Live Operations Pulse + KSRTC + Route Checkpoints + Weather Forecast + Assistance
+  const pulseBox = document.getElementById('sabariPulseContainer');
+  const snap = updatesFeed.sabariLiveSnapshot;
+  if (pulseBox) {
+    if (snap) {
+      const reservoirVal = snap.pambaReservoirLevel
+        ? (snap.reservoirStatus ? `${snap.pambaReservoirLevel} (${snap.reservoirStatus})` : snap.pambaReservoirLevel)
+        : '';
+
+      const bus = snap.ksrtcBusPulse;
+      const busHtml = bus ? `
+        <div class="card">
+          <h2 class="section-title">🚌 ${lang === 'ta' ? 'KSRTC பம்பை நேரடி பேருந்து இயக்கம்' : 'KSRTC Live Bus Operations at Pamba'}</h2>
+          <div class="grid2">
+            <div class="stat-box">
+              <div class="lbl">${lang === 'ta' ? `இன்று வந்தவை (${escapeHtml(bus.dayLabel || 'Today')})` : `Today Arrived (${escapeHtml(bus.dayLabel || 'Today')})`}</div>
+              <div class="val">${bus.dayReachedBuses} ${lang === 'ta' ? 'பேருந்துகள்' : 'buses'}</div>
+              <div class="small">${Number(bus.dayReachedPilgrims).toLocaleString('en-IN')} ${lang === 'ta' ? 'பக்தர்கள்' : 'pilgrims'}</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">${lang === 'ta' ? 'இன்று புறப்பட்டவை' : 'Today Departed'}</div>
+              <div class="val">${bus.dayLeftBuses} ${lang === 'ta' ? 'பேருந்துகள்' : 'buses'}</div>
+              <div class="small">${Number(bus.dayLeftPilgrims).toLocaleString('en-IN')} ${lang === 'ta' ? 'பக்தர்கள்' : 'pilgrims'}</div>
+            </div>
+          </div>
+          ${bus.hourReachedBuses > 0 ? `<div class="small" style="margin-top:8px;">🕒 ${lang === 'ta' ? `கடைசி மணி நேரம் (${escapeHtml(bus.lastReportAt || 'Live')}): ${bus.hourReachedBuses} பேருந்துகள் வந்தன (${Number(bus.hourReachedPilgrims).toLocaleString('en-IN')} பக்தர்கள்), ${bus.hourLeftBuses} புறப்பட்டன.` : `Last hour (${escapeHtml(bus.lastReportAt || 'Live')}): ${bus.hourReachedBuses} reached Pamba (${Number(bus.hourReachedPilgrims).toLocaleString('en-IN')} pilgrims), ${bus.hourLeftBuses} departed.`}</div>` : ''}
+        </div>
+      ` : '';
+
+      const cpHtml = (snap.routeCheckpoints && snap.routeCheckpoints.length)
+        ? `
+          <div class="card">
+            <h2 class="section-title">🥾 ${lang === 'ta' ? 'பாதை சோதனைச் சாவடிகள் & நிலைய வானிலை (9 Checkpoints)' : 'Live Route Checkpoints & Station Pulse (9 Points)'}</h2>
+            ${snap.routeCheckpoints.map(cp => {
+              const metaBits = [
+                cp.waitTime ? (lang === 'ta' ? `காத்திருப்பு: ${cp.waitTime}` : `Wait: ${cp.waitTime}`) : '',
+                cp.weatherInfo ? `🌦️ ${cp.weatherInfo}` : '',
+                (cp.medicalOpCount !== null && cp.medicalOpCount !== undefined) ? (lang === 'ta' ? `மருத்துவ OP: ${cp.medicalOpCount}` : `Medical OP: ${cp.medicalOpCount}`) : '',
+                cp.facilitiesSummary ? cp.facilitiesSummary : ''
+              ].filter(Boolean).join(' • ');
+              const stLower = (cp.status || '').toLowerCase();
+              const pillCls = (stLower.includes('free') || stLower.includes('normal')) ? 'badge-green' : ((stLower.includes('crowd') || stLower.includes('busy')) ? 'badge-warn' : '');
+              return `
+                <div class="panch-row" style="align-items:flex-start;">
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-weight:700;color:var(--text);">${escapeHtml(lang === 'ta' ? cp.nameTa : cp.nameEn)}</div>
+                    ${metaBits ? `<div class="small">${escapeHtml(metaBits)}</div>` : ''}
+                  </div>
+                  <span class="badge ${pillCls}" style="flex-shrink:0;">${escapeHtml(cp.status)}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `
+        : '';
+
+      const assistHtml = (snap.medicalAssistanceCount || snap.vehicleAssistanceCount) ? `
+        <div class="card">
+          <h2 class="section-title">❤️ ${lang === 'ta' ? 'இந்த சீசனில் பக்தர்களுக்கான உதவி (2026–27)' : 'Season Assistance Given to Pilgrims (2026–27)'}</h2>
+          <div class="grid2">
+            ${snap.medicalAssistanceCount ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'மருத்துவ உதவி' : 'Medical Assistance'}</div><div class="val">${escapeHtml(snap.medicalAssistanceCount)}</div><div class="small">${lang === 'ta' ? 'பக்தர்கள் சிகிச்சை' : 'pilgrims assisted'}</div></div>` : ''}
+            ${snap.vehicleAssistanceCount ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'வாகன பழுது உதவி (MVD)' : 'Vehicle Breakdown Help'}</div><div class="val">${escapeHtml(snap.vehicleAssistanceCount)}</div><div class="small">${lang === 'ta' ? 'வாகனங்கள் உதவி' : 'vehicles assisted'}</div></div>` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      const forecastHtml = snap.weatherForecastToday ? `
+        <div class="card">
+          <h2 class="section-title">🌦️ ${lang === 'ta' ? 'இன்றைய சபரிமலை வானிலை முன்னறிவிப்பு' : 'Sabarimala Weather Forecast'}</h2>
+          <div class="small" style="color:var(--text);">${escapeHtml(snap.weatherForecastToday)}</div>
+        </div>
+      ` : '';
+
+      const parkingHtml = (snap.parkingZones && snap.parkingZones.length) ? `
+        <div class="card">
+          <h2 class="section-title">🅿️ ${lang === 'ta' ? 'நிலக்கல் பார்க்கிங் நேரடி இடம்' : 'Nilakkal Live Parking Zones'}</h2>
+          ${snap.parkingZones.map(z => {
+            const free = Math.max(0, z.capacity - z.occupied);
+            return `<div class="panch-row"><div><div style="font-weight:700;">${escapeHtml(z.name)}</div>${z.note ? `<div class="small">${escapeHtml(z.note)}</div>` : ''}</div><span class="panch-v">${free} / ${z.capacity} free</span></div>`;
+          }).join('')}
+        </div>
+      ` : '';
+
+      pulseBox.innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h2 class="section-title" style="margin:0;">📡 ${lang === 'ta' ? 'சபரி போர்டல் செயல்பாட்டு நிலை (Operations Pulse)' : 'Sabari Portal Live Operations Pulse'}</h2>
+            ${snap.portalUpdatedLabel ? `<span class="small">${escapeHtml(snap.portalUpdatedLabel)}</span>` : ''}
+          </div>
+          <div class="grid2">
+            ${snap.crowdStatus ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'கூட்ட நிலை' : 'Crowd Status'}</div><div class="val">${escapeHtml(snap.crowdStatus)}</div></div>` : ''}
+            ${snap.darshanWaitTime ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'தரிசன காத்திருப்பு' : 'Darshan Wait'}</div><div class="val">${escapeHtml(snap.darshanWaitTime)}</div></div>` : ''}
+            ${snap.weatherSummary ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'சந்நிதானம் வானிலை' : 'Sannidhanam Weather'}</div><div class="val" style="font-size:0.84rem;">${escapeHtml(snap.weatherSummary)}</div></div>` : ''}
+            ${reservoirVal ? `<div class="stat-box"><div class="lbl">${lang === 'ta' ? 'பம்பை நீர்த்தேக்கம்' : 'Pamba Reservoir'}</div><div class="val" style="font-size:0.86rem;">${escapeHtml(reservoirVal)}</div></div>` : ''}
+          </div>
+          ${snap.rainWarning ? `<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(245,158,11,0.16);border:1px solid var(--amber);font-size:0.8rem;color:var(--gold);font-weight:700;">🌧️ ${escapeHtml(snap.rainWarning)}</div>` : ''}
+        </div>
+        ${busHtml}
+        ${cpHtml}
+        ${assistHtml}
+        ${forecastHtml}
+        ${parkingHtml}
+      `;
+    } else {
+      pulseBox.innerHTML = '';
+    }
+  }
+
+  const cats = [{ id: 'all', titleTa: 'அனைத்தும்', titleEn: 'All Categories' }].concat(updatesFeed.categories || []);
+  document.getElementById('alertCategoryPills').innerHTML = cats.map(c => `
+    <button class="sub-pill ${activeAlertCategory === c.id ? 'active' : ''}" onclick="setAlertCategory('${escapeJs(c.id)}')">
+      ${escapeHtml(lang === 'ta' ? c.titleTa : c.titleEn)}
+    </button>
+  `).join('');
+
+  const alertsEl = document.getElementById('alertsListContainer');
+  const alerts = updatesFeed.alerts || [];
+  if (!alerts.length) {
+    alertsEl.innerHTML = `
+      <div class="card">
+        <div style="font-weight:700;color:var(--gold);margin-bottom:4px;">ℹ️ ${lang === 'ta' ? 'நேரடி அறிவிப்புகள் எதுவும் பதிவிறக்கப்படவில்லை' : 'No Live Parsed Alerts Loaded Yet'}</div>
+        <div class="small">${lang === 'ta' ? 'இணைய இணைப்பு இருக்கும்போது மேலே உள்ள "நேரடி புதுப்பி" அழுத்தி sabariportaldcpta.in தரவைப் பெறவும். தவறான அல்லது போலி எச்சரிக்கைகள் இங்கே காட்டப்படாது.' : 'Tap "Live Refresh" above while online to sync from sabariportaldcpta.in. No fabricated crowd levels or alerts are ever displayed.'}</div>
+      </div>
+    `;
+  } else {
+    alertsEl.innerHTML = alerts.map(a => `
+      <div class="card">
+        <span class="badge">${escapeHtml(lang === 'ta' ? a.categoryTitleTa : a.categoryTitleEn)}</span>
+        <div style="font-weight:700;color:var(--gold);margin:6px 0 3px;">${escapeHtml(lang === 'ta' ? a.titleTa : a.titleEn)}</div>
+        <div class="small">${escapeHtml(lang === 'ta' ? a.messageTa : a.messageEn)}</div>
+        <div class="small" style="margin-top:6px;">Source: ${escapeHtml(a.sourceName)}</div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('officialRefsContainer').innerHTML = (updatesFeed.officialReferences || []).map(r => `
+    <div class="help-row">
+      <div style="min-width:0;">
+        <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(lang === 'ta' ? r.nameTa : r.nameEn)}</div>
+        <div class="small">${escapeHtml(lang === 'ta' ? r.roleTa : r.roleEn)}</div>
+      </div>
+      <button class="btn btn-outline btn-sm" style="flex-shrink:0;" onclick="openExternal('${escapeJs(r.url)}')">🌐 Open</button>
+    </div>
+  `).join('');
+}
+
+function renderNotificationsPanel() {
+  const permBadge = document.getElementById('notifPermBadge');
+  permBadge.textContent = notifState.permissionGranted
+    ? (lang === 'ta' ? 'அனுமதி: ON' : 'Permission: Granted')
+    : (lang === 'ta' ? 'அனுமதி: தேவை' : 'Permission: Required');
+  permBadge.className = notifState.permissionGranted ? 'badge badge-green' : 'badge badge-warn';
+  document.getElementById('reqNotifPermBtn').style.display = notifState.permissionGranted ? 'none' : 'inline-flex';
+
+  const cats = notifState.categories || [];
+  document.getElementById('notifCategoriesContainer').innerHTML = cats.map(c => `
+    <div class="toggle-row">
+      <div style="min-width:0;flex:1;">
+        <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(lang === 'ta' ? c.titleTa : c.titleEn)}</div>
+        <div class="small">${escapeHtml(lang === 'ta' ? c.descriptionTa : c.descriptionEn)}</div>
+        <button class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="sendTestNotif('${escapeJs(c.id)}')">🔔 ${lang === 'ta' ? 'சோதனை அறிவிப்பு' : 'Test Channel'}</button>
+      </div>
+      <label class="switch" aria-label="${escapeHtml(c.titleEn)}">
+        <input type="checkbox" ${c.enabled ? 'checked' : ''} onchange="toggleNotifCategory('${escapeJs(c.id)}', this.checked)" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  `).join('');
+}
+
+function toggleNotifCategory(id, enabled) {
+  if (hasNative) window.AndroidBridge.setNotificationCategoryEnabled(id, enabled);
+}
+function requestNotifPermission() {
+  if (hasNative) window.AndroidBridge.requestNotificationPermission();
+}
+function openSystemNotifSettings() {
+  if (hasNative) window.AndroidBridge.openAppNotificationSettings();
+}
+function sendTestNotif(catId) {
+  if (!hasNative) { showToast('Available inside Android APK'); return; }
+  const ok = window.AndroidBridge.sendTestNotification(catId);
+  showToast(ok
+    ? (lang === 'ta' ? '🔔 சோதனை அறிவிப்பு அனுப்பப்பட்டது' : '🔔 Test notification sent')
+    : (lang === 'ta' ? 'முதலில் அறிவிப்பு அனுமதி கொடுத்து பிரிவை ON செய்யவும்' : 'Enable permission and toggle this category ON first'));
+}
+
+// ==================== HELPLINES ====================
+const helplines = [
+  { nameTa: 'அவசர உதவி (போலீஸ் / ஆம்புலன்ஸ் / தீயணைப்பு)', nameEn: 'National Emergency (Police / Fire / Medical)', num: '112', tag: 'Emergency' },
+  { nameTa: 'பத்தனம்திட்டா மாவட்ட கட்டுப்பாட்டு அறை (Sabari Portal)', nameEn: 'Pathanamthitta District Control Room (24x7)', num: '1077', tag: 'District Admin' },
+  { nameTa: 'சபரிமலை 24x7 உதவி எண் (கேரளா வெளியே)', nameEn: 'Sabarimala 24x7 Pilgrim Helpline (Outside Kerala)', num: '0473514432', tag: '24x7 Help' },
+  { nameTa: 'சபரிமலை 24x7 உதவி எண் (கேரளா உள்ளே)', nameEn: 'Sabarimala 24x7 Helpline (Within Kerala)', num: '14432', tag: '24x7 Help' },
+  { nameTa: 'சந்நிதானம் போலீஸ் நிலையம் (Sabari Portal)', nameEn: 'Sannidhanam Police Station (Official)', num: '04735202014', tag: 'Police' },
+  { nameTa: 'பம்பை போலீஸ் நிலையம் (Sabari Portal)', nameEn: 'Pamba Police Station (Official)', num: '04735202016', tag: 'Police' },
+  { nameTa: 'கேரளா போலீஸ் — சபரிமலை சிறப்பு கட்டுப்பாட்டு அறை', nameEn: 'Kerala Police — Sabarimala Special Control Room', num: '04735203386', tag: 'Police' },
+  { nameTa: 'பம்பை போலீஸ் கட்டுப்பாட்டு அறை', nameEn: 'Pamba Police Control Room', num: '04735203412', tag: 'Police' },
+  { nameTa: 'பம்பை அவசர மருத்துவம் / ஆம்புலன்ஸ் (Sabari Portal)', nameEn: 'Pamba Emergency Health & Ambulance', num: '04735203232', tag: 'Medical' },
+  { nameTa: 'பம்பை அரசு மருத்துவமனை (Sabari Portal)', nameEn: 'Govt Hospital Pamba (Official)', num: '04735202025', tag: 'Medical' },
+  { nameTa: 'சபரிமலை இதய மருத்துவ அவசர உதவி (Cardiology)', nameEn: 'Sabarimala Emergency Medical / Cardiology', num: '04735202101', tag: 'Medical' },
+  { nameTa: 'பம்பை தீயணைப்பு & மீட்பு நிலையம் (Sabari Portal)', nameEn: 'Fire & Rescue Station Pamba', num: '04735202030', tag: 'Fire / Rescue' },
+  { nameTa: 'KSRTC நிலக்கல் கட்டுப்பாட்டு அறை 1 (Sabari Portal)', nameEn: 'KSRTC Nilakkal Control Room 1', num: '04735202019', tag: 'Bus / KSRTC' },
+  { nameTa: 'KSRTC நிலக்கல் கட்டுப்பாட்டு அறை 2 (Sabari Portal)', nameEn: 'KSRTC Nilakkal Control Room 2', num: '04735203446', tag: 'Bus / KSRTC' },
+  { nameTa: 'KSRTC பம்பை பேருந்து நிலையம் (24x7 Enquiry)', nameEn: 'KSRTC Pamba Depot Enquiry', num: '04735203445', tag: 'Bus / KSRTC' },
+  { nameTa: 'KSRTC செங்கனூர் பேருந்து உதவி', nameEn: 'KSRTC Chengannur Depot', num: '04792452352', tag: 'Bus / KSRTC' },
+  { nameTa: 'TDB தங்கும் விடுதி உதவி (Sabari Portal)', nameEn: 'TDB Accommodation Helpline', num: '04735202049', tag: 'Accommodation' },
+  { nameTa: 'திருவிதாங்கூர் தேவசம் போர்டு (TDB Sabarimala)', nameEn: 'Travancore Devaswom Board (TDB Helpline)', num: '04735202026', tag: 'Devaswom' },
+  { nameTa: 'Virtual Queue / ஆன்லைன் தரிசன உதவி', nameEn: 'Virtual Queue Online Support', num: '7025800100', tag: 'Queue' },
+  { nameTa: 'Safe Zone சாலை விபத்து / வாகன பழுது உதவி (MVD)', nameEn: 'Safe Zone Motor Vehicle Rescue (Elavunkal)', num: '9400044991', tag: 'Road / Safe Zone' },
+  { nameTa: 'தமிழ்நாடு அரசு உதவி மையம் (பம்பை / சபரிமலை)', nameEn: 'Tamil Nadu Sabarimala Pilgrim Helpdesk', num: '18004251757', tag: 'TN Help' },
+  { nameTa: 'வனத்துறை உதவி (பெரிய பாதை & புல்லுமேடு)', nameEn: 'Kerala Forest Dept Helpline', num: '18004254733', tag: 'Forest' }
+];
+function callNumber(num) { if (hasNative) window.AndroidBridge.openDialer(num); else window.location.href = 'tel:' + num; }
+function copyNumber(num) { if (navigator.clipboard) navigator.clipboard.writeText(num); showToast('📋 Copied: ' + num); }
+function renderHelplines() {
+  const q = (document.getElementById('helpSearch').value || '').toLowerCase();
+  const filtered = helplines.filter(h => h.nameTa.toLowerCase().includes(q) || h.nameEn.toLowerCase().includes(q) || h.tag.toLowerCase().includes(q) || h.num.includes(q));
+  document.getElementById('helplineContainer').innerHTML = filtered.map(h => `
+    <div class="help-row">
+      <div style="min-width:0;">
+        <div style="font-size:0.84rem;font-weight:700;">${escapeHtml(lang === 'ta' ? h.nameTa : h.nameEn)}</div>
+        <div class="help-num">${h.num} <span class="badge" style="margin-left:4px;">${h.tag}</span></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="btn btn-outline btn-sm" onclick="copyNumber('${h.num}')" aria-label="Copy number">📋</button>
+        <button class="btn btn-green btn-sm" onclick="callNumber('${h.num}')" aria-label="Call number">📞 Call</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+
+// ==================== TAMIL CALENDAR & PANCHANGAM (V2.1) ====================
+const GREG_MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const GREG_MONTHS_TA = ['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
+const WD_SHORT_TA = ['ஞா','தி','செ','பு','வி','வெ','ச'];
+const WD_SHORT_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+let calTodayY = 2026;
+let calTodayM = 11;
+let calTodayD = 28;
+function refreshTodayClock() {
+  const now = new Date();
+  calTodayY = now.getFullYear();
+  calTodayM = now.getMonth() + 1;
+  calTodayD = now.getDate();
+}
+refreshTodayClock();
+let calViewY = calTodayY;
+let calViewM = calTodayM;
+let calSelY = calTodayY;
+let calSelM = calTodayM;
+let calSelD = calTodayD;
+let calLocationsState = { selectedLocationId: 'sabarimala', locations: [] };
+let calMonthData = null;
+let calDayData = null;
+let calTodayData = null;
+
+function loadTodaySnapshot() {
+  refreshTodayClock();
+  if (hasNative) {
+    try {
+      calTodayData = JSON.parse(window.AndroidBridge.getDailyPanchangamJson(calTodayY, calTodayM, calTodayD));
+    } catch (e) {
+      calTodayData = null;
+    }
+  }
+  updateGuideTodayPanchCard();
+  renderLivePoojaStatus();
+}
+
+function initCalendarModule() {
+  refreshTodayClock();
+  if (hasNative) {
+    try {
+      calLocationsState = JSON.parse(window.AndroidBridge.getPanchangamLocationsJson());
+    } catch (e) {}
+  } else {
+    calLocationsState = {
+      selectedLocationId: 'sabarimala',
+      locations: [{ id: 'sabarimala', nameTa: 'சபரிமலை சந்நிதானம் (முதன்மை)', nameEn: 'Sabarimala Sannidhanam (Default)', timeZoneId: 'Asia/Kolkata' }]
+    };
+  }
+  renderPanchangamLocationSelect();
+  loadCalendarMonth(calViewY, calViewM);
+  loadDailyPanchangam(calSelY, calSelM, calSelD);
+  loadTodaySnapshot();
+}
+
+function renderPanchangamLocationSelect() {
+  const sel = document.getElementById('panchLocationSelect');
+  if (!sel) return;
+  const locs = calLocationsState.locations || [];
+  sel.innerHTML = locs.map(l => `
+    <option value="${escapeHtml(l.id)}" ${l.id === calLocationsState.selectedLocationId ? 'selected' : ''}>
+      ${escapeHtml(lang === 'ta' ? l.nameTa : l.nameEn)}
+    </option>
+  `).join('');
+}
+
+function onChangePanchangamLocation(locId) {
+  if (hasNative) {
+    try {
+      calLocationsState = JSON.parse(window.AndroidBridge.setPanchangamLocation(locId));
+    } catch (e) {}
+  } else {
+    calLocationsState.selectedLocationId = locId;
+  }
+  loadCalendarMonth(calViewY, calViewM);
+  loadDailyPanchangam(calSelY, calSelM, calSelD);
+  loadTodaySnapshot();
+  showToast(lang === 'ta' ? '📍 பஞ்சாங்க இடம் புதுப்பிக்கப்பட்டது' : '📍 Panchangam location updated');
+}
+
+function shiftCalendarMonth(delta) {
+  let m = calViewM + delta;
+  let y = calViewY;
+  if (m < 1) { m = 12; y -= 1; }
+  else if (m > 12) { m = 1; y += 1; }
+  if (y < 1901 || y > 2099) {
+    showToast(lang === 'ta' ? 'ஆண்டு 1901–2099 வரை மட்டுமே' : 'Supported years: 1901–2099');
+    return;
+  }
+  calViewY = y;
+  calViewM = m;
+  loadCalendarMonth(calViewY, calViewM);
+  // Select day 1 of browsed month (or today if returning to current month)
+  const targetDay = (calViewY === calTodayY && calViewM === calTodayM) ? calTodayD : 1;
+  selectCalendarDate(calViewY, calViewM, targetDay);
+}
+
+function jumpCalendarToday() {
+  refreshTodayClock();
+  calViewY = calTodayY;
+  calViewM = calTodayM;
+  loadCalendarMonth(calViewY, calViewM);
+  selectCalendarDate(calTodayY, calTodayM, calTodayD);
+  loadTodaySnapshot();
+}
+
+function selectCalendarDate(y, m, d) {
+  calSelY = y; calSelM = m; calSelD = d;
+  renderCalendarGrid();
+  loadDailyPanchangam(y, m, d);
+}
+
+function loadCalendarMonth(year, month) {
+  const statusEl = document.getElementById('calStatusText');
+  if (statusEl) statusEl.textContent = lang === 'ta' ? 'கணக்கிடுகிறது...' : 'Calculating...';
+  if (hasNative) {
+    try {
+      const res = JSON.parse(window.AndroidBridge.getCalendarMonthJson(year, month));
+      if (res && res.ok) {
+        calMonthData = res;
+        if (statusEl) statusEl.textContent = lang === 'ta' ? 'தேதியைத் தட்டி முழு பஞ்சாங்கம் காண்க' : 'Tap any date for full Panchangam';
+      } else {
+        calMonthData = null;
+        if (statusEl) statusEl.textContent = (res && res.error) || 'Calculation error';
+      }
+    } catch (e) {
+      calMonthData = null;
+      if (statusEl) statusEl.textContent = 'Calendar error';
+    }
+  } else {
+    calMonthData = { ok: false, error: 'Install Android APK for offline astronomical Panchangam engine.' };
+  }
+  renderCalendarGrid();
+}
+
+function loadDailyPanchangam(year, month, day) {
+  if (hasNative) {
+    try {
+      const res = JSON.parse(window.AndroidBridge.getDailyPanchangamJson(year, month, day));
+      calDayData = res;
+    } catch (e) {
+      calDayData = { ok: false, error: 'Failed to parse Panchangam data' };
+    }
+  } else {
+    calDayData = { ok: false, error: 'Install Android APK for native offline Panchangam calculations.' };
+  }
+  renderDailyPanchangam();
+  updateGuideTodayPanchCard();
+  renderLivePoojaStatus();
+}
+
+function renderCalendarGrid() {
+  const wdRow = document.getElementById('calWeekdaysRow');
+  const grid = document.getElementById('calGridContainer');
+  const gHdr = document.getElementById('calGregHeader');
+  const tHdr = document.getElementById('calTamilHeader');
+  const hlBox = document.getElementById('calMonthHighlights');
+  if (!wdRow || !grid) return;
+
+  const wds = lang === 'ta' ? WD_SHORT_TA : WD_SHORT_EN;
+  wdRow.innerHTML = wds.map(w => `<div class="cal-wd">${w}</div>`).join('');
+  gHdr.textContent = `${lang === 'ta' ? GREG_MONTHS_TA[calViewM - 1] : GREG_MONTHS_EN[calViewM - 1]} ${calViewY}`;
+
+  if (!calMonthData || !calMonthData.ok) {
+    tHdr.textContent = '';
+    grid.innerHTML = `<div class="small" style="grid-column:span 7;padding:12px;text-align:center;">${escapeHtml((calMonthData && calMonthData.error) || 'Unavailable')}</div>`;
+    hlBox.innerHTML = '';
+    return;
+  }
+
+  tHdr.textContent = lang === 'ta' ? calMonthData.tamilHeaderTa : calMonthData.tamilHeaderEn;
+
+  let cellsHtml = '';
+  for (let i = 0; i < calMonthData.firstDayOfWeek; i++) {
+    cellsHtml += `<div class="cal-cell empty" aria-hidden="true"></div>`;
+  }
+  (calMonthData.days || []).forEach(c => {
+    const isToday = (c.year === calTodayY && c.month === calTodayM && c.day === calTodayD);
+    const isSel = (c.year === calSelY && c.month === calSelM && c.day === calSelD);
+    const cls = [
+      'cal-cell',
+      c.isSabarimalaOpen ? 'sabarimala-open' : '',
+      isToday ? 'today' : '',
+      isSel ? 'selected' : ''
+    ].filter(Boolean).join(' ');
+    const dots = [
+      c.isSabarimalaOpen ? '<span class="cal-dot dot-season"></span>' : '',
+      c.hasMajorFestival ? '<span class="cal-dot dot-fest"></span>' : '',
+      c.hasFastingDay ? '<span class="cal-dot dot-fast"></span>' : ''
+    ].join('');
+    cellsHtml += `
+      <button type="button" class="${cls}" onclick="selectCalendarDate(${c.year},${c.month},${c.day})" aria-label="${c.isoDate}, ${escapeHtml(c.tamilMonthEn)} ${c.tamilDay}">
+        <span class="cal-gday">${c.day}</span>
+        <span class="cal-tday">${c.tamilDay}</span>
+        <span class="cal-dots">${dots}</span>
+      </button>
+    `;
+  });
+  grid.innerHTML = cellsHtml;
+
+  const hls = calMonthData.monthHighlights || [];
+  if (!hls.length) {
+    hlBox.innerHTML = `<div class="small">${lang === 'ta' ? 'இம்மாதத்தில் சிறப்பு நிகழ்வுகள் இல்லை.' : 'No special highlights listed for this month.'}</div>`;
+  } else {
+    hlBox.innerHTML = hls.map(h => {
+      const parts = (h.isoDate || '').split('-').map(Number);
+      const badgeCls = h.category === 'FESTIVAL' ? 'badge' : 'badge badge-green';
+      return `
+        <div class="help-row" style="cursor:pointer;" onclick="selectCalendarDate(${parts[0]},${parts[1]},${parts[2]})">
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:0.84rem;color:var(--gold);">${escapeHtml(h.isoDate)} • ${escapeHtml(lang === 'ta' ? h.titleTa : h.titleEn)}</div>
+            <div class="small">${escapeHtml(lang === 'ta' ? h.detailTa : h.detailEn)}</div>
+          </div>
+          <span class="${badgeCls}" style="flex-shrink:0;">${h.category === 'FESTIVAL' ? (lang === 'ta' ? 'விழா' : 'Festival') : (lang === 'ta' ? 'விரதம்' : 'Vratham')}</span>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function fmtEndLabel(span) {
+  if (!span || !span.endTimeFormatted || span.endTimeFormatted === '—') return '';
+  const upto = lang === 'ta' ? 'வரை' : 'ends';
+  const nxt = span.endsNextDay ? (lang === 'ta' ? ' (அடுத்த நாள்)' : ' (Next day)') : '';
+  const thenLbl = lang === 'ta' ? `பின்: ${span.nextNameTa}` : `Next: ${span.nextNameEn}`;
+  return `${upto} ${span.endTimeFormatted}${nxt} • ${thenLbl}`;
+}
+
+function renderDailyPanchangam() {
+  const box = document.getElementById('panchangamDetailContainer');
+  if (!box) return;
+  if (!calDayData || !calDayData.ok) {
+    box.innerHTML = `<div class="card"><div class="small">⚠️ ${escapeHtml((calDayData && calDayData.error) || 'Panchangam unavailable')}</div></div>`;
+    return;
+  }
+  const d = calDayData;
+  const tzBadge = document.getElementById('calTzBadge');
+  if (tzBadge) tzBadge.textContent = d.timezoneOffsetLabel || 'IST';
+
+  const eventsHtml = (d.events || []).length
+    ? d.events.map(ev => {
+        const verLabel = ev.verificationStatus === 'VERIFIED_ASTRONOMICAL'
+          ? (lang === 'ta' ? 'வானியல் கணக்கீடு' : 'Astronomical')
+          : (ev.verificationStatus === 'VERIFIED_PUBLISHED_CALENDAR'
+            ? (lang === 'ta' ? 'அட்டவணை சரிபார்க்கப்பட்டது' : 'Published Calendar')
+            : (lang === 'ta' ? 'TDB உறுதிப்படுத்தவும்' : 'Confirm with TDB'));
+        return `
+          <div style="background:var(--bg2);padding:10px;border-radius:10px;margin-bottom:8px;border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="color:var(--gold);font-size:0.86rem;">🪔 ${escapeHtml(lang === 'ta' ? ev.titleTa : ev.titleEn)}</strong>
+              <span class="badge">${escapeHtml(verLabel)}</span>
+            </div>
+            <div class="small" style="margin-top:4px;">${escapeHtml(lang === 'ta' ? ev.detailTa : ev.detailEn)}</div>
+            <div class="small" style="margin-top:3px;opacity:0.8;">${escapeHtml(ev.sourceNote || '')}</div>
+          </div>
+        `;
+      }).join('')
+    : `<div class="small">${lang === 'ta' ? 'இந்தத் தேதியில் சிறப்பு சபரிமலை திருவிழா இல்லை.' : 'No special Sabarimala festival listed on this date.'}</div>`;
+
+  const sankrantiBanner = d.tamilDate.sankrantiTodayFormatted
+    ? `<div style="margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(249,115,22,0.18);border:1px solid var(--saffron);font-size:0.78rem;color:var(--gold);font-weight:700;">☀️ ${escapeHtml(d.tamilDate.sankrantiTodayFormatted)}</div>`
+    : '';
+
+  box.innerHTML = `
+    <div class="card card-hero">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:1.05rem;font-weight:800;color:var(--gold);">${escapeHtml(lang === 'ta' ? d.tamilDate.formattedTa : d.tamilDate.formattedEn)}</div>
+          <div class="small">${escapeHtml(d.isoDate)} • ${escapeHtml(lang === 'ta' ? d.varaTa : d.varaEn)} • ${escapeHtml(lang === 'ta' ? d.pakshaTa : d.pakshaEn)}</div>
+        </div>
+        <span class="badge badge-green">🌅 ${escapeHtml(d.sunrise)} | 🌇 ${escapeHtml(d.sunset)}</span>
+      </div>
+      ${sankrantiBanner}
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">🕉️ <span data-ta="ஐந்து அங்கங்கள் (பஞ்சாங்கம் — சூரிய உதய நிலை)" data-en="Five Angams (Local Sunrise Panchangam)">${lang === 'ta' ? 'ஐந்து அங்கங்கள் (பஞ்சாங்கம் — சூரிய உதய நிலை)' : 'Five Angams (Local Sunrise Panchangam)'}</span></h2>
+      <div class="panch-row">
+        <span class="panch-k">${lang === 'ta' ? 'திதி (Tithi)' : 'Tithi'}</span>
+        <span class="panch-v">${escapeHtml(lang === 'ta' ? d.tithi.nameTa : d.tithi.nameEn)}<span class="panch-sub">${escapeHtml(fmtEndLabel(d.tithi))}</span></span>
+      </div>
+      <div class="panch-row">
+        <span class="panch-k">${lang === 'ta' ? 'நட்சத்திரம் (Nakshatra)' : 'Nakshatra'}</span>
+        <span class="panch-v">${escapeHtml(lang === 'ta' ? d.nakshatra.nameTa : d.nakshatra.nameEn)}<span class="panch-sub">${escapeHtml(fmtEndLabel(d.nakshatra))}</span></span>
+      </div>
+      <div class="panch-row">
+        <span class="panch-k">${lang === 'ta' ? 'யோகம் (Yoga)' : 'Yoga'}</span>
+        <span class="panch-v">${escapeHtml(lang === 'ta' ? d.yoga.nameTa : d.yoga.nameEn)}<span class="panch-sub">${escapeHtml(fmtEndLabel(d.yoga))}</span></span>
+      </div>
+      <div class="panch-row">
+        <span class="panch-k">${lang === 'ta' ? 'கரணம் (Karana)' : 'Karana'}</span>
+        <span class="panch-v">${escapeHtml(lang === 'ta' ? d.karana.nameTa : d.karana.nameEn)}<span class="panch-sub">${escapeHtml(fmtEndLabel(d.karana))}</span></span>
+      </div>
+      <div class="panch-row">
+        <span class="panch-k">${lang === 'ta' ? 'வாரம் (Vara)' : 'Weekday (Vara)'}</span>
+        <span class="panch-v">${escapeHtml(lang === 'ta' ? d.varaTa : d.varaEn)}</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">⏳ ${lang === 'ta' ? 'ராகு காலம், எமகண்டம், குளிகை & சுப நேரங்கள்' : 'Rahu Kalam, Yamagandam, Gulikai & Muhurtas'}</h2>
+      <div class="grid2" style="margin-bottom:8px;">
+        <div class="stat-box"><div class="lbl">${lang === 'ta' ? 'ராகு காலம் (Rahu)' : 'Rahu Kalam'}</div><div class="val" style="font-size:0.84rem;">${escapeHtml(d.rahuKalam.range)}</div></div>
+        <div class="stat-box"><div class="lbl">${lang === 'ta' ? 'எமகண்டம் (Yama)' : 'Yamagandam'}</div><div class="val" style="font-size:0.84rem;">${escapeHtml(d.yamagandam.range)}</div></div>
+        <div class="stat-box"><div class="lbl">${lang === 'ta' ? 'குளிகை (Gulikai)' : 'Gulikai'}</div><div class="val" style="font-size:0.84rem;">${escapeHtml(d.gulikai.range)}</div></div>
+        <div class="stat-box"><div class="lbl">${lang === 'ta' ? 'பிரம்ம முகூர்த்தம்' : 'Brahma Muhurta'}</div><div class="val" style="font-size:0.84rem;color:var(--green);">${escapeHtml(d.brahmaMuhurta.range)}</div></div>
+      </div>
+      <div class="small">✨ <b>${lang === 'ta' ? 'அபிஜித் முகூர்த்தம்:' : 'Abhijit Muhurta:'}</b> ${escapeHtml(d.abhijitMuhurta.range)}</div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">🙏 ${lang === 'ta' ? 'யாத்திரை வழிகாட்டுதல் & முக்கிய நிகழ்வுகள்' : 'Pilgrim Guidance & Devotional Events'}</h2>
+      <p class="small" style="margin:0 0 10px;color:var(--cream);">${escapeHtml(lang === 'ta' ? d.pilgrimGuidanceTa : d.pilgrimGuidanceEn)}</p>
+      ${eventsHtml}
+      <div class="small" style="margin-top:8px;opacity:0.85;">ℹ️ ${escapeHtml(lang === 'ta' ? d.calculationMethodNoteTa : d.calculationMethodNoteEn)}</div>
+    </div>
+  `;
+}
+
+function updateGuideTodayPanchCard() {
+  const l1 = document.getElementById('guideTodayTamilLine');
+  const l2 = document.getElementById('guideTodayAngamLine');
+  if (!l1 || !l2) return;
+  const src = (calTodayData && calTodayData.ok) ? calTodayData : ((calDayData && calDayData.ok) ? calDayData : null);
+  if (src) {
+    l1.textContent = lang === 'ta' ? src.tamilDate.formattedTa : src.tamilDate.formattedEn;
+    l2.textContent = lang === 'ta'
+      ? `${src.tithi.nameTa} • ${src.nakshatra.nameTa} • ராகு: ${src.rahuKalam.range}`
+      : `${src.tithi.nameEn} • ${src.nakshatra.nameEn} • Rahu: ${src.rahuKalam.range}`;
+  }
+}
+
+initApp();
+</script>
+</body>
+</html>

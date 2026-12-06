@@ -1,0 +1,20 @@
+# Engineering Audit Report — Sabarimala Yatra Guide V2.1 → V2.2
+
+## Scope
+Full code, astronomical, security, performance, and test audit of `SabarimalaYatraGuide_V2_1_TamilCalendar_Complete.zip` (61 files), followed by direct fixes in V2.2.0 (`versionCode = 4`).
+
+## Summary of Issues Identified & Resolved
+
+| # | Severity | Component | Finding in V2.1 | Fix Applied in V2.2 |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Critical** | `AstronomicalCalculator.kt` | Tamil year jumped ahead to `year` on Jan 1–14 (Margazhi, `rasiIndex == 8`), then backward on Jan 15 (`Thai 1`). | Fixed rule to `if (month <= 4 && rasiIndex >= 8) year - 1 else year`; added regression test in `TamilCalendarMappingTest.kt`. |
+| 2 | **Critical** | `AstronomicalCalculator.kt` | Used True J2000 Lahiri (`23.85709233°`) as Mean J2000 constant (~14" offset) and omitted `T1900` Venus/Jupiter/Moon solar perturbations + `-20.4898"/R` aberration, causing ~20 min drift on Mesha 2026 & ~5 min on Makara 2027. | Corrected Mean J2000 Lahiri to `23.8609611°` (`23°51'39.46"`) matching ICRC/Swiss Ephemeris and added 5 `T1900` solar perturbation terms + variable aberration. Reduced Makara 2027 error to **0 min** and Mesha 2026 error to **3 min**. |
+| 3 | **Medium** | `AstronomicalCalculator.kt` | Brahma Muhurta hardcoded to fixed `sunrise - 96m .. sunrise - 48m`. | Implemented Vedic night-length formula (`Ratrimana / 15`, 14th muhurta from previous sunset to today's sunrise); matches Drik/AstroMata to **0–1 min**. |
+| 4 | **Medium** | `AstronomicalCalculator.kt` | Midnight rounding mismatch at `[23:59:30, 24:00)` (`12:00 AM` shown with `endsNextDay = false`) and 24-hour fixed day span on DST transitions. | Added `formatEventTimeWithRollover()` rounding epoch ms to nearest minute before extracting civil date/time, plus `localDayBoundsJdUtc()` for DST-safe Sankranti detection. |
+| 5 | **Medium** | `AstronomicalCalculator.kt` | Pure Gregorian helpers used device default timezone; polar latitudes silently fell back to `06:00/18:00`. | Anchored Gregorian helpers to explicit `UTC`; added `isPolarFallback` flag and explicit polar disclosure note. |
+| 6 | **High** | `SabarimalaEventsCatalog.kt` | Post-Jan-2027 temple openings marked `VERIFIED_PUBLISHED_CALENDAR` without TDB publication; verified 2026 monthly poojas & Thanka Anki/Thiruvabharanam milestones missing. | Added verified 2026–Jan 2027 monthly pooja & festival schedule; removed unverified post-Jan-2027 temple opening guesses. |
+| 7 | **High** | `assets/index.html` | `tapJapa()` and `resetJapa()` erroneously invoked `initCalendarModule()`, rebuilding the calendar on every Japa tap. | Removed stray calls from `tapJapa()` and `resetJapa()`. |
+| 8 | **High** | `assets/index.html` | `window.onNativeNotificationStatus` unnecessarily re-rendered Calendar & Panchangam DOM. | Scoped callback strictly to `renderNotificationsPanel()`. |
+| 9 | **Medium** | `assets/index.html` | Guide tab "Today" card stayed stale in previous language if user browsed another date, and `nowDateObj` never refreshed across midnight. | Added dedicated `calTodayData` snapshot + `refreshTodayClock()` on init, location change, and Today button tap. |
+| 10 | **Medium** | `MainActivity.kt` & `util/SecurityValidator.kt` | `openMaps`, `openExternalUrl`, `openDialer`, and `shouldOverrideUrlLoading` lacked strict scheme/host/phone validation; `allowContentAccess = true` was unnecessary; lacked crash-recovery hooks. | Created testable `SecurityValidator.kt`, restricted `openExternalUrl` to `https://`, restricted `openMaps` to Google Maps HTTPS hosts, sanitized phone numbers, disabled `allowContentAccess`, enabled API 26+ Safe Browsing, and added `onReceivedError` / `onRenderProcessGone`. |
+| 11 | **Low** | `app/src/test/` | Missing edge-case tests for Jan 1–14 year continuity, spring/winter Brahma Muhurta, midnight rollover, DST, leap year, polar latitudes, and Bridge security. | Expanded `AstronomicalCalculatorTest.kt` and `TamilCalendarMappingTest.kt`; added `SecurityValidatorTest.kt` (8 JUnit 4 suites total). |
