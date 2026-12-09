@@ -9,7 +9,9 @@ object SecurityValidator {
         "www.google.com",
         "google.com",
         "maps.google.com",
-        "maps.app.goo.gl"
+        "maps.app.goo.gl",
+        "www.openstreetmap.org",
+        "openstreetmap.org"
     )
 
     private val ALLOWED_YOUTUBE_HOSTS = setOf(

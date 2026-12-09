@@ -164,6 +164,15 @@ class YatraNotificationManager(
         return JSONObject().apply {
             put("permissionGranted", hasNotificationPermission())
             put("requiresRuntimePermission", Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+            put("fcmMode", "OPTIONAL_NOT_CONFIGURED_LOCAL_ACTIVE")
+            put(
+                "fcmEvaluationNoteEn",
+                "Local notification channels and reminders work natively offline without Firebase credentials."
+            )
+            put(
+                "fcmEvaluationNoteTa",
+                "உள்ளூர் அறிவிப்புகள் Firebase இன்றி ஆஃப்லைனிலும் முழுமையாக இயங்குகின்றன."
+            )
             put("categories", cats)
         }
     }

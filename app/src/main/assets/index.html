@@ -270,6 +270,42 @@
   .dl-bar { height: 6px; width: 100%; background: var(--card2); border-radius: 999px; overflow: hidden; margin-top: 5px; }
   .dl-bar-fill { height: 100%; background: linear-gradient(90deg, #F97316, #22C55E); transition: width 0.2s ease; }
 
+  /* OpenStreetMap & Weather Cards (API HUB Integration) */
+  .osm-map-wrap {
+    position: relative; width: 100%; height: 270px; border-radius: 12px;
+    overflow: hidden; background: #141c24; border: 1px solid var(--border);
+    touch-action: none; user-select: none; margin: 8px 0;
+  }
+  .osm-tile-img {
+    position: absolute; width: 256px; height: 256px; pointer-events: none;
+    image-rendering: auto;
+  }
+  .osm-svg-overlay {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+  .osm-pin-marker {
+    position: absolute; transform: translate(-50%, -100%);
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; z-index: 6;
+  }
+  .osm-pin-badge {
+    font-size: 0.66rem; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+    background: rgba(18, 9, 4, 0.9); color: var(--gold); border: 1px solid var(--gold);
+    white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  }
+  .osm-controls {
+    position: absolute; right: 8px; top: 8px; z-index: 10; display: flex; flex-direction: column; gap: 5px;
+  }
+  .osm-attribution {
+    position: absolute; right: 6px; bottom: 5px; z-index: 10;
+    background: rgba(0,0,0,0.72); color: #F5E6D3; font-size: 0.66rem;
+    padding: 2px 7px; border-radius: 6px;
+  }
+  .weather-day-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 7px 9px; background: var(--bg2); border-radius: 9px; margin-bottom: 5px;
+    font-size: 0.8rem; border: 1px solid rgba(245,184,65,0.14);
+  }
+
   .lyrics-box {
     background: var(--bg2); border: 1px dashed var(--border);
     border-radius: 10px; padding: 12px; font-size: 0.88rem;
@@ -736,6 +772,40 @@
     </div>
     <div id="routeResultCard" class="card card-hero"></div>
 
+    <!-- OpenStreetMap Interactive Pilgrimage Map & Nominatim Search (API HUB) -->
+    <div class="card" id="osmPilgrimageMapCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 class="section-title" style="margin:0;">🗺️ <span data-ta="சபரிமலை யாத்திரை வரைபடம் (OpenStreetMap)" data-en="Pilgrimage Map & Route (OpenStreetMap)">சபரிமலை யாத்திரை வரைபடம் (OpenStreetMap)</span></h2>
+        <button class="btn btn-outline btn-sm" onclick="focusOsmCorridor()">📍 <span data-ta="முழு பாதை" data-en="Full Route">முழு பாதை</span></button>
+      </div>
+      <div class="sub-pills" id="osmStopPills"></div>
+      <div class="osm-map-wrap" id="osmMapViewport">
+        <div id="osmTilesLayer"></div>
+        <svg class="osm-svg-overlay" id="osmVectorOverlay"></svg>
+        <div id="osmMarkersLayer"></div>
+        <div class="osm-controls">
+          <button class="ico-btn" onclick="osmZoomDelta(1)" aria-label="Zoom in map">＋</button>
+          <button class="ico-btn" onclick="osmZoomDelta(-1)" aria-label="Zoom out map">－</button>
+        </div>
+        <div class="osm-attribution" onclick="openExternal('https://www.openstreetmap.org/copyright')" style="cursor:pointer;">© OpenStreetMap contributors</div>
+      </div>
+      <div id="osmSelectedPinInfo" class="small" style="margin-bottom:8px;"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="reverseLookupMapCenter()">🔎 <span data-ta="இந்த இட முகவரி (Nominatim)" data-en="Reverse Lookup Pin">இந்த இட முகவரி (Nominatim)</span></button>
+        <button class="btn btn-outline btn-sm" onclick="openSelectedOnOsm()">🌐 <span data-ta="OSM-இல் திறக்க" data-en="Open in OSM">OSM-இல் திறக்க</span></button>
+      </div>
+    </div>
+
+    <div class="card" id="nominatimSearchCard">
+      <h2 class="section-title">📍 <span data-ta="இடம் தேடல் (Nominatim Geocoding)" data-en="Location Search (OpenStreetMap Nominatim)">இடம் தேடல் (Nominatim Geocoding)</span></h2>
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <input type="search" id="nominatimQueryInput" placeholder="இடம் தேடுக (எ.கா: Erumeli, Nilakkal, Pamba, Chengannur)..." aria-label="Search pilgrimage location" onkeydown="if(event.key==='Enter') submitLocationSearch()" />
+        <button class="btn btn-primary btn-sm" id="nominatimSearchBtn" style="flex-shrink:0;" onclick="submitLocationSearch()">🔎 <span data-ta="தேடு" data-en="Search">தேடு</span></button>
+      </div>
+      <div class="small" id="nominatimStatusLine" data-ta="OpenStreetMap Nominatim தேடல் (1 req/sec விதி & உள்ளூர் சேமிப்பு)." data-en="Powered by OpenStreetMap Nominatim (throttled & locally cached).">OpenStreetMap Nominatim தேடல் (1 req/sec விதி & உள்ளூர் சேமிப்பு).</div>
+      <div id="nominatimResultsContainer" style="margin-top:8px;"></div>
+    </div>
+
     <div class="card">
       <h2 class="section-title">🚌 <span data-ta="பேருந்து & ரயில் வசதிகள்" data-en="Bus & Rail Travel Facilities">பேருந்து & ரயில் வசதிகள்</span></h2>
       <div class="timeline">
@@ -775,6 +845,10 @@
     </div>
 
     <div id="sabariPulseContainer"></div>
+
+    <!-- Open-Meteo Pilgrimage Weather Forecast & Advisories (API HUB) -->
+    <div class="card" id="pilgrimageWeatherCard"></div>
+
     <div class="sub-pills" id="alertCategoryPills"></div>
     <div id="alertsListContainer"></div>
 
@@ -1010,6 +1084,7 @@ function initApp() {
   initCalendarModule();
   renderLivePoojaStatus();
   renderGuideFeaturedMusic();
+  initWeatherAndOsmModules();
 }
 
 // Native callbacks pushed from MainActivity
@@ -1114,6 +1189,9 @@ function applyLang() {
   updateGuideTodayPanchCard();
   renderLivePoojaStatus();
   renderGuideFeaturedMusic();
+  renderPilgrimageWeatherCard();
+  renderOsmStopPills();
+  renderOsmMapView();
 }
 
 function switchTab(tabId) {
@@ -1123,6 +1201,9 @@ function switchTab(tabId) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('nav-' + tabId).classList.add('active');
   updateMiniPlayerVisibility();
+  if (tabId === 'travel') {
+    setTimeout(renderOsmMapView, 60);
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -2422,7 +2503,9 @@ function renderNotificationsPanel() {
         <span class="slider"></span>
       </label>
     </div>
-  `).join('');
+  `).join('') + (notifState.fcmEvaluationNoteEn
+    ? `<div class="small" style="margin-top:8px;opacity:0.85;">ℹ️ ${escapeHtml(lang === 'ta' ? notifState.fcmEvaluationNoteTa : notifState.fcmEvaluationNoteEn)}</div>`
+    : '');
 }
 
 function toggleNotifCategory(id, enabled) {
@@ -2819,6 +2902,416 @@ function updateGuideTodayPanchCard() {
       ? `${src.tithi.nameTa} • ${src.nakshatra.nameTa} • ராகு: ${src.rahuKalam.range}`
       : `${src.tithi.nameEn} • ${src.nakshatra.nameEn} • Rahu: ${src.rahuKalam.range}`;
   }
+}
+
+// ==================== OPEN-METEO WEATHER, OSM MAP & NOMINATIM (API HUB) ====================
+let weatherState = null;
+let selectedWeatherSiteId = 'sannidhanam';
+let isRefreshingWeather = false;
+
+let osmData = {
+  primaryStops: [
+    { id: 'erumeli', nameTa: 'எருமேலி ஸ்ரீ தர்மசாஸ்தா கோவில்', nameEn: 'Erumeli Dharmasastha Temple', roleTa: 'பெரிய பாதை தொடக்கம்', roleEn: 'Periya Pathai Start', latitude: 9.4831, longitude: 76.8461, elevationMeters: 110, osmViewUrl: 'https://www.openstreetmap.org/?mlat=9.4831&mlon=76.8461#map=15/9.4831/76.8461' },
+    { id: 'nilakkal', nameTa: 'நிலக்கல் அடிப்படை முகாம்', nameEn: 'Nilakkal Base Parking', roleTa: 'வாகன நிறுத்தம் & Spot Booking', roleEn: 'Main Parking & Spot Booking', latitude: 9.3831, longitude: 76.9686, elevationMeters: 350, osmViewUrl: 'https://www.openstreetmap.org/?mlat=9.3831&mlon=76.9686#map=15/9.3831/76.9686' },
+    { id: 'pamba', nameTa: 'பம்பை நதி & கணபதி கோவில்', nameEn: 'Pamba River Base', roleTa: 'சின்னப் பாதை தொடக்கம் (4.5 km)', roleEn: 'Trek Base (4.5 km)', latitude: 9.4139, longitude: 77.0689, elevationMeters: 150, osmViewUrl: 'https://www.openstreetmap.org/?mlat=9.4139&mlon=77.0689#map=15/9.4139/77.0689' },
+    { id: 'sannidhanam', nameTa: 'சபரிமலை சந்நிதானம்', nameEn: 'Sabarimala Sannidhanam', roleTa: '18 படிகள் & ஸ்ரீ ஐயப்ப சுவாமி சந்நிதி', roleEn: 'Lord Ayyappa Sanctum', latitude: 9.4331, longitude: 77.0803, elevationMeters: 468, osmViewUrl: 'https://www.openstreetmap.org/?mlat=9.4331&mlon=77.0803#map=15/9.4331/77.0803' }
+  ]
+};
+let osmCenter = { lat: 9.4280, lon: 76.9700, zoom: 11 };
+let osmSelectedPin = null;
+let osmDragState = null;
+let osmTileErrorCount = 0;
+
+window.onNativeWeatherUpdate = function(snap) {
+  isRefreshingWeather = false;
+  if (snap) weatherState = snap;
+  renderPilgrimageWeatherCard();
+};
+
+window.onNativeGeoSearchResult = function(res) {
+  const btn = document.getElementById('nominatimSearchBtn');
+  if (btn) btn.disabled = false;
+  renderNominatimResults(res);
+};
+
+function initWeatherAndOsmModules() {
+  if (hasNative) {
+    try { weatherState = JSON.parse(window.AndroidBridge.getPilgrimageWeatherJson()); } catch (e) {}
+    try { osmData = JSON.parse(window.AndroidBridge.getOsmPilgrimagePointsJson()); } catch (e) {}
+  }
+  renderPilgrimageWeatherCard();
+  renderOsmStopPills();
+  bindOsmPanGestures();
+  renderOsmMapView();
+
+  // Auto-refresh weather in background only if online and no recent cache (<30 min)
+  if (hasNative && isOnlineForStream()) {
+    const stale = !weatherState || !weatherState.lastUpdatedEpochMs ||
+      (Date.now() - weatherState.lastUpdatedEpochMs > 30 * 60 * 1000);
+    if (stale) {
+      refreshPilgrimageWeather((weatherState && weatherState.forecastDays) || 7, true);
+    }
+  }
+}
+
+function refreshPilgrimageWeather(days, silent) {
+  const targetDays = days || (weatherState && weatherState.forecastDays) || 7;
+  if (!hasNative) {
+    if (!silent) showToast('Weather sync runs inside the Android APK');
+    return;
+  }
+  if (isRefreshingWeather) return;
+  isRefreshingWeather = true;
+  renderPilgrimageWeatherCard();
+  if (!silent) {
+    showToast(lang === 'ta' ? '🌦️ Open-Meteo வானிலை புதுப்பிக்கிறது...' : '🌦️ Syncing Open-Meteo weather...');
+  }
+  window.AndroidBridge.refreshPilgrimageWeatherAsync(targetDays);
+}
+
+function changeWeatherDays(days) {
+  if (hasNative) window.AndroidBridge.setWeatherForecastDays(days);
+  if (weatherState) weatherState.forecastDays = days;
+  refreshPilgrimageWeather(days, false);
+}
+
+function selectWeatherSite(siteId) {
+  selectedWeatherSiteId = siteId;
+  renderPilgrimageWeatherCard();
+}
+
+function renderPilgrimageWeatherCard() {
+  const box = document.getElementById('pilgrimageWeatherCard');
+  if (!box) return;
+  const st = weatherState || {
+    status: 'OFFLINE',
+    forecastDays: 7,
+    lastUpdatedEpochMs: 0,
+    statusMessageTa: 'Open-Meteo வானிலை தகவலைப் பெற புதுப்பிக்கவும்.',
+    statusMessageEn: 'Tap Sync Weather to load Open-Meteo forecasts for Sannidhanam, Pamba, Nilakkal & Erumeli.',
+    attributionText: 'Weather data by Open-Meteo.com (Non-Commercial Free API)',
+    sites: [],
+    alerts: []
+  };
+
+  const statusBadge = isRefreshingWeather
+    ? `<span class="badge">${lang === 'ta' ? 'புதுப்பிக்கிறது...' : 'SYNCING...'}</span>`
+    : (st.isLive
+      ? `<span class="badge badge-green">LIVE • OPEN-METEO</span>`
+      : (st.isCached
+        ? `<span class="badge">${lang === 'ta' ? 'சேமிப்பு • CACHED' : 'CACHED • OFFLINE'}</span>`
+        : `<span class="badge badge-warn">${escapeHtml(st.status || 'OFFLINE')}</span>`));
+
+  const periodButtons = [3, 5, 7].map(d => `
+    <button class="sub-pill ${(st.forecastDays || 7) === d ? 'active' : ''}" onclick="changeWeatherDays(${d})">
+      ${d} ${lang === 'ta' ? 'நாட்கள்' : 'Days'}
+    </button>
+  `).join('');
+
+  const sites = st.sites || [];
+  const activeReport = sites.find(x => x.siteId === selectedWeatherSiteId) || sites[0] || null;
+  const sitePills = sites.map(rep => `
+    <button class="sub-pill ${activeReport && activeReport.siteId === rep.siteId ? 'active' : ''}" onclick="selectWeatherSite('${escapeJs(rep.siteId)}')">
+      ${rep.icon || '⛅'} ${escapeHtml(lang === 'ta' ? rep.site.nameTa : rep.site.nameEn)}
+    </button>
+  `).join('');
+
+  const alertsHtml = (st.alerts && st.alerts.length)
+    ? `<div style="margin:8px 0;">${st.alerts.slice(0, 4).map(a => `
+        <div style="padding:7px 9px;border-radius:9px;margin-bottom:5px;background:rgba(245,158,11,0.14);border:1px solid var(--amber);">
+          <div style="font-weight:700;font-size:0.8rem;color:var(--gold);">⚠️ ${escapeHtml(lang === 'ta' ? a.titleTa : a.titleEn)}</div>
+          <div class="small">${escapeHtml(lang === 'ta' ? a.detailTa : a.detailEn)}</div>
+        </div>
+      `).join('')}</div>`
+    : '';
+
+  let detailHtml = `<div class="small" style="margin-top:6px;">${escapeHtml(lang === 'ta' ? st.statusMessageTa : st.statusMessageEn)}</div>`;
+  if (activeReport) {
+    const forecastRows = (activeReport.dailyForecast || []).map(day => `
+      <div class="weather-day-row">
+        <div style="min-width:0;flex:1;">
+          <div style="font-weight:700;color:var(--cream);">${day.icon || '⛅'} ${escapeHtml(day.isoDate)} • ${escapeHtml(lang === 'ta' ? day.conditionTa : day.conditionEn)}</div>
+          <div class="small">💧 ${lang === 'ta' ? 'மழை வாய்ப்பு' : 'Rain'}: ${day.precipProbabilityMaxPct}% (${Number(day.precipitationSumMm).toFixed(1)} mm) • 💨 ${Number(day.windSpeedMaxKmh).toFixed(0)} km/h</div>
+        </div>
+        <div style="font-weight:800;color:var(--gold);flex-shrink:0;">${Number(day.tempMinC).toFixed(0)}° / ${Number(day.tempMaxC).toFixed(0)}°C</div>
+      </div>
+    `).join('');
+
+    detailHtml = `
+      <div class="sub-pills" style="margin-top:8px;">${sitePills}</div>
+      <div class="grid2" style="margin-bottom:8px;">
+        <div class="stat-box">
+          <div class="lbl">${escapeHtml(lang === 'ta' ? activeReport.site.nameTa : activeReport.site.nameEn)} (${escapeHtml(activeReport.site.elevationLabel)})</div>
+          <div class="val">${activeReport.icon || '⛅'} ${Number(activeReport.currentTempC).toFixed(1)}°C</div>
+          <div class="small">${escapeHtml(lang === 'ta' ? activeReport.conditionTa : activeReport.conditionEn)}</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl">${lang === 'ta' ? 'உணர் வெப்பம் / ஈரப்பதம் / காற்று' : 'Feels / Humidity / Wind'}</div>
+          <div class="val" style="font-size:0.86rem;">${Number(activeReport.apparentTempC).toFixed(1)}°C • ${activeReport.humidityPct}%</div>
+          <div class="small">💨 ${Number(activeReport.windSpeedKmh).toFixed(1)} km/h • 🌧️ ${Number(activeReport.precipitationMm).toFixed(1)} mm</div>
+        </div>
+      </div>
+      ${forecastRows}
+    `;
+  }
+
+  const tsLabel = st.lastUpdatedEpochMs > 0
+    ? (lang === 'ta' ? `கடைசி புதுப்பிப்பு: ${formatEpochLocal(st.lastUpdatedEpochMs)}` : `Last updated: ${formatEpochLocal(st.lastUpdatedEpochMs)}`)
+    : '';
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <div>
+        ${statusBadge}
+        <h2 class="section-title" style="margin:5px 0 0;">🌦️ ${lang === 'ta' ? 'யாத்திரை வானிலை & முன்னறிவிப்பு (Open-Meteo)' : 'Pilgrimage Weather & Forecast (Open-Meteo)'}</h2>
+      </div>
+      <button class="btn btn-primary btn-sm" ${isRefreshingWeather ? 'disabled' : ''} onclick="refreshPilgrimageWeather(${st.forecastDays || 7}, false)">🔄 ${lang === 'ta' ? 'வானிலை புதுப்பி' : 'Sync Weather'}</button>
+    </div>
+    <div class="sub-pills" style="margin-bottom:4px;">${periodButtons}</div>
+    ${tsLabel ? `<div class="small" style="margin-bottom:6px;">🕒 ${escapeHtml(tsLabel)}</div>` : ''}
+    ${alertsHtml}
+    ${detailHtml}
+    <div class="small" style="margin-top:8px;opacity:0.82;">ℹ️ ${escapeHtml(st.attributionText || 'Weather data by Open-Meteo.com (Non-Commercial Free API)')}</div>
+  `;
+}
+
+// --- OpenStreetMap Slippy Tiles + Offline Vector Corridor Fallback ---
+function lonToTileX(lon, z) { return ((lon + 180) / 360) * Math.pow(2, z); }
+function latToTileY(lat, z) {
+  const rad = (lat * Math.PI) / 180;
+  return ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * Math.pow(2, z);
+}
+
+function bindOsmPanGestures() {
+  const vp = document.getElementById('osmMapViewport');
+  if (!vp || vp.dataset.bound === '1') return;
+  vp.dataset.bound = '1';
+  vp.addEventListener('pointerdown', e => {
+    if (e.target && e.target.closest && (e.target.closest('.osm-controls') || e.target.closest('.osm-pin-marker'))) return;
+    osmDragState = { x: e.clientX, y: e.clientY, lat: osmCenter.lat, lon: osmCenter.lon };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!osmDragState) return;
+    const dx = e.clientX - osmDragState.x;
+    const dy = e.clientY - osmDragState.y;
+    const scale = 256 * Math.pow(2, osmCenter.zoom);
+    const dLon = (-dx / scale) * 360;
+    const startY = latToTileY(osmDragState.lat, osmCenter.zoom) - dy / 256;
+    const n = Math.PI - (2 * Math.PI * startY) / Math.pow(2, osmCenter.zoom);
+    const newLat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+    osmCenter.lon = Math.max(75.5, Math.min(78.5, osmDragState.lon + dLon));
+    osmCenter.lat = Math.max(8.5, Math.min(11.5, newLat));
+    renderOsmMapView();
+  });
+  window.addEventListener('pointerup', () => { osmDragState = null; });
+}
+
+function renderOsmStopPills() {
+  const el = document.getElementById('osmStopPills');
+  if (!el) return;
+  const stops = osmData.primaryStops || [];
+  el.innerHTML = stops.map(s => `
+    <button class="sub-pill ${osmSelectedPin && osmSelectedPin.id === s.id ? 'active' : ''}" onclick="focusOsmPoint('${escapeJs(s.id)}')">
+      📍 ${escapeHtml(lang === 'ta' ? s.nameTa.split(' ')[0] : s.nameEn.split(' ')[0])}
+    </button>
+  `).join('');
+}
+
+function focusOsmCorridor() {
+  osmCenter = { lat: 9.4280, lon: 76.9700, zoom: 11 };
+  osmSelectedPin = null;
+  renderOsmStopPills();
+  renderOsmMapView();
+}
+
+function focusOsmPoint(id) {
+  const stops = (osmData.allLandmarks || osmData.primaryStops || []);
+  const pt = stops.find(x => x.id === id);
+  if (!pt) return;
+  osmCenter = { lat: pt.latitude, lon: pt.longitude, zoom: 14 };
+  osmSelectedPin = {
+    id: pt.id,
+    title: lang === 'ta' ? pt.nameTa : pt.nameEn,
+    subtitle: lang === 'ta' ? pt.roleTa : pt.roleEn,
+    lat: pt.latitude,
+    lon: pt.longitude,
+    osmUrl: pt.osmViewUrl
+  };
+  renderOsmStopPills();
+  renderOsmMapView();
+}
+
+function osmZoomDelta(delta) {
+  osmCenter.zoom = Math.max(10, Math.min(15, osmCenter.zoom + delta));
+  renderOsmMapView();
+}
+
+function renderOsmMapView() {
+  const vp = document.getElementById('osmMapViewport');
+  const tilesLayer = document.getElementById('osmTilesLayer');
+  const svgOverlay = document.getElementById('osmVectorOverlay');
+  const markersLayer = document.getElementById('osmMarkersLayer');
+  const infoEl = document.getElementById('osmSelectedPinInfo');
+  if (!vp || !tilesLayer || !svgOverlay || !markersLayer) return;
+
+  const w = vp.clientWidth || 340;
+  const h = vp.clientHeight || 270;
+  const z = osmCenter.zoom;
+  const cx = lonToTileX(osmCenter.lon, z);
+  const cy = latToTileY(osmCenter.lat, z);
+
+  const project = (lat, lon) => ({
+    x: (lonToTileX(lon, z) - cx) * 256 + w / 2,
+    y: (latToTileY(lat, z) - cy) * 256 + h / 2
+  });
+
+  // Render Slippy OSM tiles ONLY while travel tab is active and online
+  if (activeTab === 'travel' && isOnlineForStream()) {
+    const startX = Math.floor(cx - w / 512);
+    const endX = Math.floor(cx + w / 512);
+    const startY = Math.floor(cy - h / 512);
+    const endY = Math.floor(cy + h / 512);
+    const maxTile = Math.pow(2, z);
+    let tileHtml = '';
+    for (let tx = startX; tx <= endX; tx++) {
+      for (let ty = startY; ty <= endY; ty++) {
+        if (ty < 0 || ty >= maxTile) continue;
+        const wrappedX = ((tx % maxTile) + maxTile) % maxTile;
+        const left = (tx - cx) * 256 + w / 2;
+        const top = (ty - cy) * 256 + h / 2;
+        tileHtml += `<img class="osm-tile-img" src="https://tile.openstreetmap.org/${z}/${wrappedX}/${ty}.png" style="left:${left.toFixed(1)}px;top:${top.toFixed(1)}px;" alt="" onerror="this.style.display='none';osmTileErrorCount++;" />`;
+      }
+    }
+    tilesLayer.innerHTML = tileHtml;
+  } else {
+    tilesLayer.innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(circle at center,#1e293b,#0f172a);display:flex;align-items:flex-start;justify-content:flex-start;padding:8px;"><span class="badge">${lang === 'ta' ? 'ஆஃப்லைன் பாதை வரைபடம்' : 'Offline Vector Corridor'}</span></div>`;
+  }
+
+  // Draw route corridor polyline connecting Erumeli -> Nilakkal -> Pamba -> Sannidhanam
+  const stops = osmData.primaryStops || [];
+  const pts = stops.map(s => project(s.latitude, s.longitude));
+  const polylinePts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  svgOverlay.innerHTML = polylinePts
+    ? `<polyline points="${polylinePts}" fill="none" stroke="#F97316" stroke-width="3.5" stroke-dasharray="6,4" stroke-linecap="round" />`
+    : '';
+
+  // Render markers for primary stops + searched Nominatim pin
+  let markersHtml = stops.map(s => {
+    const p = project(s.latitude, s.longitude);
+    if (p.x < -40 || p.x > w + 40 || p.y < -40 || p.y > h + 40) return '';
+    const shortLbl = lang === 'ta' ? s.nameTa.split(' ')[0] : s.nameEn.split(' ')[0];
+    return `
+      <div class="osm-pin-marker" style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;" onclick="focusOsmPoint('${escapeJs(s.id)}')">
+        <div class="osm-pin-badge">${escapeHtml(shortLbl)}</div>
+        <div style="font-size:18px;line-height:1;">📍</div>
+      </div>
+    `;
+  }).join('');
+
+  if (osmSelectedPin && osmSelectedPin.isSearchPin) {
+    const sp = project(osmSelectedPin.lat, osmSelectedPin.lon);
+    markersHtml += `
+      <div class="osm-pin-marker" style="left:${sp.x.toFixed(1)}px;top:${sp.y.toFixed(1)}px;">
+        <div class="osm-pin-badge" style="border-color:#22C55E;color:#22C55E;">${escapeHtml(osmSelectedPin.title)}</div>
+        <div style="font-size:20px;line-height:1;">📌</div>
+      </div>
+    `;
+  }
+  markersLayer.innerHTML = markersHtml;
+
+  if (infoEl) {
+    if (osmSelectedPin) {
+      infoEl.textContent = `${osmSelectedPin.title}${osmSelectedPin.subtitle ? ' • ' + osmSelectedPin.subtitle : ''} (${osmSelectedPin.lat.toFixed(4)}, ${osmSelectedPin.lon.toFixed(4)}) • Zoom ${z}`;
+    } else {
+      infoEl.textContent = lang === 'ta'
+        ? `மையம்: ${osmCenter.lat.toFixed(4)}, ${osmCenter.lon.toFixed(4)} • Zoom ${z} (வரைபடத்தை இழுக்கலாம் / புள்ளியைத் தட்டவும்)`
+        : `Center: ${osmCenter.lat.toFixed(4)}, ${osmCenter.lon.toFixed(4)} • Zoom ${z} (Drag to pan or tap a marker)`;
+    }
+  }
+}
+
+function openSelectedOnOsm() {
+  const lat = osmSelectedPin ? osmSelectedPin.lat : osmCenter.lat;
+  const lon = osmSelectedPin ? osmSelectedPin.lon : osmCenter.lon;
+  const url = (osmSelectedPin && osmSelectedPin.osmUrl) || `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=${osmCenter.zoom}/${lat}/${lon}`;
+  if (hasNative) window.AndroidBridge.openMaps(url);
+  else window.open(url, '_blank');
+}
+
+function submitLocationSearch() {
+  const input = document.getElementById('nominatimQueryInput');
+  const q = (input ? input.value : '').trim();
+  if (q.length < 2) {
+    showToast(lang === 'ta' ? 'குறைந்தது 2 எழுத்துகள் உள்ளிடவும்' : 'Enter at least 2 characters');
+    return;
+  }
+  if (!hasNative) {
+    showToast('Nominatim live search runs inside the Android APK');
+    return;
+  }
+  const btn = document.getElementById('nominatimSearchBtn');
+  if (btn) btn.disabled = true;
+  const stLine = document.getElementById('nominatimStatusLine');
+  if (stLine) stLine.textContent = lang === 'ta' ? '🔎 தேடுகிறது...' : '🔎 Searching OpenStreetMap Nominatim...';
+  window.AndroidBridge.searchLocationAsync(q);
+}
+
+function reverseLookupMapCenter() {
+  if (!hasNative) {
+    showToast('Reverse lookup runs inside the Android APK');
+    return;
+  }
+  const lat = osmSelectedPin ? osmSelectedPin.lat : osmCenter.lat;
+  const lon = osmSelectedPin ? osmSelectedPin.lon : osmCenter.lon;
+  const stLine = document.getElementById('nominatimStatusLine');
+  if (stLine) stLine.textContent = lang === 'ta' ? '🔎 முகவரி கண்டறிகிறது...' : '🔎 Resolving address via Nominatim...';
+  window.AndroidBridge.reverseGeocodeAsync(lat, lon);
+}
+
+function renderNominatimResults(res) {
+  const stLine = document.getElementById('nominatimStatusLine');
+  const listEl = document.getElementById('nominatimResultsContainer');
+  if (!res || !listEl) return;
+  if (stLine) {
+    stLine.textContent = `${lang === 'ta' ? res.statusMessageTa : res.statusMessageEn} (${res.attribution || 'Nominatim'})`;
+  }
+  const rows = res.results || [];
+  if (!rows.length) {
+    listEl.innerHTML = `<div class="small">${lang === 'ta' ? 'முடிவுகள் இல்லை.' : 'No location results found.'}</div>`;
+    return;
+  }
+  listEl.innerHTML = rows.map((r, idx) => `
+    <div class="help-row" style="margin-bottom:6px;">
+      <div style="min-width:0;flex:1;cursor:pointer;" onclick="pinGeoResult(${r.latitude}, ${r.longitude}, '${escapeJs(r.shortName)}', '${escapeJs(r.displayName)}', '${escapeJs(r.osmUrl)}')">
+        <div style="font-weight:700;color:var(--gold);font-size:0.86rem;">📌 ${escapeHtml(r.shortName)}</div>
+        <div class="small">${escapeHtml(r.displayName)}</div>
+        <div class="small" style="opacity:0.8;">${Number(r.latitude).toFixed(4)}, ${Number(r.longitude).toFixed(4)} • ${escapeHtml(r.source || '')}</div>
+      </div>
+      <button class="btn btn-outline btn-sm" style="flex-shrink:0;" onclick="openMapsDirect('${escapeJs(r.osmUrl)}')">🗺️ OSM</button>
+    </div>
+  `).join('');
+}
+
+function pinGeoResult(lat, lon, shortName, displayName, osmUrl) {
+  osmCenter = { lat: Number(lat), lon: Number(lon), zoom: 14 };
+  osmSelectedPin = {
+    id: 'search_pin',
+    title: shortName,
+    subtitle: displayName,
+    lat: Number(lat),
+    lon: Number(lon),
+    osmUrl: osmUrl,
+    isSearchPin: true
+  };
+  renderOsmStopPills();
+  renderOsmMapView();
+  const vp = document.getElementById('osmPilgrimageMapCard');
+  if (vp && vp.scrollIntoView) vp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function openMapsDirect(url) {
+  if (hasNative) window.AndroidBridge.openMaps(url);
+  else window.open(url, '_blank');
 }
 
 initApp();

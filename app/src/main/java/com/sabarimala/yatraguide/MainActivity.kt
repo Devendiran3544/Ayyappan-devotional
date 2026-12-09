@@ -42,12 +42,15 @@ import com.sabarimala.yatraguide.audio.PlaybackStateMapper
 import com.sabarimala.yatraguide.data.DownloadProgress
 import com.sabarimala.yatraguide.data.DownloadState
 import com.sabarimala.yatraguide.data.LicensedAudioDownloadManager
+import com.sabarimala.yatraguide.data.NominatimGeocodingRepository
+import com.sabarimala.yatraguide.data.OpenMeteoWeatherRepository
 import com.sabarimala.yatraguide.data.SongLibraryRepository
 import com.sabarimala.yatraguide.data.SabariPortalLiveProvider
 import com.sabarimala.yatraguide.data.TrustedUpdatesRepository
 import com.sabarimala.yatraguide.data.YatraPreferencesStore
 import com.sabarimala.yatraguide.model.AlertCategory
 import com.sabarimala.yatraguide.model.NotificationCategory
+import com.sabarimala.yatraguide.model.OsmPilgrimagePoint
 import com.sabarimala.yatraguide.model.SongItem
 import com.sabarimala.yatraguide.model.SongSourceType
 import com.sabarimala.yatraguide.notifications.YatraNotificationManager
@@ -67,6 +70,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var repository: SongLibraryRepository
     private lateinit var downloadManager: LicensedAudioDownloadManager
     private lateinit var updatesRepository: TrustedUpdatesRepository
+    private lateinit var weatherRepository: OpenMeteoWeatherRepository
+    private lateinit var geocodingRepository: NominatimGeocodingRepository
     private lateinit var notificationManager: YatraNotificationManager
     private lateinit var panchangamRepository: PanchangamRepository
 
@@ -79,7 +84,7 @@ class MainActivity : AppCompatActivity() {
     private var webPageLoaded: Boolean = false
 
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val networkExecutor = Executors.newSingleThreadExecutor()
+    private val networkExecutor = Executors.newFixedThreadPool(2)
     private var sleepTimerRunnable: Runnable? = null
     private var sleepTimerEndEpochMs: Long = 0L
 
@@ -161,6 +166,8 @@ class MainActivity : AppCompatActivity() {
         repository = SongLibraryRepository(this, store)
         downloadManager = LicensedAudioDownloadManager(File(filesDir, "devotional_audio"), store)
         updatesRepository = TrustedUpdatesRepository(SabariPortalLiveProvider(store))
+        weatherRepository = OpenMeteoWeatherRepository(store)
+        geocodingRepository = NominatimGeocodingRepository(store)
         notificationManager = YatraNotificationManager(this, store)
         panchangamRepository = PanchangamRepository(store)
         notificationManager.ensureChannelsCreated()
@@ -189,6 +196,7 @@ class MainActivity : AppCompatActivity() {
             allowFileAccess = false
             allowContentAccess = false
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            userAgentString = "$userAgentString SabarimalaYatraGuide/2.5"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 safeBrowsingEnabled = true
             }
@@ -481,6 +489,22 @@ class MainActivity : AppCompatActivity() {
         val escaped = JSONObject.quote(feedJson)
         runOnUiThread {
             webView.evaluateJavascript("window.onNativeUpdatesFeed && window.onNativeUpdatesFeed(JSON.parse($escaped));", null)
+        }
+    }
+
+    private fun pushWeatherSnapshotToWeb(weatherJson: String) {
+        if (!webPageLoaded) return
+        val escaped = JSONObject.quote(weatherJson)
+        runOnUiThread {
+            webView.evaluateJavascript("window.onNativeWeatherUpdate && window.onNativeWeatherUpdate(JSON.parse($escaped));", null)
+        }
+    }
+
+    private fun pushGeoSearchResultToWeb(geoJson: String) {
+        if (!webPageLoaded) return
+        val escaped = JSONObject.quote(geoJson)
+        runOnUiThread {
+            webView.evaluateJavascript("window.onNativeGeoSearchResult && window.onNativeGeoSearchResult(JSON.parse($escaped));", null)
         }
     }
 
@@ -909,6 +933,86 @@ class MainActivity : AppCompatActivity() {
                         updatesRepository.getCachedOrDefaultUpdates(category).toJson().toString()
                     }
                     pushUpdatesFeedToWeb(json)
+                }
+            } catch (_: Exception) {
+            }
+        }
+
+        // --- Open-Meteo Pilgrimage Weather (API HUB Integration) ---
+        @JavascriptInterface
+        fun getPilgrimageWeatherJson(): String {
+            return weatherRepository.getCachedOrOfflineWeather().toJson().toString()
+        }
+
+        @JavascriptInterface
+        fun setWeatherForecastDays(days: Int): Int {
+            return weatherRepository.setConfiguredForecastDays(days)
+        }
+
+        @JavascriptInterface
+        fun refreshPilgrimageWeatherAsync(days: Int) {
+            try {
+                networkExecutor.execute {
+                    val snapJson = try {
+                        weatherRepository.fetchWeather(days).toJson().toString()
+                    } catch (_: Exception) {
+                        weatherRepository.getCachedOrOfflineWeather().toJson().toString()
+                    }
+                    pushWeatherSnapshotToWeb(snapJson)
+                }
+            } catch (_: Exception) {
+            }
+        }
+
+        // --- OpenStreetMap Landmarks & Nominatim Geocoding (API HUB Integration) ---
+        @JavascriptInterface
+        fun getOsmPilgrimagePointsJson(): String {
+            val primaryArr = JSONArray()
+            OsmPilgrimagePoint.PRIMARY_PILGRIMAGE_STOPS.forEach { primaryArr.put(it.toJson()) }
+            val allArr = JSONArray()
+            OsmPilgrimagePoint.OFFLINE_TRANSIT_LANDMARKS.forEach { allArr.put(it.toJson()) }
+            return JSONObject().apply {
+                put("primaryStops", primaryArr)
+                put("allLandmarks", allArr)
+                put("attribution", "© OpenStreetMap contributors")
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun searchLocationAsync(query: String) {
+            try {
+                networkExecutor.execute {
+                    val resJson = try {
+                        geocodingRepository.searchLocation(query).toJson().toString()
+                    } catch (_: Exception) {
+                        JSONObject().apply {
+                            put("ok", false)
+                            put("statusMessageEn", "Location lookup failed")
+                            put("statusMessageTa", "இடத் தேடல் தோல்வியடைந்தது")
+                            put("results", JSONArray())
+                        }.toString()
+                    }
+                    pushGeoSearchResultToWeb(resJson)
+                }
+            } catch (_: Exception) {
+            }
+        }
+
+        @JavascriptInterface
+        fun reverseGeocodeAsync(lat: Double, lon: Double) {
+            try {
+                networkExecutor.execute {
+                    val resJson = try {
+                        geocodingRepository.reverseGeocode(lat, lon).toJson().toString()
+                    } catch (_: Exception) {
+                        JSONObject().apply {
+                            put("ok", false)
+                            put("statusMessageEn", "Reverse geocoding failed")
+                            put("statusMessageTa", "முகவரி கண்டறிதல் தோல்வியடைந்தது")
+                            put("results", JSONArray())
+                        }.toString()
+                    }
+                    pushGeoSearchResultToWeb(resJson)
                 }
             } catch (_: Exception) {
             }

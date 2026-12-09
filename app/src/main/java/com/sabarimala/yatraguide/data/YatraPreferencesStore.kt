@@ -289,6 +289,17 @@ class YatraPreferencesStore(private val storage: KeyValueStorage) {
     fun getSabariPortalCacheJson(): String? = storage.getString(KEY_SABARI_PORTAL_CACHE, null)
     fun setSabariPortalCacheJson(json: String) = storage.putString(KEY_SABARI_PORTAL_CACHE, json)
 
+    // --- Open-Meteo Weather Cache & Forecast Period Preference (API HUB Integration) ---
+    fun getWeatherForecastDays(): Int = storage.getInt(KEY_WEATHER_FORECAST_DAYS, 7).coerceIn(1, 14)
+    fun setWeatherForecastDays(days: Int) = storage.putInt(KEY_WEATHER_FORECAST_DAYS, days.coerceIn(1, 14))
+
+    fun getWeatherCacheJson(): String? = storage.getString(KEY_WEATHER_CACHE_JSON, null)
+    fun setWeatherCacheJson(json: String) = storage.putString(KEY_WEATHER_CACHE_JSON, json)
+
+    // --- Nominatim Geocoding LRU Cache (API HUB Integration) ---
+    fun getNominatimCacheJson(): String? = storage.getString(KEY_NOMINATIM_CACHE_JSON, null)
+    fun setNominatimCacheJson(json: String) = storage.putString(KEY_NOMINATIM_CACHE_JSON, json)
+
     // --- Downloaded Licensed Audio Persistence (V2.4) ---
     fun getDownloadedSongs(): List<SongItem> {
         val raw = storage.getString(KEY_DOWNLOADED_SONGS, null) ?: return emptyList()
@@ -353,5 +364,8 @@ class YatraPreferencesStore(private val storage: KeyValueStorage) {
         private const val KEY_CHECKLIST_JSON = "user_checklist_json"
         private const val KEY_PANCHANGAM_LOCATION = "panchangam_location_id"
         private const val KEY_SABARI_PORTAL_CACHE = "sabari_portal_live_cache_json"
+        private const val KEY_WEATHER_FORECAST_DAYS = "weather_forecast_days"
+        private const val KEY_WEATHER_CACHE_JSON = "open_meteo_weather_cache_json"
+        private const val KEY_NOMINATIM_CACHE_JSON = "nominatim_geocode_cache_json"
     }
 }
